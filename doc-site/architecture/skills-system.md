@@ -4,7 +4,7 @@ Skills are the fundamental building block of UK Legal Skills. Each skill is a se
 
 ## Skill File Structure
 
-Every skill lives in its own directory under `skills/`. The full register is **38 skills** — the canonical source is `registry/skill-registry.json`, enforced by `scripts/audit_skills.mjs`.
+Every skill lives in its own directory under `skills/`. The full register is **48 skills** — the canonical source is `registry/skill-registry.json`, enforced by `scripts/audit_skills.mjs`.
 
 ![Single source of truth — registry, four consumers, one audit](/images/skills-register-2026.jpg)
 
@@ -12,7 +12,7 @@ Every skill lives in its own directory under `skills/`. The full register is **3
 
 ```mermaid
 flowchart TB
-  REG["<strong>skill-registry.json</strong><br/>38 skills · 12 agents · 11 categories"]
+  REG["<strong>skill-registry.json</strong><br/>48 skills · 12 agents · 11 categories"]
   N["I · legal/SKILL.md (CLI router)"]
   S["II · doc-site (public docs, auto-generated)"]
   W["III · scripts/audit_skills.mjs (parity guardrail)"]
@@ -30,7 +30,7 @@ skills/
 ├── legal-review/SKILL.md            ← orchestrator (5 parallel agents)
 ├── legal-employment/SKILL.md        ← orchestrator (4 parallel agents)
 ├── legal-corporate/SKILL.md         ← orchestrator (3 parallel agents)
-└── legal-*/SKILL.md                 ← 35 single-agent or utility skills
+└── legal-*/SKILL.md                 ← 45 single-agent or utility skills
 ```
 
 For the complete, up-to-date list of skills, run `scripts/audit_skills.mjs` or read `registry/skill-registry.json`. The list is intentionally not duplicated here so it cannot drift.

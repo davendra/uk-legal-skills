@@ -1,6 +1,6 @@
 # Output File Naming
 
-All output from the AI Legal Assistant is saved as Markdown files in the **current working directory**. This page documents every naming convention used across the 38 skills.
+All output from the AI Legal Assistant is saved as Markdown files in the **current working directory**. This page documents every naming convention used across the 48 skills.
 
 ---
 

@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository. There
 
 ## What this repo is
 
-Source-available **Claude Code skills + agents** for **England & Wales** legal work: 38 `/legal …` commands, 12 subagents, and two MCP servers for live UK legislation and case law. Each skill is a self-contained Markdown prompt — no runtime, no SDK, no API key. They install into `~/.claude/` via `install.sh`.
+Source-available **Claude Code skills + agents** for **England & Wales** legal work: 48 `/legal …` commands, 12 subagents, and two MCP servers for live UK legislation and case law. Each skill is a self-contained Markdown prompt — no runtime, no SDK, no API key. They install into `~/.claude/` via `install.sh`.
 
 A separate hosted web product, **The Counsel** (https://the-counsel.co.uk), is built on these same skills but lives in its own private repository and is **not** part of this repo. Keep everything here platform-neutral (it should run cleanly in Claude Code, OpenAI, Codex, and other agent hosts).
 
@@ -14,9 +14,17 @@ A separate hosted web product, **The Counsel** (https://the-counsel.co.uk), is b
 ./install.sh            # copy legal/, skills/, agents/, scripts/*.py, templates/ into ~/.claude/
 ./uninstall.sh          # remove them
 
-npm run test:skills       # parity guard: 38 skills ↔ 12 agents ↔ router ↔ registry
+npm test                  # activate the venv with requirements-test.txt first
+npm run audit:legal       # refresh review inventory after prompt edits
+npm run check:review      # check for recorded independent reviews
+npm run test:skills       # parity guard: 48 skills ↔ 12 agents ↔ router ↔ registry
 npm run test:docs         # regenerate command reference + docs parity audit
 npm run test:evaluations  # validate the expected-findings eval corpus
+npm run test:research:live  # optional public endpoint checks after installing both servers
+npm run eval:consistency -- output/run  # check numbered model responses without the answer key
+npm run eval:followup -- output/run output/repeat  # select missed cases from a completed baseline
+npm run eval:controlled -- output/paired  # generate a separate suite with explicit conflicts
+npm run eval:decisions -- output/decisions  # generate 11 matched pairs for decision review
 npm run docs:generate     # rebuild doc-site/reference/all-commands.md from the registry
 ```
 
@@ -28,7 +36,7 @@ npm install && npm run build && npm test   # tsx dev server, tsc build, node --t
 
 ## Architecture
 
-`legal/SKILL.md` is the top-level router for `/legal <command>`. It dispatches to one of the **38 skills** under `skills/legal-*/SKILL.md`. To add or change a command: edit the skill file, update the command table in `legal/SKILL.md`, **and** update `registry/skill-registry.json`. `scripts/audit_skills.mjs` enforces this parity — run it after any registry change.
+`legal/SKILL.md` is the top-level router for `/legal <command>`. It dispatches to one of the **48 skills** under `skills/legal-*/SKILL.md`. To add or change a command: edit the skill file, update the command table in `legal/SKILL.md`, **and** update `registry/skill-registry.json`. `scripts/audit_skills.mjs` enforces this parity — run it after any registry change.
 
 Three skills are **orchestrators** that launch parallel subagents via the host's Agent capability:
 
@@ -59,3 +67,8 @@ Commencement-aware skills (`employment`, `tenancy`, `gdpr`, `consumer`, `corpora
 - **Input is always one of three shapes:** file path (read tool), pasted text, or URL (web fetch). Orchestrators expect this trichotomy.
 - **Generated documents** save as Markdown to the cwd with the naming conventions in `legal/SKILL.md` (e.g. `CONTRACT-REVIEW-[name]-[date].md`, `NDA-[party]-[date].md`).
 - **Escalation triggers** (active litigation, regulator action, large data breach, criminal liability, imminent limitation, director personal liability, whistleblowing) prepend an escalation banner above the disclaimer — see `legal/SKILL.md`.
+
+
+## Portable tools
+
+Use scripts/prepare_skills.py to stage the router and 48 commands in a fresh host skill directory. Use scripts/legal_files.py for explicit-source exports, text redlines and local snapshots. The summary server reads ANTHROPIC_API_KEY from its environment only. See evaluation/README.md for synthetic cases and independent review requirements.

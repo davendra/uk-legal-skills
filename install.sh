@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================================================
 # AI Legal UK · The Counsel — Claude Code Skills Installer
-# A junior counsel in your pocket. 38 Skills · 12 Agents · PDF Reports · Caselaw
+# A junior counsel in your pocket. 48 Skills · 12 Agents · PDF Reports · Caselaw
 # ============================================================================
 set -e
 
@@ -18,7 +18,7 @@ echo -e "${BLUE}╔════════════════════�
 echo -e "${BLUE}║                                                              ║${NC}"
 echo -e "${BLUE}║${NC}   ${CYAN}AI Legal UK · The Counsel${NC}                                 ${BLUE}║${NC}"
 echo -e "${BLUE}║${NC}   ${YELLOW}A junior counsel in your pocket.${NC}                          ${BLUE}║${NC}"
-echo -e "${BLUE}║${NC}   ${GREEN}38 Skills · 12 Agents · 11 Categories · England & Wales${NC}   ${BLUE}║${NC}"
+echo -e "${BLUE}║${NC}   ${GREEN}48 Skills · 12 Agents · 11 Categories · England & Wales${NC}   ${BLUE}║${NC}"
 echo -e "${BLUE}║                                                              ║${NC}"
 echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}"
 echo ""
@@ -87,10 +87,13 @@ echo -e "${BLUE}Installing skills...${NC}"
 
 INSTALL_COUNT=0
 
+if [ -f "$SOURCE_DIR/requirements-reports.txt" ]; then
+    cp "$SOURCE_DIR/requirements-reports.txt" "$SKILLS_DIR/legal/"
+fi
+
 if [ -f "$SOURCE_DIR/legal/SKILL.md" ]; then
     cp "$SOURCE_DIR/legal/SKILL.md" "$SKILLS_DIR/legal/SKILL.md"
     echo -e "  ${GREEN}✓${NC} legal (orchestrator)"
-    INSTALL_COUNT=$((INSTALL_COUNT + 1))
 fi
 
 # ---------------------------------------------------------------------------
@@ -165,7 +168,7 @@ if python3 -c "import reportlab" 2>/dev/null; then
     echo -e "  ${GREEN}✓${NC} reportlab installed (PDF reports)"
 else
     echo -e "  ${YELLOW}⚠${NC} reportlab not installed (needed for PDF reports)"
-    echo -e "      Install with: ${CYAN}pip3 install reportlab${NC}"
+    echo -e "      Install with: ${CYAN}python3 -m pip install -r $SKILLS_DIR/legal/requirements-reports.txt${NC}"
 fi
 
 # Check markitdown
@@ -201,13 +204,13 @@ echo ""
 # ---------------------------------------------------------------------------
 # Command reference (grouped by category)
 # ---------------------------------------------------------------------------
-echo -e "${BLUE}Command Reference (38 commands):${NC}"
+echo -e "${BLUE}Command Reference (48 commands):${NC}"
 echo ""
 echo -e "  ${YELLOW}CASE LAW:${NC}"
 echo -e "    ${CYAN}/legal caselaw <query>${NC}         Search 63,000+ UK court judgments"
 echo ""
 echo -e "  ${YELLOW}CONTRACT ANALYSIS:${NC}"
-echo -e "    ${CYAN}/legal first-read <file>${NC}        Senior Counsel triage (<15s)"
+echo -e "    ${CYAN}/legal first-read <file>${NC}        Provisional contract triage"
 echo -e "    ${CYAN}/legal review <file>${NC}            Full contract review (5 agents)"
 echo -e "    ${CYAN}/legal risks <file>${NC}             Deep risk analysis (likelihood × tier)"
 echo -e "    ${CYAN}/legal compare <f1> <f2>${NC}        Side-by-side comparison"
@@ -256,6 +259,16 @@ echo -e "    ${CYAN}/legal ip <file>${NC}                Intellectual property"
 echo -e "    ${CYAN}/legal debt <file>${NC}              Debt recovery"
 echo -e "    ${CYAN}/legal wills <file>${NC}             Wills & probate"
 echo ""
+echo -e "    ${CYAN}/legal family <file>${NC}  Family and divorce"
+echo -e "    ${CYAN}/legal probate <file>${NC}  Probate and estate administration"
+echo -e "    ${CYAN}/legal construction <file>${NC}  Construction contracts"
+echo -e "    ${CYAN}/legal commercial-litigation <file>${NC}  Commercial litigation"
+echo -e "    ${CYAN}/legal insolvency <file>${NC}  Insolvency and restructuring"
+echo -e "    ${CYAN}/legal shareholder-dispute <file>${NC}  Shareholder disputes"
+echo -e "    ${CYAN}/legal judicial-review <file>${NC}  Judicial review"
+echo -e "    ${CYAN}/legal court-bundle <file>${NC}  Court forms and bundles"
+echo -e "    ${CYAN}/legal costs <file>${NC}  Legal costs and funding"
+echo -e "    ${CYAN}/legal obligations <file>${NC}  Contract obligation tracking"
 echo -e "  ${YELLOW}UTILITY:${NC}"
 echo -e "    ${CYAN}/legal fetch-samples${NC}            Download sample documents"
 echo ""

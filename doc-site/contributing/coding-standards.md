@@ -204,7 +204,7 @@ chore: bump MCP server dependencies
 |--------|--------|
 | Reference Scottish/NI statutes | Jurisdiction is England & Wales only |
 | Omit the disclaimer | Required on all output, no exceptions |
-| Use non-standard risk indicators | Consistency across all 38 skills |
+| Use non-standard risk indicators | Consistency across all 48 skills |
 | Remove an input method from a skill | All three (file, paste, URL) must be supported |
 | Add runtime code to skills | Skills are pure Markdown prompts |
 | Change agent output without updating orchestrator | Breaks aggregation in the parent skill |

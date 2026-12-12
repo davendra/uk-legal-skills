@@ -18,7 +18,7 @@ cd uk-legal-skills
 ./install.sh
 ```
 
-This installs the 38 `/legal` commands and 12 agents into `~/.claude/`. It takes about 10 seconds.
+This installs the 48 `/legal` commands and 12 agents into `~/.claude/`. It takes about 10 seconds.
 
 ## 2. Open your agent host
 
@@ -87,7 +87,7 @@ This searches the 63,000+ judgment corpus and returns the most relevant cases fo
 /legal compare old.pdf new.pdf    # Compare two versions
 ```
 
-::: tip See all 38 commands
+::: tip See all 48 commands
 Type `/legal` on its own to see the full command menu organised by category.
 :::
 

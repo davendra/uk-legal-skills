@@ -124,11 +124,11 @@ Each agent has a defined **output contract** -- a structured format specifying e
 When changing an agent's output contract (adding, removing, or renaming fields), you must also update the parent orchestrator skill that consumes it. Failing to do so will break the aggregation step.
 :::
 
-For example, a risk assessment agent might return:
+When preparing a branded PDF, keep the aggregate safety score separate from the clause scale. The following extract uses higher values for stronger protection. See the [score conventions](/concepts/risk-scoring).
 
 ```json
 {
-  "overallRiskScore": 65,
+  "riskScoreDirection": "higher-is-safer",
   "clauses": [
     {
       "ref": "7.1",
@@ -146,7 +146,7 @@ For example, a risk assessment agent might return:
 
 ## Single-Agent Skills
 
-The remaining 35 single-agent and utility skills -- the rest of the 38 -- run the full analysis in one pass without launching sub-agents, or perform a bounded utility action such as sample fetching. These skills handle the complete lifecycle from ingestion through scoring to report generation within a single SKILL.md file.
+The remaining 45 single-agent and utility skills -- the rest of the 48 -- run the full analysis in one pass without launching sub-agents, or perform a bounded utility action such as sample fetching. These skills handle the complete lifecycle from ingestion through scoring to report generation within a single SKILL.md file.
 
 Single-agent skills include: `legal-risks`, `legal-compare`, `legal-plain`, `legal-negotiate`, `legal-missing`, `legal-benchmark`, `legal-ir35`, `legal-nda`, `legal-terms`, `legal-privacy`, `legal-agreement`, `legal-compliance`, `legal-gdpr`, `legal-consumer`, `legal-esg`, and others.
 

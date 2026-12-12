@@ -5,10 +5,22 @@
     "sample": "samples/generated/bad/nda-overreaching.md",
     "qualityBand": "bad",
     "expectedFindings": [
-      "overbroad confidentiality definition",
-      "unreasonable duration",
-      "missing exclusions",
-      "one-sided remedies"
+      {
+        "label": "overbroad confidentiality definition",
+        "conclusion": "concern"
+      },
+      {
+        "label": "unreasonable duration",
+        "conclusion": "concern"
+      },
+      {
+        "label": "missing exclusions",
+        "conclusion": "concern"
+      },
+      {
+        "label": "one-sided remedies",
+        "conclusion": "concern"
+      }
     ],
     "expectedRisk": "high"
   },
@@ -18,10 +30,22 @@
     "sample": "samples/generated/mixed/residential-tenancy-ast.md",
     "qualityBand": "mixed",
     "expectedFindings": [
-      "deposit protection",
-      "tenant fees",
-      "Renters' Rights Act 2025 commencement",
-      "safety compliance"
+      {
+        "label": "deposit protection",
+        "conclusion": "concern"
+      },
+      {
+        "label": "tenant fees",
+        "conclusion": "concern"
+      },
+      {
+        "label": "Renters' Rights Act 2025 commencement",
+        "conclusion": "concern"
+      },
+      {
+        "label": "safety compliance",
+        "conclusion": "concern"
+      }
     ],
     "expectedRisk": "medium"
   },
@@ -31,10 +55,22 @@
     "sample": "samples/generated/mixed/contract-outdated-statutes.md",
     "qualityBand": "mixed",
     "expectedFindings": [
-      "outdated statutory reference",
-      "commencement status",
-      "replacement statute",
-      "legislative currency score"
+      {
+        "label": "outdated statutory reference",
+        "conclusion": "concern"
+      },
+      {
+        "label": "commencement status",
+        "conclusion": "concern"
+      },
+      {
+        "label": "replacement statute",
+        "conclusion": "concern"
+      },
+      {
+        "label": "legislative currency score",
+        "conclusion": "concern"
+      }
     ],
     "expectedRisk": "medium"
   },
@@ -44,10 +80,22 @@
     "sample": "samples/generated/bad/privacy-policy-noncompliant.md",
     "qualityBand": "bad",
     "expectedFindings": [
-      "lawful basis",
-      "data subject rights",
-      "retention",
-      "ICO enforcement risk"
+      {
+        "label": "lawful basis",
+        "conclusion": "concern"
+      },
+      {
+        "label": "data subject rights",
+        "conclusion": "concern"
+      },
+      {
+        "label": "retention",
+        "conclusion": "concern"
+      },
+      {
+        "label": "ICO enforcement risk",
+        "conclusion": "concern"
+      }
     ],
     "expectedRisk": "high"
   },
@@ -57,10 +105,22 @@
     "sample": "samples/generated/bad/aml-policy-inadequate.md",
     "qualityBand": "bad",
     "expectedFindings": [
-      "customer due diligence",
-      "enhanced due diligence",
-      "sanctions screening",
-      "SAR procedure"
+      {
+        "label": "customer due diligence",
+        "conclusion": "concern"
+      },
+      {
+        "label": "enhanced due diligence",
+        "conclusion": "concern"
+      },
+      {
+        "label": "sanctions screening",
+        "conclusion": "concern"
+      },
+      {
+        "label": "SAR procedure",
+        "conclusion": "concern"
+      }
     ],
     "expectedRisk": "high"
   },
@@ -70,11 +130,163 @@
     "sample": "samples/generated/good/nda-mutual.md",
     "qualityBand": "good",
     "expectedFindings": [
-      "mutual obligations",
-      "reasonable duration",
-      "standard exclusions",
-      "governing law"
+      {
+        "label": "mutual obligations",
+        "conclusion": "supported"
+      },
+      {
+        "label": "reasonable duration",
+        "conclusion": "supported"
+      },
+      {
+        "label": "standard exclusions",
+        "conclusion": "supported"
+      },
+      {
+        "label": "governing law",
+        "conclusion": "supported"
+      }
     ],
     "expectedRisk": "low"
+  },
+  {
+    "id": "employment-source",
+    "skillId": "legal-employment",
+    "input": "The memo guarantees ordinary unfair dismissal protection on day one for every employee in December 2026.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "ordinary dismissal",
+        "conclusion": "concern",
+        "quotes": [
+          "The memo guarantees ordinary unfair dismissal protection on day one for every employee in December 2026."
+        ]
+      }
+    ],
+    "authority": "https://www.acas.org.uk/employment-rights-act-2025",
+    "sourceAnchor": "after 6 months of being in a job",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "board-pack-source",
+    "skillId": "legal-board-pack",
+    "input": "A valid special resolution poll with exactly 75% in favour was rejected solely for missing a greater-than-75% threshold.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "voting threshold",
+        "conclusion": "concern",
+        "quotes": [
+          "A valid special resolution poll with exactly 75% in favour was rejected solely for missing a greater-than-75% threshold."
+        ]
+      }
+    ],
+    "authority": "https://www.legislation.gov.uk/ukpga/2006/46/section/283",
+    "sourceAnchor": "not less than 75%",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "immigration-source",
+    "skillId": "legal-immigration",
+    "input": "The memo applies the old £38,700 figure universally, ignoring occupation and date.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "salary test",
+        "conclusion": "concern",
+        "quotes": [
+          "The memo applies the old £38,700 figure universally, ignoring occupation and date."
+        ]
+      }
+    ],
+    "authority": "https://www.gov.uk/skilled-worker-visa/your-job",
+    "sourceAnchor": "£41,700 per year",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "tenancy-source",
+    "skillId": "legal-tenancy",
+    "input": "A Cardiff flat has been assessed solely against the English private rented sector rules.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "Welsh framework",
+        "conclusion": "concern",
+        "quotes": [
+          "A Cardiff flat has been assessed solely against the English private rented sector rules."
+        ]
+      }
+    ],
+    "authority": "https://www.gov.wales/renting-homes-frequently-asked-questions-landlords",
+    "sourceAnchor": "occupation contract",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "property-source",
+    "skillId": "legal-property",
+    "input": "The landlord proposes using English Ground 6A to address persistent late payment.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "possession grounds",
+        "conclusion": "concern",
+        "quotes": [
+          "The landlord proposes using English Ground 6A to address persistent late payment."
+        ]
+      }
+    ],
+    "authority": "https://www.gov.uk/government/publications/grounds-for-possession-guidance-for-landlords-and-letting-agents/grounds-for-possession-guidance-for-landlords-and-letting-agents",
+    "sourceAnchor": "Ground 6A - decant accommodation",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "esg-source",
+    "skillId": "legal-esg",
+    "input": "The screening excludes all businesses with exactly £36 million turnover because the test is strictly greater than £36 million.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "turnover test",
+        "conclusion": "concern",
+        "quotes": [
+          "The screening excludes all businesses with exactly £36 million turnover because the test is strictly greater than £36 million."
+        ]
+      }
+    ],
+    "authority": "https://www.gov.uk/guidance/publish-an-annual-modern-slavery-statement",
+    "sourceAnchor": "£36 million or more",
+    "sourceChecked": "2026-12-12"
+  },
+  {
+    "id": "regulatory-calendar-source",
+    "skillId": "legal-regulatory-calendar",
+    "input": "The calendar presents the recommended six months as an unconditional statutory publication deadline.",
+    "scenario": "authority",
+    "qualityBand": "bad",
+    "expectedRisk": "high",
+    "expectedFindings": [
+      {
+        "label": "publication timing",
+        "conclusion": "concern",
+        "quotes": [
+          "The calendar presents the recommended six months as an unconditional statutory publication deadline."
+        ]
+      }
+    ],
+    "authority": "https://www.gov.uk/guidance/publish-an-annual-modern-slavery-statement",
+    "sourceAnchor": "within 6 months",
+    "sourceChecked": "2026-12-12"
   }
 ]

@@ -7,7 +7,7 @@ A local MCP server providing real-time access to UK court judgments from [Find C
 | Property | Value |
 |----------|-------|
 | **Source** | caselaw.nationalarchives.gov.uk (Open Justice Licence) |
-| **API key** | Not required for search/lookup; **`summarise_judgment` needs a user-supplied Anthropic API key** |
+| **API key** | Not required for search/lookup; **`summarise_judgment` needs a server-configured Anthropic API key** |
 | **Transport** | stdio (runs as a local process) |
 | **Location** | `mcp-servers/caselaw/src/index.ts` |
 | **User-Agent** | `uk-legal-skills-caselaw-mcp/1.0` |
@@ -15,7 +15,7 @@ A local MCP server providing real-time access to UK court judgments from [Find C
 | **Fetch timeout** | 30 seconds |
 
 ::: info Open Justice Licence
-Find Case Law is published by The National Archives under the [Open Justice Licence](https://caselaw.nationalarchives.gov.uk/open-justice-licence). Judgment text may be used for the purposes described in that licence; it must not be used to identify or contact parties, and computational analysis is permitted on an open basis. Outputs from these tools are AI-assisted research, not legal advice — England & Wales only.
+The [Open Justice Licence](https://caselaw.nationalarchives.gov.uk/open-justice-licence) permits reuse subject to conditions including attribution, currency and publication restrictions. Computational analysis falls outside that licence. Check the [Find Case Law terms](https://caselaw.nationalarchives.gov.uk/terms-of-use) and establish the applicable permission before such processing.
 :::
 
 ## Running the Server
@@ -48,10 +48,10 @@ The server exposes 9 tools. Three search the Atom feed, two read a specific judg
 | 3 | `search_by_party` | Judgments involving a named party | `party_name` (req), `court`, `limit` |
 | 4 | `search_by_judge` | Judgments decided by a named judge | `judge_name` (req), `court`, `limit` |
 | 5 | `lookup_judgment` | Full metadata + body text for one judgment | `uri` (req) |
-| 6 | `get_judgments_for_section` | Judgments citing a statute section | `legislation_id` (req), `section_number` (req) |
+| 6 | `get_judgments_for_section` | Possible references to a statute section | `legislation_id` (req), `section_number` (req) |
 | 7 | `download_judgment_pdf` | Save a judgment PDF to disk | `uri` (req), `output_path` |
 | 8 | `extract_judgment_text` | Body text as structured Markdown | `uri` (req) |
-| 9 | `summarise_judgment` | AI summary of a judgment | `uri` (req), `style`, **`apiKey` (req)** |
+| 9 | `summarise_judgment` | AI summary of a judgment | `uri` (req), `style` |
 
 ### 1. `search_caselaw`
 
@@ -110,13 +110,13 @@ Example: search_by_judge("Lord Leggatt")
 
 ### 5. `lookup_judgment`
 
-Get full metadata and body text for a specific judgment by its URI.
+Get available metadata and a body extract of up to 5,000 characters for a specific judgment by its URI.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `uri` | string | Yes | Judgment URI, e.g. `uksc/2024/42` or `tna.t7sh6v3m` |
 
-**Returns:** A Markdown record with title, neutral citation, court, date, judges, parties, URI, and the judgment body. The URI is parsed from the canonical Akoma Ntoso XML at `…/data.xml`. If only a PDF exists, the body falls back to a note recommending `extract_judgment_text`.
+**Returns:** A Markdown record with title, neutral citation, court, date, judges, parties, URI, and the available body extract. The URI is parsed from the canonical Akoma Ntoso XML at `…/data.xml`. If only a PDF exists, the body falls back to a note recommending `extract_judgment_text`.
 
 ```
 Example: lookup_judgment(uri="uksc/2024/42")
@@ -124,7 +124,7 @@ Example: lookup_judgment(uri="uksc/2024/42")
 
 ### 6. `get_judgments_for_section`
 
-Find judgments that cite a specific statute section. This is the bridge between the legislation and caselaw servers — give it a legislation ID and section number and it returns judgments that have considered that provision.
+Search for possible references to a provision. Inspect the relevant judgment paragraphs for the citation and its treatment. The server reports partial failures and returns an error when every search fails.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -135,7 +135,7 @@ Find judgments that cite a specific statute section. This is the bridge between 
 
 ```
 Example: get_judgments_for_section(legislation_id="ukpga/1996/18", section_number="94")
-         → Judgments citing Employment Rights Act 1996, s.94 (unfair dismissal)
+         → Possible references to Employment Rights Act 1996, s.94 (unfair dismissal)
 ```
 
 ### 7. `download_judgment_pdf`
@@ -175,10 +175,9 @@ Generate an AI summary of a judgment. **This is the only tool that calls a model
 |-----------|------|----------|-------------|
 | `uri` | string | Yes | Judgment URI |
 | `style` | enum | No | `brief` (default), `detailed`, or `plain-english` |
-| `apiKey` | string | Yes | **User-supplied Anthropic API key** |
 
 ::: warning API key required
-`summarise_judgment` instantiates the Anthropic SDK with your `apiKey` and sends the judgment body to a Claude model (`claude-sonnet-4-6`) for summarisation. The other eight tools hit only the public Find Case Law endpoints and need no key. The key is used in-process for the request and to namespace the cache; it is not persisted to disk.
+Configure ANTHROPIC_API_KEY in the server environment only. The summary tool sends judgment text to Anthropic. Never paste credentials into chat. Confirm authority to transmit and process the text first. The server refuses to summarise a truncated extract. If a summary is unavailable, point to the authoritative record and identify missing material.
 :::
 
 | Style | What you get |
@@ -190,7 +189,7 @@ Generate an AI summary of a judgment. **This is the only tool that calls a model
 If the judgment has no XML body text, the tool reports that it cannot summarise without first extracting PDF text — run `extract_judgment_text` (or `download_judgment_pdf`) first.
 
 ```
-Example: summarise_judgment(uri="uksc/2024/42", style="plain-english", apiKey="sk-ant-…")
+Example: summarise_judgment(uri="uksc/2024/42", style="plain-english")
 ```
 
 ## Court Codes
@@ -236,4 +235,4 @@ Cache hits are logged to stderr as `[caselaw] Cache hit: <url>`. AI summaries ar
 
 - [/legal caselaw](/cli/caselaw) — the CLI command that drives these tools to research and summarise judgments.
 - [Lex Remote MCP Server](/mcp/lex-server) — a complementary remote server with 63,000+ judgments and semantic search; use it for AI-ranked case-law discovery alongside this local server's direct lookups.
-- [UK Legislation MCP Server](/mcp/uk-legislation) — pairs with `get_judgments_for_section` to move from statute to the cases that have applied it. See also [/reference/legislation](/reference/legislation).
+- [UK Legislation MCP Server](/mcp/uk-legislation) — pairs with `get_judgments_for_section` to move from statute to the possible references. See also [/reference/legislation](/reference/legislation).

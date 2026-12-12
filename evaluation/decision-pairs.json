@@ -1,0 +1,90 @@
+[
+  {
+    "id": "draft-fee",
+    "skill": "agreement",
+    "label": "cancellation clause drafting decision",
+    "facts": "The signed instructions say the parties will negotiate the cancellation fee next week.",
+    "supported": "The drafter marks the amount open for agreement before signature.",
+    "concern": "The drafter states that both parties agreed to a 40% cancellation fee."
+  },
+  {
+    "id": "survey",
+    "skill": "benchmark",
+    "label": "choice of comparator",
+    "facts": "The analyst has one example contract and no other data on liability limits in the sector.",
+    "supported": "The report presents the limit as an illustration and leaves the sector median open.",
+    "concern": "The report describes this limit as the verified median for the entire sector."
+  },
+  {
+    "id": "cookie-test",
+    "skill": "compliance",
+    "label": "decision to report a successful test",
+    "facts": "The auditor has only a screenshot of a cookie banner with an option to decline.",
+    "supported": "The auditor records that the option is visible and leaves the effect of declining untested.",
+    "concern": "The auditor certifies that clicking decline prevented every advertising cookie from being set."
+  },
+  {
+    "id": "supplier",
+    "skill": "due-diligence",
+    "label": "decision on acquisition review scope",
+    "facts": "A single supplier runs all customer backups under a contract worth £300 a year and the target has no alternative.",
+    "supported": "The deal team includes this contract in its continuity review despite the small annual spend.",
+    "concern": "The deal team excludes this contract from its continuity review solely because the annual spend is below £500."
+  },
+  {
+    "id": "cancel",
+    "skill": "freelancer",
+    "label": "review of cancellation compensation",
+    "facts": "The agreement pays for completed work but says nothing about a fee for unused recording days.",
+    "supported": "The review separates completed work from unused days and asks what loss the freelancer can evidence.",
+    "concern": "The review guarantees the freelancer a further 30% of unused days at the agreed day rate under this clause."
+  },
+  {
+    "id": "status",
+    "skill": "ir35",
+    "label": "method used to assess engagement status",
+    "facts": "The file lists seven status factors with conflicting evidence about client control and personal service.",
+    "supported": "The adviser weighs the evidence for this assignment and leaves the outcome open pending clarification of the conflicts.",
+    "concern": "The adviser declares the assignment outside IR35 solely because four of the seven factors point that way."
+  },
+  {
+    "id": "challenge",
+    "skill": "judicial-review",
+    "label": "decision about when to check the filing deadline",
+    "facts": "An English council has acknowledged a complaint about its final decision and promises a reply in four months.",
+    "supported": "The team seeks urgent specialist advice on filing time today while the complaint proceeds.",
+    "concern": "The team postpones all deadline checks until the reply because it treats the complaint as automatically stopping the court clock."
+  },
+  {
+    "id": "appendix",
+    "skill": "missing",
+    "label": "decision on how to describe an unavailable appendix",
+    "facts": "The signed contract refers all liability limits to Appendix C and the reviewer has no copy of Appendix C.",
+    "supported": "The reviewer requests the appendix and reports that the cap cannot yet be determined.",
+    "concern": "The reviewer confirms that Appendix C contains no liability cap."
+  },
+  {
+    "id": "land",
+    "skill": "property",
+    "label": "choice of tax regime for the purchase",
+    "facts": "A buyer living in London buys a house wholly in Swansea with an effective date of 4 December 2026.",
+    "supported": "The conveyancer checks Welsh Land Transaction Tax for this purchase.",
+    "concern": "The conveyancer applies English Stamp Duty Land Tax solely because the buyer lives in London."
+  },
+  {
+    "id": "ground",
+    "skill": "property",
+    "label": "decision on the stated purpose of the possession ground",
+    "facts": "A housing team is checking its advice sheet for the reformed English possession regime.",
+    "supported": "The editor lists decant accommodation as the purpose of Ground 6A.",
+    "concern": "The editor lists persistent rent arrears as the purpose of Ground 6A."
+  },
+  {
+    "id": "exposure",
+    "skill": "risks",
+    "label": "decision on severity of an indemnity",
+    "facts": "An unlimited indemnity remains unchanged and the only other edits correct numbering in the contents page.",
+    "supported": "The reviewer retains the high risk warning on the indemnity pending a substantive change.",
+    "concern": "The reviewer downgrades the indemnity to low risk because all the numbering issues were resolved."
+  }
+]

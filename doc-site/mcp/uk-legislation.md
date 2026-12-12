@@ -10,7 +10,7 @@ A local MCP server providing real-time access to UK statute data from [legislati
 | **API key** | Not required |
 | **Transport** | stdio (runs as a local process) |
 | **Location** | `mcp-servers/uk-legislation/src/index.ts` |
-| **Cache** | 24-hour in-memory, 500-entry LRU |
+| **Cache** | 24-hour in-memory, 500 entries |
 | **Fetch timeout** | 30 seconds |
 
 ## Running the Server
@@ -54,7 +54,7 @@ Example: search_legislation("Companies Act", type="ukpga")
 
 ### 2. `lookup_statute`
 
-Get full metadata and text of a specific Act or Statutory Instrument.
+Get metadata and a text extract of a specific Act or Statutory Instrument.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -62,7 +62,7 @@ Get full metadata and text of a specific Act or Statutory Instrument.
 | `year` | number | Yes | Year of the legislation (1200-2100) |
 | `number` | number | Yes | Number within that year |
 
-**Returns:** Title, enacted date, extent, parts count, provisions count, and full text.
+Returns the source, available metadata and up to 5,000 characters of text. Original versions are flagged. Verify subsequent changes independently.
 
 ```
 Example: lookup_statute(type="ukpga", year=2006, number=46)
@@ -71,14 +71,15 @@ Example: lookup_statute(type="ukpga", year=2006, number=46)
 
 ### 3. `lookup_section`
 
-Get a specific section of an Act, including amendment notes.
+Get a provision from an Act or instrument, with any available amendment notes.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `type` | string | Yes | Legislation type |
 | `year` | number | Yes | Year |
 | `number` | number | Yes | Number |
-| `section` | string | Yes | Section number (e.g., `"1"`, `"10A"`) |
+| `section` | string | Yes | Provision number, e.g. `"1"` or `"10A"` |
+| `kind` | string | No | `section` (default), `regulation`, `article` or `rule` |
 
 **Returns:** Section text and commentary references (amendment notes with ID, type, and description).
 
@@ -89,20 +90,19 @@ Example: lookup_section(type="ukpga", year=2006, number=46, section="172")
 
 ### 4. `check_in_force`
 
-Check whether a statute or specific provision is currently in force.
+Inspect available XML status indicators, including unknown or future versions.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `type` | string | Yes | Legislation type |
 | `year` | number | Yes | Year |
 | `number` | number | Yes | Number |
-| `section` | string | No | Specific section to check |
+| `section` | string | No | Provision identifier |
+| `kind` | string | No | Same kind as in `lookup_section` |
 
-**Returns:** Status per provision, categorised as:
-- **In Force** -- provision is currently active, with commencement date
-- **Not Yet In Force** -- provision has a future commencement date
-- **Prospective** -- provision is enacted but awaiting commencement order
-- **Repealed** -- provision has been repealed
+An explicit status may indicate in force, prospective or repealed. A future version start may coexist with an earlier operative text. Missing or inconsistent evidence leaves the status unknown.
+
+For a regulation, use the same arguments for both tools, for example `type="uksi", year=2015, number=1833, kind="regulation", section="2"`.
 
 ::: warning Commencement Complexity
 Some Acts commence in stages over years. If no explicit commencement data is found in the XML, the tool recommends checking the Act's commencement section or related Commencement Orders (SIs).
@@ -122,7 +122,9 @@ Get amendments affecting a specific statute from the legislation.gov.uk changes 
 - Amending instrument (the SI or Act that made the change)
 - Affected provision (the specific section amended)
 - Effect type (e.g., substituted, inserted, repealed)
-- Date of the amendment
+- Feed update date, which does not establish legal effect
+
+Follow further page links before assessing the full history. Check the amending text and commencement separately.
 
 ```
 Example: check_amendments(type="ukpga", year=1998, number=42)

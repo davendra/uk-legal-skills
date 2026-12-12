@@ -32,7 +32,7 @@ The brief is built in phases, each becoming a section of the final pack:
 
 | Phase | What it produces |
 |-------|------------------|
-| **Phase 0 -- Escalation check** | Runs first. Scans for active litigation, regulator action, a personal-data breach affecting 100+ subjects, criminal-liability exposure, an imminent limitation period (under 30 days), director personal liability, or a whistleblowing disclosure |
+| **Phase 0 -- Escalation check** | Runs first. Scans for active litigation, regulator action, a suspected or actual personal data breach requiring urgent assessment, criminal-liability exposure, an imminent limitation period (under 30 days), director personal liability, or a whistleblowing disclosure |
 | **Phase 1 -- Matter context** | Title, reference, type, stage, counterparty, effective date, key dates, governing law, open/closed status -- confirmed England and Wales |
 | **Phase 2 -- Document inventory** | One row per document, sorted most-recent-first; documents referenced elsewhere but not provided are listed as `referenced -- not provided` so they can be chased |
 | **Phase 3 -- Prior review consolidation** | Folds every prior deep-skill output into outstanding 🔴 HIGH risks, 🟡 MEDIUM risks, resolved/mitigated items, and negotiation status (on the table / counterparty agreed / unresolved) |
