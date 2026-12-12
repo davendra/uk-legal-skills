@@ -227,7 +227,7 @@ Then run the parity check to confirm the skill, its agent (if any), the `legal/S
 npm run test:skills
 ```
 
-This verifies skill/agent/router/registry parity across all 38 skills and 12 agents. If it fails, the error message tells you which of the four sources is out of step.
+This verifies skill/agent/router/registry parity across all 48 skills and 12 agents. If it fails, the error message tells you which of the four sources is out of step.
 
 ---
 

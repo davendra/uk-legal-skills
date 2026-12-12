@@ -14,6 +14,7 @@ export interface JudgmentDetail {
   judges: string[];
   parties: string[];
   body: string;
+  truncated: boolean;
 }
 
 const MAX_TEXT_LENGTH = 5000;
@@ -57,7 +58,8 @@ function extractNeutralCitation(text: string): string {
 }
 
 export function parseAtomEntries(parsed: Record<string, any>): CaselawSearchResult[] {
-  const entries = parsed?.feed?.entry ?? [];
+  if (!Object.hasOwn(parsed, "feed")) throw Error("Expected a Find Case Law Atom feed. Search results are unavailable.");
+  const entries = parsed.feed?.entry ?? [];
   const list = Array.isArray(entries) ? entries : entries ? [entries] : [];
   return list.map((entry: Record<string, any>): CaselawSearchResult => {
     const rawTitle = cleanText(extractText(entry?.title ?? ""));
@@ -102,20 +104,22 @@ export function parseJudgment(parsed: Record<string, any>): JudgmentDetail {
     parties.push(cleanText(partyMatch[1]), cleanText(partyMatch[2]));
   }
 
-  const body = truncate(cleanText(extractText(judgment?.judgmentBody ?? "")));
+  const fullBody = cleanText(extractText(judgment?.judgmentBody ?? ""));
 
+  const alias = judgment?.meta?.identification?.FRBRWork?.FRBRalias;
   const title =
-    cleanText(extractText(judgment?.meta?.identification?.FRBRWork?.FRBRalias)) ||
+    cleanText(extractText((Array.isArray(alias) ? alias[0] : alias)?.["@_value"] ?? alias)) ||
     (parties.length >= 2 ? `${parties[0]} v ${parties[1]}` : "Judgment");
 
   return {
     title,
     neutralCitation: extractNeutralCitation(title + " " + headerText),
-    court: cleanText(extractText(judgment?.header?.p ?? "")).split("\n")[0] ?? "",
+    court: cleanText(extractText(judgment?.meta?.proprietary?.court ?? "")),
     date,
     judges,
     parties,
-    body,
+    body: truncate(fullBody),
+    truncated: fullBody.length > MAX_TEXT_LENGTH,
   };
 }
 
@@ -140,4 +144,20 @@ export function dedupeByUri<T extends { uri: string }>(results: T[]): T[] {
     }
   }
   return out;
+}
+
+/** Full-text results require reading the cited passage before relying on it. */
+export async function sectionCandidates(queries: string[],
+    search: (query: string) => Promise<CaselawSearchResult[]>) {
+  let failed = 0;
+  const matches: CaselawSearchResult[] = [];
+  for (const query of queries) {
+    try {
+      matches.push(...await search(query));
+    } catch {
+      failed++;
+    }
+  }
+  if (failed === queries.length) throw Error("Section searches failed. No conclusion about relevant judgments is possible.");
+  return {matches:dedupeByUri(matches).slice(0,20), failed};
 }

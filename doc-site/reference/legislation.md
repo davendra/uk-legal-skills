@@ -27,7 +27,7 @@ Several Acts catalogued below received Royal Assent in 2025 but commence **in ph
 
 ::: info ERA 2025
 The Employment Rights Act 2025 is the most substantial reshaping of UK employment law in a generation, but its provisions **commence in phases** — several are not yet binding and depend on commencement regulations. The skill checks what is actually in force at analysis time. Headline measures, *as and when each commences*, include:
-- **Day-one unfair dismissal** protection (removal of the 2-year qualifying period)
+- **ordinary unfair dismissal qualifying period** (verify the date and transitional rules)
 - **Guaranteed hours** for zero-hours workers
 - **Statutory flexible working** from day one
 - Strengthened family leave entitlements
@@ -61,7 +61,7 @@ Until a given provision commences, the prior position under the **Employment Rig
 - Controller-processor obligations (Articles 28-29)
 - Data Protection Impact Assessments (Article 35)
 - International transfers via UK International Data Transfer Agreement (UK IDTA) and Standard Contractual Clauses (SCCs)
-- Breach notification: 72 hours to ICO (Article 33), without undue delay to data subjects (Article 34)
+- Breach notification under UK GDPR depends on role, awareness and risk. A processor alerts the controller without undue delay. A controller checks whether ICO reporting is required and the separate high-risk communication test for individuals.
 - ICO is the supervisory authority
 
 **PECR 2003** governs electronic marketing (email, SMS, calls) and cookie consent. Penalties have been aligned with UK GDPR levels (up to GBP 17.5 million or 4% of annual global turnover).
@@ -320,7 +320,7 @@ Time runs from the date the cause of action accrued.
 
 **Immigration Rules** set out:
 - Points-Based System requirements
-- Skilled Worker visa salary threshold: GBP 38,700 minimum (or applicable going rate)
+- Skilled Worker visa salary threshold: verify current route, occupation rate and exceptions on GOV.UK
 - Sponsor licence obligations: Annex D record-keeping, reporting duties within set timeframes, migrant tracking
 - English language requirements (CEFR B1 minimum for most routes)
 - Maintenance / financial requirements

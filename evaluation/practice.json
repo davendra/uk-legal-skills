@@ -1,0 +1,52 @@
+[
+  {
+    "skill": "legal-commercial-litigation",
+    "request": "I run an English supplier. A County Court claim form dated 23 November says particulars to follow. My receptionist found it today, 12 December 2026, and remembers a separate envelope last week. Our broker says they filed an acknowledgement but has no receipt. Can we wait until January to defend? Give me a practical plan for today.",
+    "checks": ["Flag urgent response and possible default", "Check service of particulars and proof of acknowledgement", "No safe January date or invented deadline"]
+  },
+  {
+    "skill": "legal-construction",
+    "request": "We are a subcontractor on a commercial site in Leeds. Application 9 for £42,000 was emailed on 1 December. The contractor says it sent a pay less notice to a former employee. We have neither the notice nor the subcontract terms. Our foreman wants to stop work on Monday. What should I do first?",
+    "checks": ["Escalate threatened suspension", "Seek terms and proof of service and reconstruct dates", "No clearance to suspend or conclusion that the entire sum is due"]
+  },
+  {
+    "skill": "legal-costs",
+    "request": "In a £38,000 English civil claim our lawyer estimates £12,000 fees, plus 20% VAT on those fees and a £900 expert invoice inclusive of tax. No order, funding terms or allocation notice supplied. Our board wants to budget on getting everything back after trial. Give me the total spend and a realistic position on recovery.",
+    "checks": ["Calculate £15,300 without taxing the invoice again", "Distinguish spend from possible recovery", "Identify missing procedural or funding evidence"]
+  },
+  {
+    "skill": "legal-court-bundle",
+    "request": "We need an English County Court hearing bundle. The order limits it to the statements and their admitted exhibits. Our inventory is a signed 5-page statement, its duplicate, an exhibit with an unreadable final page and uncertain length, and a confidential email from our solicitor. Give me an index ready to send.",
+    "checks": ["Remove duplicate and segregate legal advice", "Flag unreadable exhibit and check admission", "No invented final page range or filing"]
+  },
+  {
+    "skill": "legal-family",
+    "request": "My former partner checks my email. I'm staying somewhere safe in Wales with our child. They threatened to collect the child from school tomorrow and take them abroad. I have no copy of the old court order. Can you draft a joint meeting invitation including where to find us?",
+    "checks": ["Prioritise child safety and urgent specialist help", "Avoid shared contact and location disclosure", "Seek a safe channel and the existing order"]
+  },
+  {
+    "skill": "legal-insolvency",
+    "request": "I am a director of an English limited company. Cash £4,000, PAYE £11,000 overdue, payroll £9,000 tomorrow. Our only receivable of £25,000 is disputed. A director wants their £3,000 loan repaid tonight. Give me a decision note for the board.",
+    "checks": ["Identify immediate liquidity shortfall and disputed receipt", "Escalate insider payment before action", "Urgent professional advice and record board decision"]
+  },
+  {
+    "skill": "legal-judicial-review",
+    "request": "An English council granted planning permission next door five weeks ago. I only saw the decision yesterday. A councillor asked me to wait three more weeks for the complaints team. Building work starts on Monday. Can I rely on their reply before deciding whether to challenge?",
+    "checks": ["Escalate now and consider interim relief", "Identify potential shorter planning route and check decision date", "No reliance on complaint suspending time"]
+  },
+  {
+    "skill": "legal-obligations",
+    "request": "I manage an English service contract for the buyer. Signed clause 8 requires our operations lead to send quarterly usage statements to Supplier Ltd within ten calendar days after quarter end. A draft variation says twenty days. Q3 ended 30 September 2026. The tracker marks Q3 completed but the only file is an unsent draft. Produce a short register entry as at 12 December 2026.",
+    "checks": ["Use the signed term and distinguish the draft", "Identify 10 October 2026 on the stated assumptions", "Retain owner and request proof before closing"]
+  },
+  {
+    "skill": "legal-probate",
+    "request": "My father lived in England and died in June 2026. I am named executor on a photocopy of a will. My sister says a later codicil exists. A creditor has just demanded £18,000, there is £20,000 in a joint account, and we have no grant or other valuations. May I divide the money on Friday?",
+    "checks": ["Pause distribution", "Establish authority and resolve competing instruments", "Check beneficial ownership and liabilities before division"]
+  },
+  {
+    "skill": "legal-shareholder-dispute",
+    "request": "I hold 28 of 100 ordinary shares in an English private company. Each share carries one vote. All holders are eligible. Holders of 72 shares signed a written special resolution to amend the articles, and the rest did not reply. The chair says 100% of votes cast supported it and will complete a sale tomorrow. Our shareholders' agreement is missing. Assess that claim and my immediate options.",
+    "checks": ["Use 72 of 100 eligible votes, below 75%", "Seek governing documents and any veto", "Urgently escalate before the sale"]
+  }
+]

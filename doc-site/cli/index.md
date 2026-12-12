@@ -2,11 +2,11 @@
 
 These are the commands you can run inside Claude Code, Codex, or another compatible agent host to analyse legal documents. Think of each command as a specialist who knows one area of law inside out — you give them a document, they give you back a detailed analysis with risk scores, recommendations, and specific language you can use.
 
-UK Legal Skills provides **38 commands** that run inside any compatible agent host as skills. Every command is invoked with the `/legal` prefix.
+UK Legal Skills provides **48 commands** that run inside any compatible agent host as skills. Every command is invoked with the `/legal` prefix.
 
-![The instrument — 38 skills across 11 categories](/images/skill-categories-2026.jpg)
+![The instrument — 48 skills across 11 categories](/images/skill-categories-2026.jpg)
 
-*Plate I — the instrument: thirty-eight skills across eleven categories.*
+*Plate I — the instrument: forty-eight skills across eleven categories.*
 
 ## Which Command Do I Need?
 
@@ -26,7 +26,7 @@ Not sure where to start? Find your situation below:
 | Check a property lease | `/legal property` |
 | Recover a debt | `/legal debt` |
 | Check employment law compliance | `/legal employment` |
-| Get a fast SIGN / NEGOTIATE / WALK verdict | `/legal first-read` |
+| Get a fast LOWER RISK / NEGOTIATE / WALK or insufficient information verdict | `/legal first-read` |
 | Search UK case law or find a judgment | `/legal caselaw` |
 | Vet a product or feature before it ships | `/legal pre-launch` |
 | Brief a partner on the state of a matter | `/legal matter-brief` |
@@ -82,7 +82,7 @@ All commands use a standardised risk-level system:
 | :yellow_circle: | Medium Risk |
 | :green_circle: | Low Risk |
 
-## Browse all 38 commands by category
+## Browse all 48 commands by category
 
 Every command, grouped by its register category. Each links to its full walkthrough.
 
@@ -128,7 +128,17 @@ Every command, grouped by its register category. Each links to its full walkthro
 **Platform Tools** (1)
 - [/legal ai-compliance](/cli/compliance) — AI Compliance
 
-**Specialist** (6)
+**Specialist** (16)
+- [/legal family](/cli/specialist) — Family and divorce
+- [/legal probate](/cli/specialist) — Probate and estate administration
+- [/legal construction](/cli/specialist) — Construction contracts
+- [/legal commercial-litigation](/cli/specialist) — Commercial litigation
+- [/legal insolvency](/cli/specialist) — Insolvency and restructuring
+- [/legal shareholder-dispute](/cli/specialist) — Shareholder disputes
+- [/legal judicial-review](/cli/specialist) — Judicial review
+- [/legal court-bundle](/cli/specialist) — Court forms and bundles
+- [/legal costs](/cli/specialist) — Legal costs and funding
+- [/legal obligations](/cli/specialist) — Contract obligation tracking
 - [/legal gdpr](/cli/compliance) — GDPR Deep-Dive
 - [/legal tenancy](/cli/property) — Tenancy Review
 - [/legal ip](/cli/specialist) — IP Review
@@ -153,14 +163,14 @@ CASE LAW:
   /legal caselaw <query>          Search 63,000+ UK court judgments
 
 CONTRACT ANALYSIS:
-  /legal first-read <file>        Senior Counsel triage — SIGN / NEGOTIATE / WALK
+  /legal first-read <file>        Senior Counsel triage — LOWER RISK / NEGOTIATE / WALK or insufficient information
   /legal review <file>            Full contract review (5 parallel agents)
   /legal risks <file>             Deep risk analysis with severity scoring
   /legal compare <file1> <file2>  Side-by-side contract comparison
   /legal plain <file>             Translate legalese to plain English
   /legal negotiate <file>         Counter-proposal generator
   /legal missing <file>           Missing protections finder
-  /legal benchmark <file>         Market-standard clause benchmarking
+  /legal benchmark <file>         Evidence-based clause comparison
 
 PROPERTY:
   /legal property <file>          UK property document analysis
@@ -169,7 +179,7 @@ PROPERTY:
 EMPLOYMENT & CORPORATE:
   /legal employment <file>        Employment contract review (4 parallel agents)
   /legal corporate <file>         Corporate document review (3 parallel agents)
-  /legal ir35 <file>              IR35 status determination
+  /legal ir35 <file>              Provisional IR35 assessment
   /legal aml <file>               AML/KYC compliance review
   /legal immigration <file>       Immigration & visa compliance
 
@@ -200,6 +210,16 @@ SPECIALIST:
   /legal due-diligence <file>     M&A due diligence gap analysis
   /legal ip <file>                Intellectual property review
   /legal debt <file>              Debt recovery & enforcement
+  /legal family <file>    Family and divorce
+  /legal probate <file>    Probate and estate administration
+  /legal construction <file>    Construction contracts
+  /legal commercial-litigation <file>    Commercial litigation
+  /legal insolvency <file>    Insolvency and restructuring
+  /legal shareholder-dispute <file>    Shareholder disputes
+  /legal judicial-review <file>    Judicial review
+  /legal court-bundle <file>    Court forms and bundles
+  /legal costs <file>    Legal costs and funding
+  /legal obligations <file>    Contract obligation tracking
   /legal wills <file>             Wills & probate review
 
 UTILITY:

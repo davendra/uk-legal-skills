@@ -34,3 +34,6 @@ doc-site/.vitepress/dist/
 
 # Vercel
 .vercel/
+
+# Private local matter snapshots
+.legal-matters/

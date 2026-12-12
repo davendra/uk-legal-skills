@@ -23,7 +23,7 @@ under the laws of England and Wales.
 
 ## Executive Summary
 
-This is an 18-month information security consultancy engagement under which the Consultant supplies a named individual to the Client's premises for a minimum of three days a week at a day rate of GBP 1,200. The drafting is competent and the liability, confidentiality, and regulatory-compliance clauses are broadly fair. The principal concern is **off-payroll (IR35) status risk**: a fettered substitution right, fixed minimum on-site days, and Client-supplied facilities point towards a relationship that could be treated as deemed employment, with the Client (a medium/large business) carrying the status-determination obligation. Resolve the IR35 exposure and tighten the substitution and personal-data clauses before signing.
+This is an 18-month information security consultancy engagement under which the Consultant supplies a named individual to the Client's premises for a minimum of three days a week at a day rate of GBP 1,200. The drafting is competent and the liability, confidentiality, and regulatory-compliance clauses are broadly fair. The principal concern is **off-payroll (IR35) status risk**: a fettered substitution right, fixed minimum on-site days, and Client-supplied facilities point towards a relationship that could be treated as deemed employment, subject to checks on the supply chain, client status and actual working practices. Resolve the IR35 exposure and tighten the substitution and personal-data clauses before signing.
 
 ## Contract Details
 
@@ -52,11 +52,10 @@ This is an 18-month information security consultancy engagement under which the 
 
 > **What it says (quoted):** *"The Consultant shall provide the Services at the Client's premises … for a minimum of 3 (three) days per week"* (cl. 3.3), and *"The Consultant may substitute Marcus Webb with an alternative consultant … provided that the Client has given its prior written approval … The substitute must hold current SC security clearance"* (cl. 3.5).
 
-- **Plain-English meaning:** A named person must do the work in person, on the Client's premises, on fixed days each week, and the Consultant can only send someone else if the Client agrees first. In practice the Consultant cannot freely swap people in and out.
-- **Why it matters:** These are three of the classic markers HMRC weighs when deciding whether an off-payroll engagement is really *deemed employment* under the IR35 / off-payroll rules. A substitution right that is fettered by Client approval is weak evidence of genuine self-employment; fixed minimum days and Client-controlled facilities point the same way (*personal service*, *control*, *mutuality*). Because the Client is a medium/large business, **the Client — not the Consultant's company — carries the status-determination obligation** and the PAYE/NICs exposure if the determination is wrong. The skill flags this as 🔴 High and confirms the current off-payroll regime against live legislation before relying on it.
-- **Suggested replacement language:** *"The Consultant may provide the Services through any suitably qualified and security-cleared personnel of its choosing and may substitute such personnel at its discretion, subject only to the substitute holding current SC clearance; the Client's consent is not required. The Consultant shall determine the manner, hours, and location in which the Services are performed, save where physical site access is operationally necessary."* Pair this with a contemporaneous Status Determination Statement (CEST or equivalent) retained on file.
+- **Plain-English meaning** — The consultant must provide at least three days on site per week. A replacement needs prior written approval and current clearance. These words alone do not identify fixed weekdays or show how approval works in practice.
+- **Why it matters** — Check who can reject a substitute and why, how the work is controlled and whether site access explains the restrictions. The contract alone leaves these issues open. Check the client’s UK connection, size and actual role against [HMRC guidance](https://www.gov.uk/guidance/off-payroll-working-for-clients). Identify the deemed employer separately if Chapter 10 applies.
+- **Next step** — Verify working practice before amending the clause. Document any genuine substitution process, payment and security requirements. If Chapter 10 applies, check the client’s reasoned decision reaches the worker and direct counterparty. Record any CEST evidence separately.
 
-::: details Why this single clause moves the score
 The IR35 markers sit inside the 25%-weighted **Risk** lane and the 20%-weighted **Compliance** lane, so a 🔴 finding here pulls the aggregate Contract Safety Score down materially even though most of the agreement is well drafted. That is why an otherwise tidy contract lands at *Caution* rather than *Good*.
 :::
 
@@ -88,13 +87,13 @@ IP ownership (cl. 6) correctly vests bespoke Deliverables in the Client on payme
 
 ## Compliance Flags
 
-- **IR35 / off-payroll working** — status-determination obligation sits with the Client; verify the current regime against legislation.gov.uk before finalising.
+- **IR35 / off-payroll working** — verify scope, actual practice, who must decide status and who must operate payroll.
 - **UK GDPR / Data Protection Act 2018** — processor terms deferred to an unseen DPA; Article 28 compliance cannot be confirmed.
 - **FCA/PRA outsourcing** — cl. 11 co-operation is present and adequate for a regulated client.
 
 ## Negotiation Priorities
 
-1. **Fix the IR35 markers** — unfettered substitution wording plus a documented status determination (proposed language above).
+1. **Check the engagement** — reconcile actual practice and contract terms and document the applicable status process.
 2. **Attach the DPA** — bring Article 28 processor terms into the agreement or annex the executed DPA before signing.
 3. **Re-base the liability cap** — replace "greater of" with a single fixed cap proportionate to fees.
 
@@ -103,7 +102,7 @@ IP ownership (cl. 6) correctly vests bespoke Deliverables in the Client on payme
 1. [ ] Send the substitution and minimum-on-site-days redrafts (cll. 3.3 / 3.5) and request a Status Determination Statement.
 2. [ ] Request the referenced Data Processing Agreement and confirm UK GDPR Article 28 coverage.
 3. [ ] Re-negotiate the liability cap (cl. 9.2) to a single fixed figure.
-4. [ ] Run `/legal ir35` on this contract for a dedicated off-payroll status determination.
+4. [ ] Run `/legal ir35` on this contract for a provisional off-payroll assessment.
 5. [ ] Run `/legal report-pdf` to produce a client-ready PDF of this analysis.
 6. [ ] Consult a qualified solicitor before signing.
 
@@ -119,5 +118,5 @@ The report above saves to your working directory as `CONTRACT-REVIEW-[name]-[dat
 
 - [/legal review](/cli/contract-analysis) — the flagship command that produces this report.
 - [/legal report-pdf](/cli/utilities#legal-report-pdf) — turn the report into a branded PDF.
-- [/legal ir35](/cli/employment) — dedicated off-payroll status determination for the kind of risk flagged above.
+- [/legal ir35](/cli/employment) — provisional off-payroll assessment for the kind of risk flagged above.
 - [/legal negotiate](/cli/contract-analysis) — generate counter-proposal language for the risky clauses.

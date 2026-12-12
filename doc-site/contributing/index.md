@@ -77,7 +77,7 @@ npm test
 ```
 
 ::: warning
-Run `npm run test:skills` before submitting a PR. It verifies that the 38 skills, 12 agents, the `legal/SKILL.md` router table, and `registry/skill-registry.json` all stay in sync, and CI runs the same check.
+Run `npm run test:skills` before submitting a PR. It verifies that the 48 skills, 12 agents, the `legal/SKILL.md` router table, and `registry/skill-registry.json` all stay in sync, and CI runs the same check.
 :::
 
 ## Pull Request Checklist

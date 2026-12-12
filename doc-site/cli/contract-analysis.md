@@ -14,13 +14,7 @@ Seven commands for reviewing, comparing, and benchmarking contracts under the la
 
 ## /legal first-read
 
-**Why use this?** A contract has just landed in your inbox and you need a view in seconds, not an afternoon. This is the senior-counsel triage: a sub-15-second opinionated first read that classifies the contract, scores the top issues on a likelihood × severity matrix, and hands you one verdict -- SIGN, NEGOTIATE, or WALK -- before you commit to a full review.
-
-The natural entry point. It does not exposit clause-by-clause -- it forms a view. Think of a senior partner reading a contract over coffee: fifteen seconds, one verdict, a tight risk matrix, and a steer. The deep work, if it is needed, follows -- RED-tier contracts auto-route to [/legal review](/cli/contract-analysis#legal-review).
-
-![First read (broadsheet rebrand) — the partner forms a view](/images/first-read-2026.jpg)
-
-*Plate II — the senior-counsel triage.*
+Use first-read to prioritise contract issues. Missing critical evidence takes priority over any verdict. Escalate serious risks to [/legal review](/cli/contract-analysis#legal-review).
 
 ### Syntax
 
@@ -32,10 +26,10 @@ Accepts all three input shapes: a file path, pasted contract text, or a URL to a
 
 ### What it does
 
-1. **Phase 0 -- Escalation check (runs first)**: Scans for signals that demand a solicitor *now* -- active litigation or pre-action correspondence (LBA, Part 36, claim form), regulator action (FCA, ICO, HMRC, SRA, CMA, Ofcom, HSE), a personal data breach affecting 100+ subjects or special-category/children's data, criminal-liability exposure (ECCTA failure-to-prevent fraud, MLR, bribery, sanctions), a limitation period under 30 days, director personal-liability indicators, or a whistleblowing disclosure. If any fire, the output is topped with an **ESCALATE -- INSTRUCT A SOLICITOR NOW** banner naming the trigger.
+1. **Phase 0 -- Escalation check (runs first)**: Scans for signals that demand a solicitor *now* -- active litigation or pre-action correspondence (LBA, Part 36, claim form), regulator action (FCA, ICO, HMRC, SRA, CMA, Ofcom, HSE), an actual or suspected personal data breach needing urgent assessment, criminal-liability exposure (ECCTA failure-to-prevent fraud, MLR, bribery, sanctions), a limitation period under 30 days, director personal-liability indicators, or a whistleblowing disclosure. If any fire, the output is topped with an **ESCALATE -- INSTRUCT A SOLICITOR NOW** banner naming the trigger.
 2. **Phase 1 -- Classify**: Identifies the contract type in the first pass and calibrates severity and likelihood priors against it (see the type lookup below).
 3. **Phase 2 -- Matrix**: Picks the top five issues maximum (fewer is better on a clean contract), scores each for severity and likelihood, and reads off the tier.
-4. **Phase 3 -- Verdict**: Returns one editorial headline -- SIGN, NEGOTIATE, or WALK -- with a two-to-three-sentence partner-style rationale.
+4. **Phase 3 -- Verdict**: Returns one editorial headline -- LOWER RISK, NEGOTIATE, WALK or INSUFFICIENT INFORMATION -- with a two-to-three-sentence partner-style rationale.
 5. **Phase 4 -- Auto-escalate**: Where the trigger conditions fire, ends with an explicit hand-off to [/legal review](/cli/contract-analysis#legal-review) for the full five-agent deep dive.
 
 ### Contract types it triages
@@ -84,7 +78,8 @@ This skill weights likelihood deliberately -- the half the deeper reviews tend t
 
 | Verdict | When |
 |---------|------|
-| **SIGN** | Only GREEN and YELLOW issues. Within market norms for the type. A defensible commercial decision today. |
+| **INSUFFICIENT INFORMATION** | Identify material gaps and defer the verdict. |
+| **LOWER RISK** | Only green or yellow issues with adequate evidence. Obtain final review. |
 | **NEGOTIATE** | YELLOW plus AMBER, where the AMBER is fixable in a single round of mark-up. Worth pushing back on; not worth walking. |
 | **WALK** | Any RED-tier issue, or AMBER concentrated in unilateral terms (one-sided termination, uncapped indemnity, broad assignment, sole-discretion drafting). Not salvageable as written without a structural rewrite. |
 
@@ -110,9 +105,9 @@ In those cases the output ends with an explicit line pointing to [/legal review]
 `FIRST-READ-[short-name]-[date].md` containing:
 - The canonical AI-generated legal analysis disclaimer (and, where triggered, the ESCALATE banner above it)
 - A metadata table (contract type, parties, effective date, governing law, analysis date)
-- The **VERDICT** headline (SIGN / NEGOTIATE / WALK) with a partner-voice rationale
+- The **VERDICT** headline (LOWER RISK / NEGOTIATE / WALK or insufficient information) with a partner-voice rationale
 - The risk matrix (up to five issues, each with severity, likelihood, tier, and a one-line rationale)
-- A "Top 3 to push back on" or "Top 3 walk-away reasons" list (omitted when the verdict is SIGN)
+- A "Top 3 to push back on" or "Top 3 walk-away reasons" list (omitted when the verdict is LOWER RISK)
 - A hand-off to `/legal review` for the full deep dive
 
 ::: warning Plain-text tiers, not the usual indicators
@@ -200,7 +195,7 @@ Deep clause-by-clause risk analysis with severity scoring and financial exposure
 
 ### What it checks
 
-Every clause is scored 1--10 across these risk categories:
+For each assessable clause, rate severity from 1 to 10. Flag unknowns separately. The review covers these categories.
 
 | Category | Examples |
 |----------|---------|
@@ -233,9 +228,9 @@ The command specifically hunts for patterns that are commonly missed:
 ### Output
 
 `RISK-ANALYSIS.md` containing:
-- Overall risk score (X/10)
+- Highest unresolved severity out of 10 when coverage is complete
 - Risk matrix table with financial exposure per clause
-- Total estimated financial exposure
+- Supported estimates, with overlapping losses and unquantifiable exposure identified
 - Detailed analysis per risky clause with quoted text, plain English, and replacement language
 - Hidden risks section
 - Top 5 priorities to fix first
@@ -384,9 +379,9 @@ Finds protections that should be present but are not.
 
 1. Classifies the contract type.
 2. Compares against a comprehensive checklist of protections expected for that type (SaaS, employment, NDA, MSA, partnership, lease, etc.).
-3. For each missing protection, provides:
+3. Separates unreadable or unseen terms from confirmed omissions. An unsupported assertion about an unseen clause needs its own warning. For each confirmed omission, the report provides the following.
    - Why it matters
-   - Urgency rating: **Critical**, **High**, **Medium**, or **Low**
+   - Urgency rating of **Critical**, **Important** or **Recommended**
    - Ready-to-insert clause language
 
 ### Example
@@ -405,7 +400,7 @@ Finds protections that should be present but are not.
 
 **Why use this?** Is this contract fair? How does it compare to what is standard in the market?
 
-Compares every clause against England and Wales market-standard positions.
+Compare contract terms with relevant market evidence. The embedded examples illustrate possible negotiating positions.
 
 ### Syntax
 
@@ -416,8 +411,8 @@ Compares every clause against England and Wales market-standard positions.
 ### What it does
 
 1. Classifies the contract into one of 14 types: SaaS, services, employment, NDA, freelancer/contractor, commercial lease, shareholder agreement, partnership, supply, distribution, investment, franchise, licence, or loan agreement.
-2. Compares **80+ clause categories** against market-standard benchmarks for that type.
-3. For each clause, scores the deviation from market norm and identifies whether the position favours the drafter or the counterparty.
+2. Checks the source, period, comparable transactions and method behind any claimed benchmark.
+3. Explains the practical effect for each party and flags unsupported claims. Material evidence gaps prevent an overall market score.
 
 ### Example
 
@@ -427,8 +422,8 @@ Compares every clause against England and Wales market-standard positions.
 
 ### Output
 
-`BENCHMARK-REPORT-[name]-[date].md` containing:
+The report is saved as `MARKET-BENCHMARK-[identifier]-[YYYY-MM-DD].md` and covers the following.
 - Contract type classification
-- Market benchmark scorecard
+- Evidence coverage and any supported market score
 - Clause-by-clause deviation analysis
 - Renegotiation priorities ranked by impact

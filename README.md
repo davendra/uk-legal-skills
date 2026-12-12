@@ -6,13 +6,13 @@
 
 <p align="center">
   <em>A junior counsel in your pocket.</em><br>
-  Thirty-eight legal skills, twelve agents, and the entirety of England &amp; Wales statute and case law — assembled into a single quiet assistant for <a href="https://claude.com/claude-code">Claude Code</a>, run as <code>/legal</code> commands.
+  Forty-eight legal skills, twelve agents and access to legislation and case law — assembled into a single quiet assistant for <a href="https://claude.com/claude-code">Claude Code</a>, run as <code>/legal</code> commands.
 </p>
 
 <p align="center">
   <a href="https://github.com/davendra/uk-legal-skills/actions/workflows/ci.yml"><img src="https://github.com/davendra/uk-legal-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-FSL--1.1--Apache--2.0-8b1f1f?style=flat-square&labelColor=1a1410" alt="License: FSL-1.1-Apache-2.0"></a>
-  <a href="registry/skill-registry.json"><img src="https://img.shields.io/badge/skills-38-8b1f1f?style=flat-square&labelColor=1a1410" alt="38 skills"></a>
+  <a href="registry/skill-registry.json"><img src="https://img.shields.io/badge/skills-48-8b1f1f?style=flat-square&labelColor=1a1410" alt="48 skills"></a>
   <a href="agents/"><img src="https://img.shields.io/badge/agents-12-8b1f1f?style=flat-square&labelColor=1a1410" alt="12 agents"></a>
   <a href=".mcp.json"><img src="https://img.shields.io/badge/MCP%20servers-3-8b1f1f?style=flat-square&labelColor=1a1410" alt="3 MCP servers"></a>
   <a href="#-jurisdiction--legal-currency"><img src="https://img.shields.io/badge/jurisdiction-England%20%26%20Wales-3d6a4a?style=flat-square&labelColor=1a1410" alt="England & Wales"></a>
@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://ailegal.the-counsel.co.uk"><b>📖 Documentation</b></a> ·
   <a href="#-quick-start"><b>⚡ Quick start</b></a> ·
-  <a href="#-the-38-commands"><b>🧭 Commands</b></a> ·
+  <a href="#-the-48-commands"><b>🧭 Commands</b></a> ·
   <a href="https://the-counsel.co.uk"><b>🌐 Hosted version</b></a>
 </p>
 
@@ -31,6 +31,29 @@
 > **Not legal advice.** Everything here is AI-generated legal *analysis* and *drafting*, intended as a starting point. It is **not** a substitute for a qualified solicitor, and it covers **England & Wales only**. Always have a solicitor review before you sign a contract or rely on a generated document.
 
 ---
+
+## Local use and verification
+
+For Codex or another host that discovers SKILL.md folders, run `python3 scripts/prepare_skills.py .agents/skills` from a project checkout. This stages the router, commands and supporting files without replacing existing skill folders. Use `$legal` or a named skill such as `$legal-obligations` on hosts that use dollar invocation. The existing Claude installer remains available.
+
+For optional reports install `python3 -m pip install -r requirements-reports.txt` in a virtual environment. Supply explicit sources and fresh output names.
+
+```bash
+python3 scripts/legal_files.py export review.md review.pdf
+python3 scripts/legal_files.py export review.md review.docx
+python3 scripts/legal_files.py redline previous.md revised.md tracked.docx
+python3 scripts/legal_files.py save alpha brief.md
+python3 scripts/legal_files.py history alpha
+python3 scripts/legal_costs.py --net 12000 20 --gross 900
+```
+
+The cost estimator accepts net amounts with a specified tax percentage and gross amounts already including any tax. It calculates spending only. Verify the rates and invoices separately.
+
+Word revisions compare UTF-8 text. Layout, embedded objects and existing Word revisions are outside the comparison. PDF and Word reports support headings, paragraphs and simple pipe tables. Check output against the signed source. Matter snapshots are local plaintext in `.legal-matters/`. Use an approved private workspace and retention policy. A content hash detects accidental changes, without authenticating the author.
+
+**Validation on 12 December 2026** — One local model passed all structured checks in 94 of 253 synthetic cases. Independent legal review remains outstanding. A targeted run passed 13 of 41 cases. In a separate [matched decision test](evaluation/decision-review.md), both decisions passed in 3 of 11 pairs. Read the [review of all 48 commands](evaluation/command-review.md), [baseline results](evaluation/validation-2026-12-12.md), [targeted findings](evaluation/followup-review.md) and [live research checks](evaluation/research-2026-12-12.md).
+
+See [evaluation and review instructions](evaluation/README.md) for the test suite, primary-source checks and outstanding solicitor review. The [review register](registry/legal-reviews.json) tracks each file by digest. A blank review date means no independent approval has been recorded.
 
 ## The principle
 
@@ -44,7 +67,7 @@
 
 - [Quick start](#-quick-start)
 - [The first read](#-the-first-read)
-- [The 38 commands](#-the-38-commands)
+- [The 48 commands](#-the-48-commands)
 - [The panel — orchestrators & agents](#-the-panel--orchestrators--agents)
 - [System architecture](#-system-architecture)
 - [Jurisdiction & legal currency](#-jurisdiction--legal-currency)
@@ -79,11 +102,11 @@ cd uk-legal-skills
 ./install.sh
 ```
 
-`install.sh` copies the `/legal` router, all **38 skills**, **12 agents**, the PDF/ingestion scripts, and the contract template into `~/.claude/`. Restart Claude Code, then:
+`install.sh` copies the `/legal` router, all **48 skills**, **12 agents**, the PDF/ingestion scripts, and the contract template into `~/.claude/`. Restart Claude Code, then:
 
 ```
 /legal                       # the full command menu
-/legal first-read nda.pdf    # 15-second triage: SIGN / NEGOTIATE / WALK
+/legal first-read nda.pdf    # Preliminary triage: LOWER RISK / NEGOTIATE / WALK or insufficient information
 /legal review lease.docx     # full 5-agent review with a Safety Score
 /legal caselaw "unfair dismissal whistleblowing"
 ```
@@ -99,30 +122,20 @@ Input is always one of three shapes — a **file path**, **pasted text**, or a *
 
 ## ⚖️ The first read
 
-Most everyday legal work is *triage*: spotting the dangerous clause, the missing protection, the out-of-date statute. `/legal first-read` gives a Senior Counsel verdict in under fifteen seconds — **SIGN**, **NEGOTIATE**, or **WALK** — on a likelihood × severity matrix, then routes anything red to the deep five-agent review.
-
-<p align="center">
-  <img src="doc-site/public/images/first-read-2026.jpg" alt="The first read — SIGN, NEGOTIATE or WALK in under fifteen seconds" width="820">
-  <br><sub><em>Plate II — the first read: a verdict before the deep review. <code>contract → triage → SIGN · NEGOTIATE · WALK</code>.</em></sub>
-</p>
+Use `/legal first-read` for preliminary triage. It flags missing material before giving a provisional risk assessment. Use `/legal review` for a deeper analysis.
 
 ---
 
-## 🧭 The 38 commands
+## 🧭 The 48 commands
 
-Thirty-eight specialists, each one fluent in a single corner of England & Wales law. Invoke any with the `/legal` prefix.
-
-<p align="center">
-  <img src="doc-site/public/images/skill-categories-2026.jpg" alt="The instrument — 38 skills, by category" width="820">
-  <br><sub><em>Plate III — the instrument: thirty-eight skills, grouped by field.</em></sub>
-</p>
+Use the command names below or describe the desired outcome to the legal router. The new specialist workflows are draft checklists awaiting independent legal review.
 
 | Command | What it does |
 |---------|--------------|
 | **🔎 Case Law** | |
 | `/legal caselaw <query>` | Search 63,000+ UK judgments from Find Case Law (National Archives) by keyword, party, judge, statute section, or citation |
 | **📃 Contract Analysis** | |
-| `/legal first-read <file>` | Senior Counsel triage — a fast (<15s) SIGN / NEGOTIATE / WALK verdict with a severity × likelihood matrix |
+| `/legal first-read <file>` | Provisional triage — LOWER RISK / NEGOTIATE / WALK or insufficient information verdict with a severity × likelihood matrix |
 | `/legal review <file>` | **Flagship** — 5 parallel agents → a 0–100 Contract Safety Score, clause-by-clause analysis, prioritised fixes |
 | `/legal risks <file>` | Deep risk scoring (1–10 per clause) with estimated GBP exposure and hidden-risk detection |
 | `/legal compare <file1> <file2>` | Side-by-side diff of two versions, flagging dangerous changes with favourability analysis |
@@ -134,20 +147,20 @@ Thirty-eight specialists, each one fluent in a single corner of England & Wales 
 | `/legal tenancy <file>` | Tenancy review against Housing Act 1988, Tenant Fees Act 2019, and Renters' Rights Act 2025 with commencement checks |
 | **✍️ Document Generation** | |
 | `/legal nda <description>` | Generate a custom NDA — mutual, one-way, employee, or vendor |
-| `/legal terms <url>` | Generate UK GDPR / PECR-compliant terms of service by scanning what the site does |
-| `/legal privacy <url>` | Generate a privacy policy from detected data collection, referencing the ICO |
+| `/legal terms <url>` | Draft terms of service from product evidence and approved commercial instructions |
+| `/legal privacy <url>` | Draft a privacy notice and list the practices the controller needs to confirm |
 | `/legal agreement <type>` | Freelancer contracts, partnerships, SOWs, MSAs — with IR35-aware contractor provisions |
 | `/legal freelancer <file>` | Review from the freelancer's perspective: contractor traps, IR35 indicators, restrictive covenants |
 | **👔 Employment & Corporate** | |
 | `/legal employment <file>` | Employment review — **4 parallel agents** against ERA 2025 reforms, Equality Act 2010, WTR 1998 |
 | `/legal corporate <file>` | Corporate review — **3 parallel agents** against Companies Act 2006 and ECCTA 2023 |
-| `/legal ir35 <file>` | IR35 status determination — 7-factor HMRC CEST-aligned assessment with a confidence score |
+| `/legal ir35 <file>` | Compare terms and practice, identify off-payroll responsibilities and explain unresolved status issues |
 | `/legal aml <file>` | AML/KYC review against MLR 2017, POCA 2002, SAMLA 2018, and SRA obligations |
 | **🛡️ Compliance & Reporting** | |
 | `/legal compliance <url>` | Gap analysis across UK GDPR, DPA 2018, Equality Act 2010, PCI-DSS, PECR, Cyber Essentials |
 | `/legal legislation-tracker <file>` | Scan for statutory references and flag outdated, amended, or repealed legislation |
 | `/legal pre-launch <product>` | Forward-looking regulatory gate — Online Safety Act, UK GDPR, EU AI Act, FCA Consumer Duty, ICO Children's Code, ASA, PECR |
-| `/legal report-pdf` | Client-ready A4 PDF with score gauges, risk charts, and a prioritised action checklist |
+| `/legal report-pdf` | Export a selected analysis to A4 PDF or Word |
 | **🛒 Consumer & ESG** | |
 | `/legal consumer <file>` | Consumer compliance against CRA 2015, DMCCA 2024, CCR 2013, UCTA 1977 with CMA enforcement risk |
 | `/legal esg <file>` | ESG review — Modern Slavery Act s.54 audit, UK SRS readiness, climate disclosure gaps |
@@ -159,7 +172,7 @@ Thirty-eight specialists, each one fluent in a single corner of England & Wales 
 | `/legal immigration <file>` | Sponsor licence audits, Right to Work checks, Skilled Worker requirements, civil penalty exposure |
 | `/legal wills <file>` | Wills & probate — Wills Act 1837 execution, IHT planning, Inheritance Act 1975 claim risk, LPAs |
 | **📊 Business Intelligence** | |
-| `/legal benchmark <file>` | Benchmark every clause against England & Wales market standards (80+ benchmarks, 14 contract types) |
+| `/legal benchmark <file>` | Compare clauses with supplied market evidence and distinguish illustrative negotiating positions |
 | `/legal due-diligence <file>` | M&A due diligence — 60-item checklist across 8 categories |
 | `/legal board-pack <details>` | Companies Act-compliant minutes, resolutions, declarations, appointments, dividends |
 | `/legal regulatory-calendar` | 12-month filing calendar — Companies House, HMRC, ICO, FCA, SRA deadlines and penalties |
@@ -168,6 +181,19 @@ Thirty-eight specialists, each one fluent in a single corner of England & Wales 
 | `/legal ai-compliance <file>` | AI compliance self-assessment for law firms — SRA Standards, UK AI principles, ICO guidance, EU AI Act |
 | **🔧 Utility** | |
 | `/legal fetch-samples` | Find and catalogue public UK legal sample documents for testing |
+
+| Specialist command | Purpose |
+|---|---|
+| `/legal family` | Triage separation, divorce, children and financial arrangements |
+| `/legal probate` | Plan estate administration following a death |
+| `/legal construction` | Review project payment, delay, defects and adjudication issues |
+| `/legal commercial-litigation` | Prepare a civil commercial claim or defence and manage proceedings |
+| `/legal insolvency` | Triage distress, creditor pressure and restructuring choices |
+| `/legal shareholder-dispute` | Analyse deadlock, dilution, exclusion and shareholder remedies |
+| `/legal judicial-review` | Screen public decisions for urgent public law challenges |
+| `/legal court-bundle` | Select court forms and prepare a paginated bundle plan |
+| `/legal costs` | Compare costs exposure, retainers and litigation funding |
+| `/legal obligations` | Track duties, renewals, notice windows and performance evidence |
 
 > The always-current, machine-readable catalogue is [`registry/skill-registry.json`](registry/skill-registry.json), rendered into the [full command reference](https://ailegal.the-counsel.co.uk/reference/all-commands).
 
@@ -200,7 +226,7 @@ The remaining agents in [`agents/`](agents/) back individual skills. Change a su
 ## 🗺️ System architecture
 
 ```
-You → /legal router → 38 skills → (3 orchestrators fan out to 12 agents) → MCP servers → official UK sources → report
+You → /legal router → 48 skills → (3 orchestrators fan out to 12 agents) → MCP servers → official UK sources → report
 ```
 
 <p align="center">
@@ -242,7 +268,7 @@ Skills that need current law call three [Model Context Protocol](https://modelco
 | `caselaw` | caselaw.nationalarchives.gov.uk (Open Justice Licence) | `search_caselaw`, `lookup_judgment`, `summarise_judgment`, `get_judgments_for_section`, search-by-judge / party |
 | `lex` | Remote HTTP, semantic search over 63,000 judgments | complements the local `caselaw` server |
 
-The two local servers are TypeScript and need a one-time build (no API key — they query public government APIs):
+The two local servers are TypeScript and need a one-time build (public lookups need no API key):
 
 ```bash
 cd mcp-servers/uk-legislation && npm install && npm run build
@@ -253,7 +279,7 @@ cd ../caselaw && npm install && npm run build
 
 ## 📊 Risk scoring
 
-Every finding carries a standardised severity, and the flagship review aggregates them into a single 0–100 **Contract Safety Score** — written the way solicitors read, with the precise statute in the margin.
+A complete flagship review combines five assessments in a 0–100 **Contract Safety Score**. Missing evidence can prevent a score. Keep critical findings visible regardless of the total. See [how to read clause and overall scores](doc-site/concepts/risk-scoring.md).
 
 <p align="center">
   <img src="doc-site/public/images/risk-scoring-2026.jpg" alt="Risk scoring — the methodology" width="820">
@@ -288,7 +314,7 @@ A skill is just Markdown the host reads and executes — portable, auditable, fo
 ```
 uk-legal-skills/
 ├── legal/SKILL.md         # the /legal router — entry point + disclaimer
-├── skills/legal-*/         # 38 self-contained skill prompts
+├── skills/legal-*/         # 48 self-contained skill prompts
 ├── agents/legal-*.md       # 12 subagent prompts (orchestrator workers + specialists)
 ├── mcp-servers/            # uk-legislation & caselaw MCP servers (TypeScript)
 ├── scripts/                # PDF generation, document ingestion, audit/parity scripts
@@ -307,7 +333,7 @@ uk-legal-skills/
 A small audit suite keeps skills, agents, router, registry, and docs in lockstep (Node 18+):
 
 ```bash
-npm run test:skills        # 38-skill ↔ 12-agent ↔ router ↔ registry parity guard
+npm run test:skills        # 48-skill ↔ 12-agent ↔ router ↔ registry parity guard
 npm run test:docs          # regenerate the command reference and check docs parity
 npm run test:evaluations   # validate the expected-findings eval corpus
 npm run docs:generate      # rebuild the command reference from the registry
@@ -335,7 +361,7 @@ This repository is the source-available **skills engine**; The Counsel is a sepa
 <details>
 <summary><b>Do I need an API key?</b></summary>
 
-Not for the `/legal` commands — the agent host (Claude Code) provides model access. The MCP servers also need no key; they query public government APIs.
+Not for the `/legal` commands — the agent host (Claude Code) provides model access. Public lookups need no credentials. Optional case summaries use ANTHROPIC_API_KEY in the server environment. Never paste credentials into chat.
 </details>
 
 <details>
@@ -380,7 +406,7 @@ The golden rules: **England & Wales only**, every output starts with the disclai
 ## 📚 Data sources & licences
 
 - **Legislation** — [legislation.gov.uk](https://www.legislation.gov.uk) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
-- **Case law** — [Find Case Law, The National Archives](https://caselaw.nationalarchives.gov.uk) under the [Open Justice Licence](https://caselaw.nationalarchives.gov.uk/open-justice-licence).
+- **Case law** — The [Open Justice Licence](https://caselaw.nationalarchives.gov.uk/open-justice-licence) permits reuse subject to conditions including attribution, currency and publication restrictions. Computational analysis falls outside that licence. Check the [Find Case Law terms](https://caselaw.nationalarchives.gov.uk/terms-of-use) and establish the applicable permission before such processing.
 
 Not affiliated with or endorsed by HM Government, HM Courts & Tribunals Service, or The National Archives.
 

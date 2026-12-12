@@ -72,7 +72,7 @@ The NDA includes:
 
 ## /legal terms
 
-Generates complete Terms of Service for a website or SaaS product by scanning what it does.
+Drafts terms for a website or SaaS product from the supplied evidence and approved commercial instructions.
 
 ### Syntax
 
@@ -94,7 +94,7 @@ Generates complete Terms of Service for a website or SaaS product by scanning wh
    - Target audience (B2B, B2C, age restrictions)
 
 2. **Generates Terms of Service** that are:
-   - UK GDPR / DPA 2018 / PECR compliant
+   - Checked for consistency with the privacy notice and consent process, with unresolved questions flagged
    - Tailored to what the website actually does
    - Written with plain English summaries for each section (inspired by Basecamp and Notion)
 
@@ -116,7 +116,7 @@ UK GDPR, Data Protection Act 2018, Consumer Rights Act 2015, Electronic Commerce
 
 ## /legal privacy
 
-Generates a privacy policy by detecting a website's actual data collection practices.
+Drafts a privacy notice from supplied records and observable evidence. A website scan cannot establish every processing activity. The draft identifies the facts that need controller confirmation.
 
 ### Syntax
 
@@ -144,7 +144,7 @@ Generates a privacy policy by detecting a website's actual data collection pract
    - Data subject rights (access, rectification, erasure, portability, objection)
    - Retention periods
    - Children's data provisions
-   - Breach notification procedures
+   - Rights requests, complaint handling and evidence still needed before publication
 
 ### Example
 
@@ -231,7 +231,7 @@ Generates Companies Act 2006 compliant board meeting documents.
 | `resolution` | Board Resolution | ss.281--283 CA 2006 (types of resolution) |
 | `written-resolution` | Written Resolution (Private Company) | ss.288--300 CA 2006 |
 | `conflict-declaration` | Conflict of Interest Declaration | s.177 CA 2006 (duty to declare interest) |
-| `director-appointment` | Director Appointment | s.167 CA 2006 (duty to notify Companies House) |
+| `director-appointment` | Director Appointment | s.167G CA 2006 (duty to notify Companies House) |
 | `dividend` | Dividend Declaration | s.830 CA 2006 (distributable profits) |
 | `allotment` | Share Allotment | ss.549--551, s.561 CA 2006 (authority to allot, pre-emption) |
 

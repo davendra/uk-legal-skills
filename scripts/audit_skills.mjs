@@ -33,12 +33,21 @@ const routerIds = [...router.matchAll(/\| `\/legal [^`]+` \| (legal-[^ |]+) \|/g
   .map((match) => match[1])
   .sort();
 
-if (skillIds.length !== 38) {
-  fail(`Expected 38 skills under skills/, found ${skillIds.length}.`);
+for (const file of ["legal/SKILL.md", ...skillFiles]) {
+  const id = path.basename(path.dirname(file));
+  const text = read(file);
+  if (!text.startsWith("---\nname: " + id + "\ndescription: ") ||
+      !/^---\nname: [a-z0-9-]+\ndescription: [^\n]+\n---\n/.test(text))
+    fail(file + " needs canonical skill metadata.");
+}
+if (new Set(routerIds).size !== routerIds.length || new Set(registryIds).size !== registryIds.length)
+  fail("Duplicate router or registry entry.");
+if (skillIds.length !== 48) {
+  fail(`Expected 48 skills under skills/, found ${skillIds.length}.`);
 }
 
-if (registryIds.length !== 38) {
-  fail(`Expected 38 skills in canonical registry, found ${registryIds.length}.`);
+if (registryIds.length !== 48) {
+  fail(`Expected 48 skills in canonical registry, found ${registryIds.length}.`);
 }
 
 for (const id of skillIds) {
