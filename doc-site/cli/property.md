@@ -78,21 +78,23 @@ Tenancy agreement review with full Renters' Rights Act 2025 compliance assessmen
 
 | Check | What is assessed |
 |-------|-----------------|
-| Section 21 abolition | Flags any no-fault eviction clauses (now unlawful) |
+| Section 21 abolition | Separate historic notices, transitional proceedings and the present possession route. |
 | Assured periodic tenancy conversion | Fixed-term ASTs are abolished; tenancy must be periodic |
 | Rent increase limits | Section 13 notice only, once per year, market rate cap |
 | Pet rights | Tenants can request pets; landlord cannot unreasonably refuse |
-| Decent Homes Standard | Property must meet the standard |
+| Decent Homes Standard | Check sector and commencement before assessing. |
 
-### Additional compliance checks
+### Additional compliance checks in England
+
+For a home in Wales use the [Welsh occupation contract framework](https://www.gov.wales/landlords-housing-law-has-changed-renting-homes), including conversion, written statements, fees, fitness and notice route. Skip the English checklist.
 
 | Area | What is assessed |
 |------|-----------------|
-| **Deposit protection** | 5-week cap (rent under GBP 50,000 p.a.), protection within 30 days, prescribed information served |
+| **Deposit protection** | Where the English cap applies, five weeks below £50,000 annual rent and six at or above it. Verify protection and prescribed information separately. |
 | **Safety compliance** | Gas Safety Certificate (annual), EICR (5-yearly), EPC (minimum E rating), smoke and CO detectors |
-| **Tenant Fees Act 2019** | Only permitted payments: rent, deposit, holding deposit (1 week), default fees |
+| **Tenant Fees Act 2019** | Check each English fee against the conditions in Schedule 1, including changes and early termination. |
 | **Section 48 notice** | Landlord address for service provided |
-| **How to Rent guide** | Current version served on tenant |
+| **Information duties** | Check the agreement, date, applicable information sheet and evidence of delivery. |
 
 ### Example
 

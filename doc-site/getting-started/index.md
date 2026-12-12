@@ -6,7 +6,7 @@ Whether you are a freelancer checking an IR35 clause, a landlord reviewing a ten
 
 This repository is **open source** and contains the legal skills, agents, and MCP servers only:
 
-- **38 skills** — commands you run inside Claude Code or another compatible agent host as `/legal <command>`. They are self-contained Markdown prompts; no runtime code, no shared library.
+- **48 skills** — commands you run inside Claude Code or another compatible agent host as `/legal <command>`. They are self-contained Markdown prompts; no runtime code, no shared library.
 - **12 agents** — parallel analysis agents that the `review`, `employment`, and `corporate` orchestrators launch to divide work the way a legal team would.
 - **MCP servers** — `uk-legislation` and `caselaw`, which query the public government legal data APIs (legislation.gov.uk and the National Archives caselaw service) so every analysis references the law as it stands today.
 
@@ -26,7 +26,7 @@ cd uk-legal-skills
 ./install.sh
 ```
 
-This copies the orchestrator, all 38 command skills, and the 12 agents into `~/.claude/skills/` and `~/.claude/agents/`. After installing, open your agent host and type `/legal` to see the full command menu. See [Installation](./installation) for the one-line installer, building the MCP servers, and uninstalling.
+This copies the orchestrator, all 48 command skills, and the 12 agents into `~/.claude/skills/` and `~/.claude/agents/`. After installing, open your agent host and type `/legal` to see the full command menu. See [Installation](./installation) for the one-line installer, building the MCP servers, and uninstalling.
 
 ## What Can It Actually Do?
 
@@ -94,7 +94,7 @@ Two additional orchestrators cover specialist areas:
 - **Employment review** — 4 parallel agents (contract, rights, discrimination, obligations)
 - **Corporate review** — 3 parallel agents (compliance, documents, risk)
 
-### 38 skills across 11 categories
+### 48 skills across 11 categories
 
 | Category | Skills |
 |----------|--------|

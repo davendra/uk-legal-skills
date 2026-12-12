@@ -1,8 +1,8 @@
 # Employment
 
-Employment law in the UK changed dramatically in 2025. These commands help you check whether employment contracts comply with the latest legislation -- including unfair dismissal from day one, flexible working rights, and the new zero-hours protections.
+Employment law in the UK changed dramatically in 2025. These commands help you check whether employment contracts comply with the latest legislation -- including ordinary unfair dismissal qualifying period, flexible working rights, and the new zero-hours protections.
 
-Three commands for employment contracts, IR35 determinations, and freelancer contract reviews.
+Three commands for employment contracts, IR35 assessments, and freelancer contract reviews.
 
 ![Employment review (broadsheet rebrand) — four agents in parallel](/images/employment-agents-2026.jpg)
 
@@ -14,7 +14,7 @@ Three commands for employment contracts, IR35 determinations, and freelancer con
 
 ## /legal employment
 
-**Why use this?** You are hiring someone, or you have been offered a job, and you want to make sure the contract is legally compliant and fair. This is especially important given the Employment Rights Act 2025, which introduces day-one unfair dismissal rights and other major reforms as its provisions are commenced — the skill checks what is actually in force before relying on any reform.
+**Why use this?** You are hiring someone, or you have been offered a job, and you want to make sure the contract is legally compliant and fair. This is especially important given the Employment Rights Act 2025, which introduces ordinary unfair dismissal qualifying period and other major reforms as its provisions are commenced — the skill checks what is actually in force before relying on any reform.
 
 Launches **4 parallel agents** to produce a comprehensive employment document review with an ERA 2025 compliance dashboard.
 
@@ -32,7 +32,7 @@ Launches **4 parallel agents** to produce a comprehensive employment document re
 | Agent | Role |
 |-------|------|
 | `legal-employment-contract` | Analyses every clause against UK employment legislation, verifies written particulars compliance, assesses restrictive covenants, performs ERA 2025 impact assessment |
-| `legal-employment-rights` | Verifies all 11 statutory employment rights: day-one unfair dismissal, SSP, flexible working, family leave, whistleblowing, working time, holiday, NMW/NLW, pension, tribunal time limits, zero-hours protections |
+| `legal-employment-rights` | Verifies all 11 statutory employment rights: ordinary unfair dismissal qualifying period, SSP, flexible working, family leave, whistleblowing, working time, holiday, NMW/NLW, pension, tribunal time limits, zero-hours protections |
 | `legal-employment-discrimination` | Scans every clause against all 9 protected characteristics, assesses harassment policy adequacy, evaluates equal pay provisions, identifies indirect discrimination risk |
 | `legal-employment-obligations` | Extracts all obligations, maps key dates, builds operational timeline, calculates financial exposure on termination, assesses restrictive covenant enforceability |
 
@@ -42,7 +42,7 @@ Launches **4 parallel agents** to produce a comprehensive employment document re
 
 | Statute | What it covers |
 |---------|---------------|
-| Employment Rights Act 2025 | Day-one unfair dismissal, probation framework, SSP from day one, flexible working, zero-hours protections, third-party harassment duty, extended tribunal time limits |
+| Employment Rights Act 2025 | ordinary unfair dismissal qualifying period, probation framework, SSP from day one, flexible working, zero-hours protections, third-party harassment duty, extended tribunal time limits |
 | Equality Act 2010 | 9 protected characteristics, harassment (ss.26--27), equal pay (ss.64--80), pay secrecy (s.77), preventative duty (s.40A) |
 | Working Time Regulations 1998 | Maximum 48-hour week, rest breaks, holiday entitlement |
 | National Minimum Wage Act 1998 | Minimum pay rates by age band |
@@ -75,68 +75,17 @@ Launches **4 parallel agents** to produce a comprehensive employment document re
 
 ## /legal ir35
 
-**Why use this?** You are engaging a contractor (or you are a contractor) and need to know whether HMRC would consider the arrangement to be employment in disguise. Getting this wrong can mean a large unexpected tax bill.
-
-7-factor HMRC CEST-aligned IR35 status determination for contractor and consultancy agreements.
-
-### Syntax
-
-```bash
-/legal ir35 <file>
-```
-
-### What it does
-
-Analyses a contractor agreement against seven factors derived from leading case law, each scored on a 5-point scale (+2 Strong Inside to -2 Strong Outside):
-
-| # | Factor | Inside indicator | Outside indicator |
-|---|--------|-----------------|-------------------|
-| 1 | **Control** | Client dictates methods, hours, location | Worker decides how, when, where |
-| 2 | **Substitution** | Must perform personally, no substitute right | Genuine unfettered right to send a substitute |
-| 3 | **Mutuality of obligation** | Ongoing obligation to provide and accept work | Project-by-project, no obligation between engagements |
-| 4 | **Financial risk** | Fixed rate, no rework liability | Fixed-price deliverables, bears cost of defects |
-| 5 | **Part and parcel** | Client email, org chart, staff meetings | Own company branding, visitor access only |
-| 6 | **Equipment** | Client provides all tools | Worker provides own significant equipment |
-| 7 | **Exclusivity** | Cannot work for others | Free to take on other clients |
-
-### Determination thresholds
-
-| Total score | Status | Meaning |
-|-------------|--------|---------|
-| +5 to +14 | **Inside IR35** | Hallmarks of employment; PAYE applies |
-| -4 to +4 | **Borderline** | Finely balanced; professional advice recommended |
-| -14 to -5 | **Outside IR35** | Genuine self-employment |
-
-### Case law cross-reference
-
-The assessment is evaluated against:
-- *Ready Mixed Concrete v Minister of Pensions* [1968] -- 3-part test
-- *Market Investigations v Minister of Social Security* [1969] -- "in business on own account"
-- *Hall v Lorimer* [1994] -- "painting a picture from accumulation of detail"
-- *Autoclenz v Belcher* [2011] -- sham clauses disregarded
-- *Pimlico Plumbers v Smith* [2018] -- substitution must be genuine and unfettered
-
-### Financial exposure estimate
-
-Calculates the tax exposure if the engagement is determined inside IR35:
-- Lost dividend efficiency for the worker/PSC
-- Additional Income Tax and Employee NICs
-- Employer NICs for the fee-payer (13.8% above threshold)
-- Backdated liability risk (up to 6 years)
-
-### Example
+Use this to assess an engagement through an intermediary and identify evidence needed for specialist review.
 
 ```bash
 /legal ir35 ./contracts/consultancy-agreement.pdf
 ```
 
-### Output filename
+The report maps the supply chain, considers Chapters 8 and 10 of [ITEPA 2003 Part 2](https://www.legislation.gov.uk/ukpga/2003/1/part/2) and distinguishes the status decision from payroll responsibilities. Supply the contract, actual instructions, any status statement and any HMRC CEST record.
 
-`IR35-ASSESSMENT-[party-names]-[date].md`
+It compares personal service, mutual obligations, control, financial risk, equipment, integration and independent business activity. It explains how the evidence supports a provisional view or why the answer remains open. See [HMRC’s guidance on weighing evidence](https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm0556). Only an actual CEST result is reported. Employment rights need separate assessment.
 
-### Key legislation
-
-ITEPA 2003 (Chapter 10 -- off-payroll working rules), Companies Act 2006 (small company exemption thresholds).
+The report is saved as `IR35-ASSESSMENT-[party-names]-[date].md`.
 
 ---
 
@@ -188,7 +137,7 @@ Analyses every clause through 14 critical lenses:
 
 | Score | Grade | Verdict |
 |-------|-------|---------|
-| 85--100 | A | Freelancer-friendly. Sign with confidence. |
+| 85--100 | A | Freelancer-friendly. Confirm outstanding assumptions with a solicitor. |
 | 70--84 | B | Mostly fair. Negotiate minor issues. |
 | 55--69 | C | Mixed. Several terms need negotiation. |
 | 40--54 | D | Client-favouring. Significant negotiation needed. |

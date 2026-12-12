@@ -67,7 +67,7 @@ Returns up to 20 results. Parses Atom feed entries from the search endpoint.
 
 ### `lookup_statute`
 
-Retrieve full Act/SI metadata and text.
+Retrieve available Act or instrument metadata and a body extract.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -77,46 +77,48 @@ Retrieve full Act/SI metadata and text.
 
 ```
 Input:  { type: "ukpga", year: 2006, number: 46 }
-Output: Full text and metadata for Companies Act 2006
+Output: Text extract and metadata for Companies Act 2006
 ```
 
 Fetches `/[type]/[year]/[number]/data.xml` and extracts: title, type, year, number, enacted date, territorial extent, parts count, sections count, provisions count, subject, and truncated body text.
 
 ### `lookup_section`
 
-Retrieve a specific section of an Act, including amendment notes.
+Retrieve an Act section or instrument provision, including available amendment notes.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `type` | `LegislationType` | Yes | Legislation type |
 | `year` | `number` | Yes | Year |
 | `number` | `number` | Yes | Number |
-| `section` | `string` | Yes | Section number or identifier (e.g., `"1"`, `"10A"`) |
+| `section` | `string` | Yes | Provision identifier |
+| `kind` | `string` | No | `section` (default), `regulation`, `article` or `rule` |
 
 ```
 Input:  { type: "ukpga", year: 2006, number: 46, section: "171" }
 Output: Text of s.171 Companies Act 2006 with amendment notes
 ```
 
-Fetches `/[type]/[year]/[number]/section/[section]/data.xml`. Extracts section title, body text, Commentary nodes (amendment annotations), and CommentaryRef counts.
+Fetches `/[type]/[year]/[number]/[kind]/[section]/data.xml`. Extracts section title, body text, Commentary nodes (amendment annotations), and CommentaryRef counts.
 
 ### `check_in_force`
 
-Check if a statute or specific provision is currently in force, with commencement dates.
+Inspect status indicators for a statute or specific provision.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `type` | `LegislationType` | Yes | Legislation type |
 | `year` | `number` | Yes | Year |
 | `number` | `number` | Yes | Number |
-| `section` | `string` | No | Specific section to check |
+| `section` | `string` | No | Provision identifier |
+| `kind` | `string` | No | Same kind as in `lookup_section` |
 
 ```
 Input:  { type: "ukpga", year: 2025, number: 3, section: "1" }
-Output: In-force status with commencement date(s)
+Output: Status indicators, source and limitations
 ```
 
-Walks the XML tree collecting `@_RestrictStartDate`, `@_RestrictEndDate`, `@_Status`, and `@_Match` attributes. Categorises provisions into: In Force, Not Yet In Force, Prospective, and Repealed.
+Walks the XML tree collecting `@_RestrictStartDate`, `@_RestrictEndDate`, `@_Status`, and `@_Match` attributes. Only explicit status supports an in-force indication. Missing or contradictory data leaves status unknown. Version dates alone cannot establish commencement.
 
 ### `check_amendments`
 
@@ -130,10 +132,10 @@ List amendments affecting a statute from the changes feed.
 
 ```
 Input:  { type: "ukpga", year: 1996, number: 18 }
-Output: List of amendments with affecting instrument, provision, effect type, and date
+Output: List of amendments with affecting instrument, provision, effect type and feed update time
 ```
 
-Fetches `/changes/affected/[type]/[year]/[number]/data.feed`. Returns up to 30 amendments with: affecting title, affected provisions, effect type, and date.
+Fetches `/changes/affected/[type]/[year]/[number]/data.feed`. Shows up to 30 entries from the first page and flags additional pages. Fields include affecting title, affected provisions, effect type and feed update time.
 
 ### `get_extent`
 

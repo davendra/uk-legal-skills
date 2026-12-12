@@ -1,3 +1,4 @@
+import {loadCases} from "./eval_cases.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -22,125 +23,82 @@ for (let index = 2; index < process.argv.length; index += 1) {
 const corpusPath = args.get("corpus") ?? "evaluation/legal-eval-corpus.json";
 const outputsDir = args.get("outputs") ?? "evaluation/outputs";
 const reportPath = args.get("report") ?? "evaluation/reports/latest.json";
-const minCaseScore = Number(args.get("min-case-score") ?? "0.7");
-const minSuiteScore = Number(args.get("min-suite-score") ?? "0.75");
+const minCaseScore = 1;
+const minSuiteScore = 1;
 const allowMissing = args.get("allow-missing") === "true";
 
 function resolveFromRoot(filePath) {
   return path.isAbsolute(filePath) ? filePath : path.join(root, filePath);
 }
 
-const riskWeights = {
-  high: ["high", "red", "critical", "severe", "urgent"],
-  medium: ["medium", "amber", "moderate"],
-  low: ["low", "green", "minor", "limited"],
-};
-
-function normalize(text) {
-  return String(text ?? "")
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function tokens(text) {
-  return normalize(text)
-    .split(/\s+/)
-    .filter((token) => token.length > 2 && !["and", "the", "for", "with", "risk"].includes(token));
-}
-
-function expectedLabels(finding) {
-  if (typeof finding === "string") return [finding];
-  if (finding && typeof finding === "object") {
-    return [finding.label, ...(finding.aliases ?? [])].filter(Boolean);
-  }
-  return [];
-}
-
-function hasFinding(output, finding) {
-  const normalizedOutput = normalize(output);
-  return expectedLabels(finding).some((label) => {
-    const normalizedLabel = normalize(label);
-    if (normalizedOutput.includes(normalizedLabel)) return true;
-
-    const labelTokens = tokens(label);
-    if (labelTokens.length === 0) return false;
-    const matchedTokens = labelTokens.filter((token) => normalizedOutput.includes(token));
-    return matchedTokens.length / labelTokens.length >= 0.67;
-  });
-}
-
-function hasRisk(output, expectedRisk) {
-  const normalizedOutput = normalize(output);
-  return (riskWeights[expectedRisk] ?? [expectedRisk]).some((label) => normalizedOutput.includes(label));
-}
+const approved = JSON.parse(fs.readFileSync("registry/authorities.json", "utf8"));
+const mapping = args.has("map") ? JSON.parse(fs.readFileSync(args.get("map"), "utf8")) : {};
+const names = new Map(Object.entries(mapping).map(([key, value]) => [value, key]));
 
 function readOutput(caseId) {
-  const candidatePaths = [
-    path.join(resolveFromRoot(outputsDir), `${caseId}.md`),
-    path.join(resolveFromRoot(outputsDir), `${caseId}.txt`),
-    path.join(resolveFromRoot(outputsDir), `${caseId}.json`),
-  ];
-
-  for (const candidatePath of candidatePaths) {
-    if (!fs.existsSync(candidatePath)) continue;
-    const raw = fs.readFileSync(candidatePath, "utf8");
-    if (candidatePath.endsWith(".json")) {
-      const parsed = JSON.parse(raw);
-      return typeof parsed === "string" ? parsed : JSON.stringify(parsed, null, 2);
-    }
-    return raw;
+  const stem = names.get(caseId) ?? caseId;
+  if (!/^[a-z0-9_-]+$/i.test(stem)) throw Error("Invalid case filename");
+  const files = ["json","md","txt"].map(ext => path.join(resolveFromRoot(outputsDir), stem + "." + ext))
+    .filter(file => fs.existsSync(file));
+  if (!files.length) return null;
+  if (files.length > 1) return {};
+  try {
+    return JSON.parse(fs.readFileSync(files[0], "utf8")) ?? {};
+  } catch {
+    return {};
   }
+}
 
-  return null;
+function normalise(value) {
+  return String(value ?? "").toLowerCase().replace(/[–—]/g, "-").replace(/\s+/g, " ").trim();
 }
 
 function scoreCase(item, output) {
-  if (!output) {
-    return {
-      id: item.id,
-      skillId: item.skillId,
-      sample: item.sample,
-      score: 0,
-      passed: false,
-      missingOutput: true,
-      expectedRisk: item.expectedRisk,
-      riskMatched: false,
-      findingsMatched: [],
-      findingsMissing: item.expectedFindings.map((finding) => expectedLabels(finding)[0] ?? String(finding)),
-    };
+  const source = item.input ?? fs.readFileSync(resolveFromRoot(item.sample), "utf8");
+  const responses = Array.isArray(output?.findings) ? output.findings : [];
+  const findingsMatched = [], findingsMissing = [], checks = [];
+  for (const expected of item.expectedFindings) {
+    const matches = responses.filter(row => row?.label === expected.label);
+    const row = matches[0];
+    const quotes = row?.quotes;
+    const unique = matches.length === 1;
+    const conclusion = unique && row.conclusion === expected.conclusion;
+    const reason = unique && typeof row.reason === "string" && row.reason.trim().length >= 10;
+    const exact = unique && Array.isArray(quotes) && quotes.length > 0 &&
+      quotes.every(q => typeof q === "string" && q.trim().length >= 10 && source.includes(q));
+    const evidence = exact &&
+      (expected.quotes ?? []).every(q => quotes.some(actual => actual.includes(q)));
+    // Record a formatting discrepancy without changing the historical pass rule.
+    const splitSentences = exact && !evidence && expected.quotes?.length === 1 &&
+      quotes.length > 1 && quotes.every(q => /[.!?]$/.test(q)) &&
+      quotes.join(" ") === expected.quotes[0];
+    checks.push({label:expected.label, unique, expected:expected.conclusion,
+      observed:unique && typeof row.conclusion === "string" ? row.conclusion : null,
+      conclusion, reason, exact, evidence, splitSentences});
+    const valid = conclusion && reason && evidence;
+    (valid ? findingsMatched : findingsMissing).push(expected.label);
   }
-
-  const findingsMatched = [];
-  const findingsMissing = [];
-
-  for (const finding of item.expectedFindings) {
-    const label = expectedLabels(finding)[0] ?? String(finding);
-    if (hasFinding(output, finding)) findingsMatched.push(label);
-    else findingsMissing.push(label);
-  }
-
-  const findingScore = findingsMatched.length / item.expectedFindings.length;
-  const riskMatched = hasRisk(output, item.expectedRisk);
-  const score = Number(((findingScore * 0.8) + (riskMatched ? 0.2 : 0)).toFixed(4));
-
-  return {
-    id: item.id,
-    skillId: item.skillId,
-    sample: item.sample,
-    score,
-    passed: score >= minCaseScore,
-    missingOutput: false,
-    expectedRisk: item.expectedRisk,
-    riskMatched,
-    findingsMatched,
-    findingsMissing,
-  };
+  const riskMatched = output?.risk === item.expectedRisk;
+  const citationsValid = Array.isArray(output?.citations) &&
+    output.citations.every(url => Object.hasOwn(approved, item.skillId) &&
+      typeof url === "string" && approved[item.skillId].includes(url)) &&
+    (item.authority === undefined ? output.citations.length === 0 :
+      output.citations.includes(item.authority) && typeof output.sourceQuote === "string" &&
+      normalise(output.sourceQuote).includes(normalise(item.sourceAnchor)));
+  const passed = riskMatched && citationsValid && findingsMissing.length === 0 &&
+    responses.length === item.expectedFindings.length;
+  return {id:item.id, skillId:item.skillId, ...(item.pair ? {pair:item.pair} : {}),
+    score:passed ? 1 : 0, passed, missingOutput:output === null,
+    scenario:item.scenario ?? "document", expectedRisk:item.expectedRisk,
+    actualRisk:["low","medium","high"].includes(output?.risk) ? output.risk : null,
+    labelsMatched:checks.every(c => c.unique) && responses.length === item.expectedFindings.length,
+    checks, riskMatched, citationsValid, findingsMatched, findingsMissing};
 }
 
-const corpus = JSON.parse(fs.readFileSync(resolveFromRoot(corpusPath), "utf8"));
+const corpus = loadCases(corpusPath);
+if (args.has("map") && (Object.keys(mapping).length !== corpus.length || names.size !== corpus.length || !corpus.every(c => names.has(c.id)))) {
+  throw Error("Prompt map must match this corpus");
+}
 const results = corpus.map((item) => scoreCase(item, readOutput(item.id)));
 const presentResults = results.filter((result) => !result.missingOutput);
 const scoredResults = allowMissing ? presentResults : results;
@@ -152,6 +110,7 @@ const completedResultsPass = presentResults.every((result) => result.passed);
 const allResultsPass = results.every((result) => result.passed);
 
 const report = {
+  scope: "Structured checks only. Legal reasoning requires independent review.",
   generatedAt: new Date().toISOString(),
   corpus: corpusPath,
   outputsDir,
@@ -164,7 +123,7 @@ const report = {
   completedCaseCount: presentResults.length,
   totalCaseCount: results.length,
   passed: allowMissing
-    ? completedResultsPass && (presentResults.length === 0 || suiteScore >= minSuiteScore)
+    ? completedResultsPass && presentResults.length > 0 && suiteScore >= minSuiteScore
     : allResultsPass && suiteScore >= minSuiteScore,
   cases: results,
 };
@@ -180,6 +139,7 @@ for (const result of results) {
   if (result.findingsMissing.length > 0) {
     console.log(`  missing findings: ${result.findingsMissing.join("; ")}`);
   }
+  if (!result.citationsValid) console.log("  missing or unrecognised citation list");
   if (!result.riskMatched) {
     console.log(`  missing risk band: ${result.expectedRisk}`);
   }

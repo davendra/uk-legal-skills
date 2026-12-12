@@ -12,7 +12,7 @@ Every `/legal` command produces AI-generated legal *analysis* and *drafting*, in
 
 No — not for the `/legal` commands. Each skill is a self-contained Markdown prompt with no runtime, no SDK, and no key baked in. The agent host (Claude Code, Codex, or another compatible host) provides the model access, reads the skill, and runs it using its own capabilities.
 
-The two local MCP servers (`uk-legislation` and `caselaw`) also need **no API key** — they query public government APIs at [legislation.gov.uk](https://www.legislation.gov.uk) and [caselaw.nationalarchives.gov.uk](https://caselaw.nationalarchives.gov.uk). They need only a one-time TypeScript build (`npm install && npm run build`). The remote `lex` server is reached over HTTP and likewise needs no key from you. See [Live UK legal data (MCP)](#how-are-the-mcp-servers-used) below.
+Public searches on the two local MCP servers need no key. Optional judgment summaries use a server-side ANTHROPIC_API_KEY. Public tools need no credentials — they query public government APIs at [legislation.gov.uk](https://www.legislation.gov.uk) and [caselaw.nationalarchives.gov.uk](https://caselaw.nationalarchives.gov.uk). They need only a one-time TypeScript build (`npm install && npm run build`). The remote `lex` server is reached over HTTP and likewise needs no key from you. See [Live UK legal data (MCP)](#how-are-the-mcp-servers-used) below.
 
 ---
 
@@ -42,7 +42,7 @@ Yes. The skills are designed to be forked. The shape of the change is:
 
 1. Add a new `skills/legal-<id>/SKILL.md` — a self-contained Markdown prompt that starts with the disclaimer block and pins jurisdiction to England & Wales.
 2. Wire it into the `/legal` router (`legal/SKILL.md`) and the canonical catalogue (`registry/skill-registry.json`).
-3. Run `npm run test:skills` — the parity guard that keeps the 38 skills, 12 agents, router, registry, and docs in lockstep. It must pass before your change is accepted.
+3. Run `npm run test:skills` — the parity guard that keeps the 48 skills, 12 agents, router, registry, and docs in lockstep. It must pass before your change is accepted.
 
 See `CONTRIBUTING.md` in the repository for the full walkthrough. The golden rules are: England & Wales only, every output starts with the disclaimer block, risk indicators are 🔴/🟡/🟢, and the parity guard must pass.
 
@@ -68,7 +68,7 @@ Commands that generate documents (`nda`, `terms`, `privacy`, `agreement`, `board
 
 Any agent host that can read a Markdown skill and use its own tools to run it. The skills are deliberately **platform-neutral** — they do not assume a single vendor's tools, and tell the host to use whatever equivalent it has for reading files, fetching URLs, launching subagents, saving files, and calling MCP.
 
-- **[Claude Code](https://claude.com/claude-code)** — the primary host. `install.sh` copies the router, all 38 skills, 12 agents, ingestion/PDF scripts, and the contract template into `~/.claude/`. This is the path the [Getting Started](/getting-started/) guide walks through.
+- **[Claude Code](https://claude.com/claude-code)** — the primary host. `install.sh` copies the router, all 48 skills, 12 agents, ingestion/PDF scripts, and the contract template into `~/.claude/`. This is the path the [Getting Started](/getting-started/) guide walks through.
 - **OpenAI Codex CLI** — the skills are designed to run unchanged; the host reads each `SKILL.md` and executes it with its own capabilities.
 - **Other compatible agent hosts** — anything that can read the skill prompt and provide file-read, web-fetch, subagent, and MCP equivalents.
 
@@ -101,7 +101,7 @@ When a commencement-aware skill runs, it queries `check_in_force` / `check_amend
 
 - **[Getting Started](/getting-started/)** — installation, requirements, and a quick-start walkthrough.
 - **[CLI command reference](/cli/)** — every `/legal` command, what it analyses, and the report it produces.
-- **[All Commands](/reference/all-commands)** — the complete generated catalogue of all 38 commands.
+- **[All Commands](/reference/all-commands)** — the complete generated catalogue of all 48 commands.
 - **[UK Legislation reference](/reference/legislation)** — the statutes the skills work against.
 - **[The Counsel](https://the-counsel.co.uk)** — prefer a polished web app to the terminal? The hosted version is built on these same skills, with document upload, live streaming analysis, audio briefings, tracked-changes export, and matter management in the browser. It is a separately deployed product; the open-source repo here is the underlying skills engine.
 

@@ -1,7 +1,7 @@
 {
   "name": "uk-legal-skills",
   "version": "1.0.0",
-  "description": "Source-available Claude Code skills for England & Wales legal work — 38 /legal commands, 12 agents, and UK legislation + case law MCP servers.",
+  "description": "Source-available Claude Code skills for England & Wales legal work — 48 /legal commands, 12 agents, and UK legislation + case law MCP servers.",
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Davendra Patel",
   "homepage": "https://github.com/davendra/uk-legal-skills#readme",
@@ -25,9 +25,20 @@
   ],
   "scripts": {
     "docs:generate": "node scripts/generate_docs_from_registry.mjs",
+    "test:research:live": "npm run build --prefix mcp-servers/uk-legislation && npm run build --prefix mcp-servers/caselaw && node scripts/check_live_research.mjs",
     "test:skills": "node scripts/audit_skills.mjs",
     "test:docs": "node scripts/generate_docs_from_registry.mjs --check && node scripts/audit_docs.mjs",
     "test:evaluations": "node scripts/audit_eval_corpus.mjs",
-    "eval:score": "node scripts/score_eval_outputs.mjs"
+    "eval:local": "node scripts/run_local_eval.mjs",
+    "eval:consistency": "node scripts/eval_consistency.mjs",
+    "eval:summary": "node scripts/eval_summary.mjs",
+    "eval:score": "node scripts/score_eval_outputs.mjs",
+    "test": "npm run test:skills && npm run test:docs && npm run test:evaluations && node --test tests/evaluations.test.mjs tests/followup.test.mjs && python3 scripts/legal_inventory.py --check && python3 -m unittest discover -s tests",
+    "eval:decisions": "node scripts/eval_prompts.mjs --decisions",
+    "eval:controlled": "node scripts/eval_prompts.mjs --controlled",
+    "eval:followup": "node scripts/eval_followup.mjs",
+    "eval:prompts": "node scripts/eval_prompts.mjs",
+    "audit:legal": "python3 scripts/legal_inventory.py",
+    "check:review": "python3 scripts/legal_inventory.py --require-reviewed"
   }
 }

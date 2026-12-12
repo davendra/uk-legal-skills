@@ -15,9 +15,13 @@
  *   6. check_in_force    - Whether a provision is in force
  */
 
+import { provisionStatus } from "./legislation-utils.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { XMLParser } from "fast-xml-parser";
+import {
+  bodyText, legislationUrl, nextPage, origin as BASE_URL, provisionKinds,
+  readSource, sourceLines, titleFeed, type ProvisionKind,
+} from "./source.js";
 import { z } from "zod";
 import {
   cleanText,
@@ -31,7 +35,6 @@ import {
 // Constants
 // ---------------------------------------------------------------------------
 
-const BASE_URL = "https://www.legislation.gov.uk";
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const CACHE_MAX_ENTRIES = 500;
 const FETCH_TIMEOUT_MS = 30_000;
@@ -54,19 +57,6 @@ const LEGISLATION_TYPES = [
 ] as const;
 
 type LegislationType = (typeof LEGISLATION_TYPES)[number];
-
-// ---------------------------------------------------------------------------
-// XML parser — configured once
-// ---------------------------------------------------------------------------
-
-const xmlParser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-  textNodeName: "#text",
-  trimValues: true,
-  parseAttributeValue: false,
-  removeNSPrefix: true,
-});
 
 // ---------------------------------------------------------------------------
 // In-memory cache
@@ -113,11 +103,11 @@ function log(msg: string): void {
   process.stderr.write(`[uk-legislation] ${msg}\n`);
 }
 
-async function fetchXml(url: string): Promise<string> {
+async function fetchXml(url: string) {
   const cached = getCached(url);
   if (cached) {
     log(`Cache hit: ${url}`);
-    return cached;
+    return {xml: cached, parsed: readSource(cached, url)};
   }
 
   log(`Fetching: ${url}`);
@@ -151,8 +141,9 @@ async function fetchXml(url: string): Promise<string> {
   }
 
   const text = await res.text();
+  const parsed = readSource(text, url);
   setCache(url, text);
-  return text;
+  return {xml:text, parsed};
 }
 
 // ---------------------------------------------------------------------------
@@ -169,21 +160,14 @@ async function lookupStatute(
   number: number,
 ): Promise<string> {
   const url = `${BASE_URL}/${type}/${year}/${number}/data.xml`;
-  const xml = await fetchXml(url);
-  const parsed = xmlParser.parse(xml);
+  const {xml, parsed} = await fetchXml(url);
 
   // Extract metadata
   const metadata = parsed?.Legislation?.Metadata ?? parsed?.Legislation?.ukm?.Metadata ?? {};
-  const dcTitle =
-    findNodes(parsed, "Title")?.[0] ??
-    findNodes(parsed, "title")?.[0] ??
-    findNodes(metadata, "Title")?.[0];
-  const title = typeof dcTitle === "object" ? extractText(dcTitle) : String(dcTitle ?? "Unknown");
-
-  const description = extractText(findNodes(parsed, "Subject")?.[0] ?? findNodes(parsed, "subject")?.[0] ?? "");
-  const enacted = extractText(findNodes(metadata, "EnactmentDate")?.[0] ?? "");
-  const year_ = extractText(findNodes(metadata, "Year")?.[0] ?? String(year));
-  const number_ = extractText(findNodes(metadata, "Number")?.[0] ?? String(number));
+  const title = extractText(metadata.title ?? metadata.Title) || "Unknown instrument";
+  const description = extractText(metadata.Subject ?? metadata.subject);
+  const made = metadata.SecondaryMetadata?.Made?.["@_Date"];
+  const enacted = metadata.PrimaryMetadata?.EnactmentDate?.["@_Date"];
 
   // Extent
   const extentNodes = findNodes(parsed, "PrimaryPrelims") as Record<string, unknown>[];
@@ -203,21 +187,23 @@ async function lookupStatute(
   }
 
   // Body text
-  const body = parsed?.Legislation?.Body ?? parsed?.Legislation?.Primary?.Body ?? {};
-  const fullText = cleanText(extractText(body));
+  const leg = parsed.Legislation;
+  const body = leg.Body ?? leg.Primary?.Body ?? leg.Secondary?.Body;
+  const fullText = bodyText(xml);
 
   // Count provisions (Parts/Sections)
-  const parts = findNodes(body, "Part");
-  const sections = findNodes(body, "Pblock");
-  const pNumbers = findNodes(body, "P1");
+  const parts = findNodes(body, "Part").flat();
+  const sections = findNodes(body, "Pblock").flat();
+  const pNumbers = findNodes(body, "P1").flat();
 
   const lines: string[] = [
     `# ${cleanText(title)}`,
     "",
     `- **Type:** ${type}`,
-    `- **Year:** ${year_}`,
-    `- **Number:** ${number_}`,
-    `- **Enacted:** ${enacted || "N/A"}`,
+    `- **Year:** ${year}`,
+    `- **Number:** ${number}`,
+    made ? `- **Made:** ${made}` : `- **Enacted:** ${enacted || "N/A"}`,
+    ...sourceLines(parsed, url),
     `- **Extent:** ${extent || "N/A"}`,
     `- **Parts:** ${parts.length}`,
     `- **Sections/Blocks:** ${sections.length}`,
@@ -238,27 +224,19 @@ async function lookupSection(
   year: number,
   number: number,
   section: string,
+  kind: ProvisionKind,
 ): Promise<string> {
-  const url = `${BASE_URL}/${type}/${year}/${number}/section/${section}/data.xml`;
-  const xml = await fetchXml(url);
-  const parsed = xmlParser.parse(xml);
-
-  // Section title
-  const titles = findNodes(parsed, "Title");
-  const sectionTitle = titles.length > 0 ? cleanText(extractText(titles[titles.length - 1])) : `Section ${section}`;
-
-  // Section text
-  const body =
-    parsed?.Legislation?.Body ??
-    parsed?.Legislation?.Primary?.Body ??
-    parsed?.Legislation ??
-    {};
-  const fullText = cleanText(extractText(body));
+  const url = legislationUrl(type, year, number, section, kind);
+  const {xml, parsed} = await fetchXml(url);
+  const leg = parsed.Legislation;
+  const body = leg.Body ?? leg.Primary?.Body ?? leg.Secondary?.Body;
+  const group = findNodes(body, "P1group").flat()[0] as Record<string, unknown> | undefined;
+  const sectionTitle = cleanText(extractText(group?.Title)) || `${kind} ${section}`;
+  const fullText = bodyText(xml);
 
   // Amendment notes (CommentaryRef or Annotations)
   const commentaryRefs = findNodes(parsed, "CommentaryRef");
-  const annotations = findNodes(parsed, "Annotations");
-  const commentaries = findNodes(parsed, "Commentary");
+  const commentaries = findNodes(parsed, "Commentary").flat();
 
   const amendmentNotes: string[] = [];
   for (const c of commentaries) {
@@ -275,7 +253,8 @@ async function lookupSection(
 
   const lines: string[] = [
     `# ${sectionTitle}`,
-    `*${type} ${year} c.${number}, Section ${section}*`,
+    `*${type} ${year}/${number}, ${kind} ${section}*`,
+    ...sourceLines(parsed, url),
     "",
     "## Text",
     "",
@@ -301,46 +280,18 @@ async function searchLegislation(
   type?: LegislationType,
   year?: number,
 ): Promise<string> {
-  // Build search URL
-  const encodedTitle = encodeURIComponent(title);
-  let url: string;
-
-  if (type) {
-    url = `${BASE_URL}/${type}`;
-    const params: string[] = [`title=${encodedTitle}`];
-    if (year) params.push(`year=${year}`);
-    url += `?${params.join("&")}`;
-  } else {
-    url = `${BASE_URL}/id?title=${encodedTitle}`;
+  const url = titleFeed(title, type, year);
+  const {parsed} = await fetchXml(url);
+  const entries = parseSearchResults(parsed);
+  const entryList = entries.filter(entry =>
+    (!type || entry.type === type) && (!year || entry.year === year));
+  const next = nextPage(parsed.feed);
+  const results = [`# Search Results for "${title}"`, "", "Source: " + url,
+    `Matching entries on this page: ${entryList.length}.`, ""];
+  if (next) results.push("Further results: " + next, "");
+  if (entryList.length !== entries.length) {
+    results.push("Some entries could not be matched to the requested filters and were excluded.", "");
   }
-
-  // Use Atom feed for richer results
-  const feedUrl = type ? url : `${BASE_URL}/search?title=${encodedTitle}${year ? `&year=${year}` : ""}`;
-
-  let xml: string;
-  try {
-    xml = await fetchXml(feedUrl);
-  } catch {
-    // Fallback to direct title search
-    xml = await fetchXml(url);
-  }
-
-  const parsed = xmlParser.parse(xml);
-
-  // Parse Atom feed entries
-  const entryList = parseSearchResults(parsed);
-
-  if (entryList.length === 0) {
-    // Try alternate structure
-    const links = findNodes(parsed, "link");
-    if (links.length > 0) {
-      return `Search for "${title}" found references but no structured results.\n\nTry a more specific search or use lookup_statute with known type/year/number.`;
-    }
-    return `No results found for "${title}".`;
-  }
-
-  const results: string[] = [`# Search Results for "${title}"`, "", `Found ${entryList.length} result(s):`, ""];
-
   for (const entry of entryList.slice(0, 20)) {
     const parts: string[] = [`### ${entry.title}`];
     if (entry.type) {
@@ -368,30 +319,19 @@ async function checkAmendments(
   number: number,
 ): Promise<string> {
   const url = `${BASE_URL}/changes/affected/${type}/${year}/${number}/data.feed`;
-  let xml: string;
-  try {
-    xml = await fetchXml(url);
-  } catch (err) {
-    // Try CSV fallback info
-    return `Could not retrieve amendments feed for ${type}/${year}/${number}. The legislation.gov.uk changes feed may not be available for this item.\n\nError: ${err instanceof Error ? err.message : String(err)}`;
-  }
-
-  const parsed = xmlParser.parse(xml);
-
+  const {parsed} = await fetchXml(url);
+  const next = nextPage(parsed.feed);
   const entries = parsed?.feed?.entry ?? [];
   const entryList = Array.isArray(entries) ? entries : entries ? [entries] : [];
 
-  if (entryList.length === 0) {
-    return `No amendments found affecting ${type}/${year}/${number}.\n\nThis may mean the legislation has not been amended, or amendments data is not yet available in the changes feed.`;
-  }
-
   const lines: string[] = [
     `# Amendments Affecting ${type.toUpperCase()} ${year}/${number}`,
-    "",
-    `Found ${entryList.length} amendment(s):`,
+    "Source: " + url,
+    `This feed page contains ${entryList.length} entries. Verify each effect against the instrument and commencement provisions.`,
     "",
   ];
-
+  if (!entryList.length) lines.push("No entries returned. Amendment history remains unverified.");
+  if (next) lines.push("Incomplete history. Next page: " + next, "");
   for (const entry of entryList.slice(0, 30)) {
     const title = cleanText(extractText(entry?.title ?? ""));
     const updated = extractText(entry?.updated ?? "");
@@ -408,6 +348,7 @@ async function checkAmendments(
         findNodes(entry, "affectedProvisions")?.[0] ??
         "",
     );
+    const effect = entry.content?.Effect;
     const effectType = extractText(
       findNodes(entry, "TypeOfEffect")?.[0] ??
         findNodes(entry, "typeOfEffect")?.[0] ??
@@ -416,9 +357,12 @@ async function checkAmendments(
 
     lines.push(`### ${title || "Amendment"}`);
     if (affectingTitle) lines.push(`- **Amending instrument:** ${affectingTitle}`);
-    if (affectedProvision) lines.push(`- **Affected provision:** ${affectedProvision}`);
-    if (effectType) lines.push(`- **Effect type:** ${effectType}`);
-    if (updated) lines.push(`- **Date:** ${updated}`);
+    const provision = effect?.["@_AffectedProvisions"] || affectedProvision;
+    if (provision) lines.push(`- **Affected provision:** ${provision}`);
+    if (effect?.["@_AffectingURI"]) lines.push("- **Source instrument:** " + effect["@_AffectingURI"]);
+    if (effect?.["@_Applied"]) lines.push("- **Applied to the text:** " + effect["@_Applied"]);
+    if (effectType || effect?.["@_Type"]) lines.push("- **Effect type:** " + (effectType || effect["@_Type"]));
+    if (updated) lines.push(`- **Feed updated:** ${updated}`);
     if (content && content !== title) lines.push(`- **Details:** ${truncate(content, 300)}`);
     lines.push("");
   }
@@ -436,8 +380,7 @@ async function getExtent(
   number: number,
 ): Promise<string> {
   const url = `${BASE_URL}/${type}/${year}/${number}/data.xml`;
-  const xml = await fetchXml(url);
-  const parsed = xmlParser.parse(xml);
+  const {xml, parsed} = await fetchXml(url);
 
   const extentMap: Record<string, string[]> = {};
 
@@ -494,6 +437,7 @@ async function getExtent(
 
   const lines: string[] = [
     `# Territorial Extent: ${type.toUpperCase()} ${year}/${number}`,
+    ...sourceLines(parsed, url),
     "",
   ];
 
@@ -501,8 +445,7 @@ async function getExtent(
     lines.push(
       "No explicit territorial extent markers found in the legislation XML.",
       "",
-      "This may mean the Act applies UK-wide by default, or extent information",
-      "is encoded differently for this particular legislation.",
+      "Extent remains unknown. Check each relevant extent and application provision.",
     );
   } else {
     // Show whole-act extent first
@@ -559,15 +502,11 @@ async function checkInForce(
   type: LegislationType,
   year: number,
   number: number,
-  section?: string,
+  section: string | undefined,
+  kind: ProvisionKind,
 ): Promise<string> {
-  // If section is provided, fetch just that section; otherwise fetch whole Act
-  const url = section
-    ? `${BASE_URL}/${type}/${year}/${number}/section/${section}/data.xml`
-    : `${BASE_URL}/${type}/${year}/${number}/data.xml`;
-
-  const xml = await fetchXml(url);
-  const parsed = xmlParser.parse(xml);
+  const url = legislationUrl(type, year, number, section, kind);
+  const {parsed} = await fetchXml(url);
 
   const statusInfo: {
     status: string;
@@ -593,7 +532,7 @@ async function checkInForce(
     if (startDate || endDate || status || match) {
       const provLabel = title || String(id) || label;
       statusInfo.push({
-        status: String(status ?? match ?? ""),
+        status: String(status ?? ""),
         startDate: String(startDate ?? ""),
         endDate: String(endDate ?? ""),
         provisions: [provLabel],
@@ -615,19 +554,17 @@ async function checkInForce(
   const ukCommencements = findNodes(parsed, "UnappliedEffect");
 
   const lines: string[] = [
-    `# In-Force Status: ${type.toUpperCase()} ${year}/${number}${section ? ` Section ${section}` : ""}`,
+    `# In-Force Status: ${type.toUpperCase()} ${year}/${number}${section ? ` ${kind} ${section}` : ""}`,
     "",
   ];
 
-  if (statusInfo.length === 0 && commencementOrders.length === 0) {
+  lines.push(...sourceLines(parsed, url), "These are XML indicators. Confirm extent, commencement orders and transitional rules separately.", "");
+  if (ukCommencements.length) lines.push("Unapplied effects are recorded. Check outstanding changes before relying on this version.", "");
+  if (statusInfo.length === 0) {
     lines.push(
       "No explicit commencement or status attributes found in the XML.",
       "",
-      "**Interpretation:**",
-      "- Most Acts that received Royal Assent come into force on the date specified",
-      "  in the commencement section (usually the last section of the Act).",
-      "- If no RestrictStartDate is set, the legislation may be fully in force,",
-      "  or commencement information may not yet be reflected in the XML.",
+      "Status unknown. A version date alone does not establish commencement.",
       "",
       "**Recommendation:** Check the commencement section of the Act itself,",
       "or search for related Commencement Orders (Statutory Instruments).",
@@ -639,21 +576,25 @@ async function checkInForce(
     const prospective: string[] = [];
     const repealed: string[] = [];
 
+    const unknown: string[] = [];
+    const today = new Date().toISOString().slice(0, 10);
     for (const info of statusInfo) {
-      const s = info.status.toLowerCase();
       const label = `${info.provisions[0]}${info.startDate ? ` (from ${info.startDate})` : ""}${info.endDate ? ` (until ${info.endDate})` : ""}`;
 
-      if (s.includes("repeal")) {
-        repealed.push(label);
-      } else if (s.includes("prospective") || s === "prospective") {
-        prospective.push(label);
-      } else if (info.startDate && new Date(info.startDate) <= new Date()) {
-        inForce.push(label);
-      } else if (info.startDate && new Date(info.startDate) > new Date()) {
-        notInForce.push(label);
-      } else {
-        inForce.push(label);
+      switch (provisionStatus(info.status, info.startDate, info.endDate, today)) {
+        case "current": inForce.push(label); break;
+        case "repealed": repealed.push(label); break;
+        case "prospective": prospective.push(label); break;
+        case "future": notInForce.push(label); break;
+        case "unknown": unknown.push(label); break;
       }
+    }
+
+    if (unknown.length) {
+      lines.push("## Unknown — verify commencement and version dates", "");
+      for (const item of unknown.slice(0, 20)) lines.push(`- ${item}`);
+      if (unknown.length > 20) lines.push(`- ...and ${unknown.length - 20} more`);
+      lines.push("");
     }
 
     if (inForce.length > 0) {
@@ -666,7 +607,7 @@ async function checkInForce(
     }
 
     if (notInForce.length > 0) {
-      lines.push("## Not Yet In Force", "");
+      lines.push("## Future version start — check earlier versions", "");
       for (const item of notInForce.slice(0, 20)) {
         lines.push(`- ${item}`);
       }
@@ -738,20 +679,17 @@ server.tool(
 // Tool 2: lookup_section
 server.tool(
   "lookup_section",
-  "Get a specific section of a UK Act, including text and amendment notes",
+  "Get an Act section or an instrument regulation, article or rule, with its source and amendment notes",
   {
     type: z.enum(LEGISLATION_TYPES).describe("Legislation type (e.g. ukpga, uksi)"),
     year: z.number().int().min(1200).max(2100).describe("Year of the legislation"),
     number: z.number().int().min(1).describe("Number of the legislation"),
-    section: z
-      .string()
-      .describe(
-        "Section number or identifier (e.g. '1', '2', '10A')",
-      ),
+    section: z.string().regex(/^[A-Za-z]*[0-9]+[A-Za-z]*$/).describe("Provision identifier, for example 10A"),
+    kind: z.enum(provisionKinds).default("section").describe("Choose regulation, article or rule for an instrument"),
   },
-  async ({ type, year, number, section }) => {
+  async ({ type, year, number, section, kind }) => {
     try {
-      const result = await lookupSection(type, year, number, section);
+      const result = await lookupSection(type, year, number, section, kind);
       return { content: [{ type: "text" as const, text: result }] };
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -765,12 +703,12 @@ server.tool(
   "search_legislation",
   "Search UK legislation by title keywords, optionally filtered by type and year",
   {
-    title: z.string().describe("Search keywords for the legislation title"),
+    title: z.string().trim().min(1).describe("Search keywords for the legislation title"),
     type: z
       .enum(LEGISLATION_TYPES)
       .optional()
       .describe("Optional: filter by legislation type"),
-    year: z.number().int().optional().describe("Optional: filter by year"),
+    year: z.number().int().min(1200).max(2100).optional().describe("Optional: filter by year"),
   },
   async ({ title, type, year }) => {
     try {
@@ -831,14 +769,12 @@ server.tool(
     type: z.enum(LEGISLATION_TYPES).describe("Legislation type"),
     year: z.number().int().min(1200).max(2100).describe("Year"),
     number: z.number().int().min(1).describe("Number"),
-    section: z
-      .string()
-      .optional()
-      .describe("Optional: specific section number to check"),
+    section: z.string().regex(/^[A-Za-z]*[0-9]+[A-Za-z]*$/).optional().describe("Provision identifier"),
+    kind: z.enum(provisionKinds).default("section").describe("Choose the same kind as lookup_section"),
   },
-  async ({ type, year, number, section }) => {
+  async ({ type, year, number, section, kind }) => {
     try {
-      const result = await checkInForce(type, year, number, section);
+      const result = await checkInForce(type, year, number, section, kind);
       return { content: [{ type: "text" as const, text: result }] };
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
