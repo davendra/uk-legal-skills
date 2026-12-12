@@ -2,7 +2,99 @@
 
 Life does not fit into neat legal categories. These specialist commands handle the situations that fall outside standard contract review -- from disputes and debt recovery to intellectual property, immigration, and estate planning.
 
-Five commands for dispute resolution, M&A due diligence, intellectual property, debt recovery, and wills and probate. Each command produces a scored assessment report with detailed recommendations under England and Wales law.
+## Additional specialist workflows
+
+These draft workflows organise evidence for supervised review. Check the applicable jurisdiction and dates before relying on any result.
+
+### /legal family
+
+Parties, habitual residence, marriage or civil partnership, dependants, safe contact method, proceedings and existing orders. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Screen privately for abuse or danger before suggesting contact. Separate child welfare and safeguarding from relationship status, housing and financial disclosure. Identify disputed assets, pensions, liabilities and urgent protective options. Route immediate danger to emergency services and urgent family advice.
+
+**Output**  Safe next steps by person, missing financial evidence and questions for a family solicitor.
+
+### /legal probate
+
+Death date, domicile, original will and codicils, executor status, grant, assets, gifts and liabilities. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Distinguish testacy, intestacy and disputed instruments. Check authority before dealing with each asset. Separate jointly held property, valuations, possible tax filings, debts and potential claims. Pause distribution if solvency, entitlement or authority is disputed. Route instrument drafting to /legal wills.
+
+**Output**  Estate ledger with ownership, valuation date, evidence, responsible person and distribution blockers.
+
+### /legal construction
+
+Project location, scope, parties, contract edition, amendments, notices, programme and payment cycle. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Test statutory scope and exclusions before applying payment rules. Reconstruct application, due date, notice, pay less and final payment events. Compare extensions and variations against instructions and site records. Escalate threatened suspension or adjudication immediately.
+
+**Output**  Notice chronology with service evidence, disputed sums, delay causes and records to preserve.
+
+### /legal commercial-litigation
+
+Court, parties, cause of action, relief, service evidence, orders and correspondence. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Distinguish pre-action from issued proceedings. Check jurisdiction, arbitration, limitation, service, response dates, applicable protocol and any orders. Map allegations to admissions, denials and missing proof. Preserve relevant records and separate privileged material. For early options use /legal dispute.
+
+**Output**  Issues and evidence table, procedural diary, settlement options and urgent solicitor questions.
+
+### /legal insolvency
+
+Entity type, cash forecast, assets, creditor schedule, security, connected transactions and demands. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Separate inability to pay from disputed debt. Reconcile balance sheet and cash flow assumptions. Identify office holders, petitions, guarantees and conflicts. Flag asset movements or selective payments for urgent review before action. Compare rescue and closure options with a licensed insolvency practitioner.
+
+**Output**  Liquidity timeline, creditor map, options with dependencies and preservation checklist.
+
+### /legal shareholder-dispute
+
+Register, share classes, articles, shareholders’ agreement, resolutions, notices and chronology. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Reconstruct voting rights before and after the disputed event. Compare reserved matters, consent, transfer and deadlock provisions. Separate company loss from personal prejudice and potential contractual claims. Identify urgent transactions, valuation gaps and conflicts before proposing negotiation or proceedings.
+
+**Output**  Rights matrix, disputed acts, evidence gaps and remedy options by claimant.
+
+### /legal judicial-review
+
+Decision maker, legal power, decision and notification dates, reasons, available appeal and requested outcome. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Escalate immediately for specialist time review. Check amenability, standing, alternative remedies, promptness and any shorter specialist regime. Never assume correspondence stops time. Distinguish process, legality, rationality and rights issues from disagreement on merits. Consider urgent interim relief.
+
+**Output**  Dated decision record, proposed grounds linked to evidence and urgent procedural checks.
+
+### /legal court-bundle
+
+Court, procedure, case number, hearing notice, directions, current form edition and document list. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Check the order before generic guidance. Verify form identifier and edition. Map each field to evidence and leave unknown entries blank. Separate restricted, privileged and duplicate items. Order admitted documents, reconcile page ranges against actual counts and flag unreadable scans. Never invent pagination, sign or file.
+
+**Output**  Draft field map, index with tabs and page spans, exclusion log and filing checks.
+
+### /legal costs
+
+Forum, track, budget, retainer, rates, VAT status, insurance, offers and orders. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Separate solicitor charges, disbursements, tax, adverse exposure and possible recovery. Check applicable fixed costs regime and exceptions. Compare funding scenarios including exclusions and termination charges. Reconcile units and avoid double counting or guarantees of recovery.
+
+**Output**  Low, central and high estimates with arithmetic, assumptions, caps, exclusions and review triggers.
+
+### /legal obligations
+
+Executed versions, schedules, amendments, parties, trigger dates, calendars, delivery evidence and owners. Mark each item supplied, disputed, missing or irrelevant. Ask only for material gaps and continue with safe provisional work.
+
+**Review steps**
+Extract each operative duty and condition with clause and version. Resolve precedence and dependencies. Distinguish recurring duties, options and expiry. Compute both ends of notice windows only with known service and business-day rules. Reconcile prior entries by stable ID and retain changes. Never mark complete without proof.
+
+**Output**  Register with ID, owner, counterparty, trigger, calculation, due date, status, evidence and next action. List added, changed and retired duties separately.
 
 ![Specialist hub (broadsheet rebrand) — five fields, one panel](/images/specialist-hub-2026.jpg)
 
@@ -49,7 +141,7 @@ The analysis is scored across six weighted frameworks:
 | **Costs Provisions** | 10% | QOCS, Part 36 offers (21-day relevant period, consequences of failing to beat), costs budgeting, indemnity vs standard basis, Calderbank offers |
 
 ::: tip Part 36 Consequences
-A valid Part 36 offer that the opponent fails to beat at trial triggers automatic consequences: for a claimant's rejected offer, the defendant faces indemnity costs, enhanced interest (up to 10% above base rate), and an additional amount (up to 75,000 pounds). These are assessed automatically.
+Assess each offer under CPR 36.5 and distinguish acceptance from judgment. Check timing, comparison with judgment, exceptions, fixed costs and whether the usual consequences would be unjust.
 :::
 
 ::: warning Limitation Is Fatal
@@ -303,7 +395,7 @@ Debt recovery and enforcement review.
 | Requirement | Detail |
 |-------------|--------|
 | Sufficient information | Debt amount, basis of claim, interest calculation provided to debtor |
-| Response period | **30 days** for business debtors, **14 days** for individuals |
+| Response period | Check protocol scope. A business claiming against an individual, including a sole trader, should check the 30-day Debt Claims Protocol timetable and any further steps after a reply. Ordinary company debts require a separate check. |
 | ADR consideration | Genuine consideration of alternative dispute resolution |
 | Proportionality | Claim proportionate to the amount owed |
 
@@ -314,10 +406,10 @@ Debt recovery and enforcement review.
 | Simple contract | 6 years from breach | s.5 |
 | Deed | 12 years from breach | s.8 |
 | Personal injury | 3 years from injury/knowledge | s.11 |
-| Acknowledgement/part payment restart | Resets clock | ss.29--30 |
+| Acknowledgement/part payment | Check qualifying acts before expiry. A later acknowledgment or payment cannot revive a barred claim. | ss.29–30 |
 
 ::: warning Time-Barred Debts
-A debt that has passed its limitation period is unrecoverable through the courts. The analysis prominently flags debts at risk of becoming time-barred and calculates the exact expiry date.
+Check the accrual date, exceptions and evidence before estimating expiry. Refer uncertain or imminent deadlines to a solicitor immediately.
 :::
 
 #### Interest Calculation
@@ -325,23 +417,13 @@ A debt that has passed its limitation period is unrecoverable through the courts
 | Type | Rate | Authority |
 |------|------|-----------|
 | **B2B statutory interest** | 8% + Bank of England base rate | Late Payment of Commercial Debts Act 1998 |
-| **County Court interest** | 8% simple | County Court Act 1984 s.69 |
+| **County Court interest** | Discretionary simple interest where applicable | County Courts Act 1984 s.69 |
 | **Contractual interest** | As stated in the contract | Subject to unfair terms assessment |
 | **B2B fixed compensation** | 40--100 pounds depending on debt size | Late Payment Act 1998 |
 
 #### Enforcement Route Recommendations
 
-| Debt Amount | Debtor Type | Recommended Route |
-|------------|-------------|-------------------|
-| Under 10,000 pounds | Any | Small claims track, Money Claim Online |
-| 10,000--25,000 pounds | Any | Fast track |
-| Over 25,000 pounds | Any | Multi-track or High Court enforcement |
-| Over 750 pounds | Company | Statutory demand, winding-up petition |
-| Over 5,000 pounds | Individual | Statutory demand, bankruptcy petition |
-| Any with property | Any | Charging order on property |
-| Employed debtor | Individual | Attachment of earnings |
-| Debtor with bank account | Any | Third-party debt order |
-| Debtor with goods | Any | Writ of control (High Court) or warrant of execution (County Court) |
+Distinguish court selection, track allocation and enforcement. Check PD 7A and CPR Part 26 including intermediate track eligibility. Consider debtor type, employment, assets and any stay. A petition requires separate insolvency analysis and specialist advice.
 
 #### Consumer Debt Protections
 
@@ -398,7 +480,7 @@ Wills and probate document review.
 - Letters of wishes
 - Lasting Powers of Attorney (Property & Financial Affairs, Health & Welfare)
 - Grant of Probate / Letters of Administration applications
-- IHT400 / IHT205 (inheritance tax returns)
+- Estate reporting appropriate to date of death. Check whether full details are required for deaths from 1 January 2022.
 - Deeds of Variation (s.142 IHTA 1984)
 - Trust deeds (lifetime, will trust, discretionary, interest in possession)
 
@@ -410,9 +492,9 @@ Wills and probate document review.
 |-------------|----------------|
 | Testamentary capacity | *Banks v Goodfellow* [1870] four-part test: understands nature of will-making, knows extent of estate, aware of moral claims, free from delusion |
 | Knowledge and approval | Testator understood and approved the contents of the will |
-| Execution (s.9) | Signed by testator (or at direction), in the presence of 2 witnesses who both attest |
-| Witness independence | Beneficiary witness rule (s.15) -- gift to a witness or their spouse is void |
-| Attestation clause | Present, adequate, and confirms s.9 compliance |
+| Execution (s.9) | Check writing, intention, signature or acknowledgment before two witnesses together and each witness’s signature or acknowledgment in the testator’s presence. |
+| Witness independence | Check affected gifts to the witness or spouse or civil partner, including exceptions. Distinguish validity of the will. |
+| Attestation clause | Evidence of what happened. No prescribed form of attestation under s.9. |
 | Revocation clause | Express revocation of all prior wills and codicils |
 
 ::: warning The Golden Rule
@@ -426,26 +508,13 @@ Following *Kenward v Adams* [1975], where there is any doubt about the testator'
 - Specific gifts and pecuniary legacies
 - Residuary estate disposition
 - Trust provisions (age contingencies, trustee powers, class gifts)
-- Survivorship clauses (28-day standard)
+- Express survivorship periods and alternative gifts
 - Digital assets provisions
 - Funeral wishes
 
 #### Inheritance Tax Planning (IHTA 1984)
 
-| Relief/Allowance | Amount/Rate | Conditions |
-|-----------------|-------------|------------|
-| **Nil-rate band (NRB)** | 325,000 pounds | Available to all estates |
-| **Residence nil-rate band (RNRB)** | 175,000 pounds | Must leave a qualifying residential interest to a direct descendant; tapered withdrawal for estates over 2m pounds |
-| **Transferable NRB** | Up to 100% of deceased spouse's unused NRB | Spouse/civil partner must have died first without fully using their NRB |
-| **Transferable RNRB** | Up to 100% of deceased spouse's unused RNRB | Same conditions as transferable NRB |
-| **Business Property Relief (BPR)** | 50% or 100% | Relevant business property held for 2+ years; 100% for unquoted shares, business, interest in business; 50% for quoted shares giving control, land/buildings/machinery used by partnership/company |
-| **Agricultural Property Relief (APR)** | 50% or 100% | Agricultural property occupied for 2+ years (owner-occupier) or 7 years (let); 100% if vacant possession or let on tenancy beginning after 1 Sept 1995 |
-| **Charity exemption** | 40% to 36% rate reduction | Reduced rate of 36% (instead of 40%) if 10%+ of baseline amount left to charity |
-| **Potentially Exempt Transfers** | Full exemption after 7 years | Taper relief applies between 3--7 years |
-
-::: tip Maximum Combined Allowance
-A married couple or civil partners can combine their allowances for a potential maximum of 1,000,000 pounds free of IHT (2 x 325,000 NRB + 2 x 175,000 RNRB), provided the RNRB conditions are met.
-:::
+Check the estate and tax rules on the relevant dates. Examine prior gifts, band availability, qualifying residences, transfer claims and taper. For events from 6 April 2025 check long-term UK residence rather than relying on domicile alone. Check the combined 100% agricultural and business relief limit for deaths from 6 April 2026, including transfers and transitional rules. Do not estimate tax with incomplete values or unverified eligibility.
 
 #### Inheritance (Provision for Family and Dependants) Act 1975
 
@@ -492,7 +561,7 @@ The analysis assesses claim risk from potential applicants:
 
 `WILL-REVIEW-[testator]-[YYYY-MM-DD].md`
 
-The report includes an overall validity score (0--100, grade A--F), execution compliance table (Wills Act 1837), estate distribution summary, IHT estimate with available reliefs and estimated liability, Inheritance Act 1975 claim risk assessment (high/medium/low with identified potential claimants and defensive measures), and prioritised recommendations with replacement language.
+The report distinguishes supported execution evidence from disputed or missing facts and identifies assets, potential claims, uncertainty and any justified tax calculation.
 
 ---
 

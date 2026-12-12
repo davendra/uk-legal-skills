@@ -4,6 +4,9 @@ UK Legal Skills — Branded PDF Report Generator
 
 Generates professional A4 PDF reports from review-result JSON files.
 Usage: python3 generate_branded_pdf.py <input.json> [output.pdf]
+Include any urgent, redacted trigger descriptions in escalationTriggers (a list of strings).
+For 0–100 clause scores set riskScoreDirection to higher-is-riskier or higher-is-safer.
+An unmarked score is displayed without inferring risk. All report data are plain text.
 """
 
 import json
@@ -11,6 +14,7 @@ import sys
 import os
 import math
 from datetime import datetime
+from xml.sax.saxutils import escape
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm, cm
@@ -150,24 +154,41 @@ def header_footer(canvas_obj, doc):
 # ---------------------------------------------------------------------------
 # Risk badge colour
 # ---------------------------------------------------------------------------
-def risk_colour(score):
-    if score <= 30:
-        return RISK_STRONG
-    if score <= 60:
-        return RISK_WARNING
-    if score <= 80:
-        return RISK_HIGH
-    return RISK_CRITICAL
+def valid_score(value):
+    return type(value) in (int, float) and 0 <= value <= 100
 
 
-def risk_label(score):
-    if score <= 30:
-        return "Low"
-    if score <= 60:
-        return "Medium"
-    if score <= 80:
-        return "High"
-    return "Critical"
+# The original PDF code and its documentation used opposite conventions.
+# Keep the thresholds of each convention. Subtracting from 100 changes the bands.
+CLAUSE_SCALES = {
+    "higher-is-riskier": (
+        ("Low", RISK_STRONG), ("Medium", RISK_WARNING),
+        ("High", RISK_HIGH), ("Critical", RISK_CRITICAL),
+    ),
+    "higher-is-safer": (
+        ("High", RISK_CRITICAL), ("Medium", RISK_WARNING),
+        ("Acceptable", RISK_ACCEPTABLE), ("Strong", RISK_STRONG),
+    ),
+}
+
+
+def clause_rating(score, direction):
+    if not valid_score(score) or direction not in CLAUSE_SCALES:
+        return "Unassessed", TEXT_MUTED
+    return CLAUSE_SCALES[direction][sum(score > edge for edge in (30, 60, 80))]
+
+
+def check_status(row):
+    return str(row.get("status") or "untested").strip().lower()
+
+
+def status_colour(row):
+    return {"pass": RISK_STRONG, "warning": RISK_WARNING,
+            "fail": RISK_CRITICAL}.get(check_status(row), TEXT_MUTED)
+
+
+def untested(row):
+    return check_status(row) not in {"pass", "warning", "fail", "n/a", "not applicable"}
 
 
 def priority_colour(priority):
@@ -223,13 +244,42 @@ def build_report(data, output_path):
 
     story = []
     review_type = data.get("type", "contract")
-    score = data.get("score", data.get("ir35Score", 50))
+    score = data.get("score")
     grade = data.get("grade", "N/A")
-    if review_type == "ir35":
-        score = data.get("ir35Score", score)
+
+    clauses = data.get("clauses", [])
+    direction = data.get("riskScoreDirection")
+    if not isinstance(direction, str) or direction not in CLAUSE_SCALES:
+        direction = None
+    ratings = [clause_rating(c.get("riskScore"), direction)[0] for c in clauses]
+    frameworks = data.get("frameworks", [])
+    checks = data.get("checkItems", [])
+    incomplete = {c.get("framework") for c in checks if untested(c)}
+    for framework in frameworks:
+        if untested(framework) or any(untested(c) for c in framework.get("checks", [])):
+            incomplete.add(framework.get("name"))
+    if "Unassessed" in ratings or incomplete:
+        score = None
+
+    triggers = data.get("escalationTriggers", [])
+    if not isinstance(triggers, list) or any(not isinstance(t, str) or not t.strip() for t in triggers):
+        raise ValueError("Expected a list of redacted escalation triggers")
+    if triggers:
+        story.append(Paragraph('<font color="#b91c1c">ESCALATE — INSTRUCT A SOLICITOR NOW</font>',
+                               styles["h2"]))
+        story.append(Paragraph(
+            "This document contains signals that require urgent qualified advice. "
+            "AI analysis is NOT sufficient. Indicators detected: " + escape(", ".join(triggers)),
+            styles["body"]))
+    story.append(Paragraph(
+        "AI-Generated Legal Analysis — This output is produced by AI and does not constitute legal advice. "
+        "It is intended as a starting point for review. Always consult a qualified solicitor before "
+        "signing contracts or relying on generated legal documents. This tool is designed for use "
+        "under the laws of England and Wales.", styles["disclaimer"]))
+    story.append(Spacer(1, 8))
 
     # --- Title section ---
-    story.append(Paragraph(data.get("documentName", "Untitled"), styles["title"]))
+    story.append(Paragraph(escape(data.get("documentName", "Untitled") or ""), styles["title"]))
 
     type_labels = {
         "contract": "Contract Review",
@@ -245,7 +295,7 @@ def build_report(data, output_path):
         date_display = date_str
 
     story.append(Paragraph(
-        f"{type_labels.get(review_type, 'Review')}  &middot;  {date_display}",
+        f"{type_labels.get(review_type, 'Review')}  &middot;  {escape(str(date_display))}",
         styles["subtitle"]
     ))
 
@@ -253,14 +303,17 @@ def build_report(data, output_path):
     story.append(HRFlowable(width="100%", thickness=2, color=GOLD, spaceAfter=12))
 
     # --- Score gauge ---
-    gauge = draw_score_gauge(score, grade if review_type != "ir35" else
-                             data.get("status", "borderline").title())
-    story.append(gauge)
-    story.append(Spacer(1, 8))
+    if review_type == "ir35":
+        status = data.get("status")
+        if isinstance(status, str) and status.strip():
+            story.append(Paragraph("Provisional assessment — " + escape(status), styles["body"]))
+    elif valid_score(score):
+        story.append(draw_score_gauge(score, grade))
+        story.append(Spacer(1, 8))
 
     # --- Summary ---
     story.append(Paragraph("Executive Summary", styles["h2"]))
-    story.append(Paragraph(data.get("summary", ""), styles["body"]))
+    story.append(Paragraph(escape(data.get("summary", "") or ""), styles["body"]))
 
     # --- Metadata ---
     meta = data.get("metadata", {})
@@ -280,40 +333,54 @@ def build_report(data, output_path):
         story.append(meta_table)
 
     # --- Clause-by-clause analysis ---
-    clauses = data.get("clauses", [])
     if clauses:
         story.append(Spacer(1, 8))
         story.append(Paragraph("Clause-by-Clause Analysis", styles["h2"]))
 
         # Stats row
-        high = sum(1 for c in clauses if c.get("riskScore", 0) > 60)
-        med = sum(1 for c in clauses if 30 < c.get("riskScore", 0) <= 60)
-        low = sum(1 for c in clauses if c.get("riskScore", 0) <= 30)
+        high = ratings.count("High") + ratings.count("Critical")
+        med = ratings.count("Medium")
+        unknown = ratings.count("Unassessed")
+        low = len(clauses) - high - med - unknown
         stats_text = (f"<b>{len(clauses)}</b> clauses analysed &nbsp;&middot;&nbsp; "
                       f'<font color="#dc2626"><b>{high}</b> High Risk</font> &nbsp;&middot;&nbsp; '
                       f'<font color="#d97706"><b>{med}</b> Medium</font> &nbsp;&middot;&nbsp; '
                       f'<font color="#16a34a"><b>{low}</b> Low</font>')
+        if unknown:
+            stats_text += f" &nbsp;&middot;&nbsp; {unknown} unassessed"
         story.append(Paragraph(stats_text, styles["body"]))
         story.append(Spacer(1, 6))
 
-        sorted_clauses = sorted(clauses, key=lambda c: c.get("riskScore", 0), reverse=True)
+        if direction is None and any(valid_score(c.get("riskScore")) for c in clauses):
+            story.append(Paragraph("Clause score direction unspecified. Confirm the scale before relying on these scores.",
+                                   styles["body"]))
+        elif direction:
+            meaning = "higher risk" if direction == "higher-is-riskier" else "stronger protection"
+            story.append(Paragraph(f"Higher clause scores indicate {meaning}.", styles["body"]))
 
-        for clause in sorted_clauses:
-            rs = clause.get("riskScore", 0)
-            rc = risk_colour(rs)
-            rl = risk_label(rs)
+        def priority(clause):
+            value = clause.get("riskScore")
+            if not direction or not valid_score(value):
+                return -1
+            return 100 - value if direction == "higher-is-riskier" else value
+
+        for clause in sorted(clauses, key=priority):
+            rs = clause.get("riskScore")
+            label, rc = clause_rating(rs, direction)
+            if valid_score(rs):
+                label += f" ({rs})"
 
             elements = []
             # Clause header
-            header_text = (f'<b>{clause.get("ref", "")} &mdash; {clause.get("title", "")}</b>'
+            header_text = (f'<b>{escape(str(clause.get("ref", "")))} &mdash; {escape(str(clause.get("title", "")))}</b>'
                            f'&nbsp;&nbsp;'
-                           f'<font color="{TEXT_MUTED.hexval()}" size="8">{clause.get("category", "")}</font>'
+                           f'<font color="{TEXT_MUTED.hexval()}" size="8">{escape(str(clause.get("category", "")))}</font>'
                            f'&nbsp;&nbsp;'
-                           f'<font color="{rc.hexval()}" size="8"><b>{rl} ({rs})</b></font>')
+                           f'<font color="{rc.hexval()}" size="8"><b>{label}</b></font>')
             elements.append(Paragraph(header_text, styles["body"]))
 
             # Clause text
-            elements.append(Paragraph(clause.get("text", ""), styles["body_muted"]))
+            elements.append(Paragraph(escape(clause.get("text", "") or ""), styles["body_muted"]))
 
             # Issues
             issues = clause.get("issues", [])
@@ -321,14 +388,14 @@ def build_report(data, output_path):
                 elements.append(Spacer(1, 3))
                 elements.append(Paragraph('<font color="#d97706"><b>Issues:</b></font>', styles["small"]))
                 for issue in issues:
-                    elements.append(Paragraph(f"&bull; {issue}", styles["body_muted"]))
+                    elements.append(Paragraph(f"&bull; {escape(str(issue))}", styles["body_muted"]))
 
             # Recommendation
             rec = clause.get("recommendation", "")
             if rec:
                 elements.append(Spacer(1, 3))
                 elements.append(Paragraph('<font color="#16a34a"><b>Recommendation:</b></font>', styles["small"]))
-                elements.append(Paragraph(rec, styles["body_muted"]))
+                elements.append(Paragraph(escape(rec), styles["body_muted"]))
 
             elements.append(Spacer(1, 8))
             elements.append(HRFlowable(width="100%", thickness=0.5, color=BORDER, spaceAfter=8))
@@ -345,8 +412,8 @@ def build_report(data, output_path):
             rec_data.append([
                 r.get("priority", "").title(),
                 r.get("clause", ""),
-                Paragraph(r.get("issue", ""), styles["body_muted"]),
-                Paragraph(r.get("replacementText", ""), styles["body_muted"]),
+                Paragraph(escape(r.get("issue", "") or ""), styles["body_muted"]),
+                Paragraph(escape(r.get("replacementText", "") or ""), styles["body_muted"]),
             ])
         rec_table = styled_table(rec_data, col_widths=[avail * 0.1, avail * 0.1,
                                                         avail * 0.35, avail * 0.45])
@@ -360,29 +427,32 @@ def build_report(data, output_path):
         story.append(rec_table)
 
     # --- Frameworks (compliance type) ---
-    frameworks = data.get("frameworks", [])
     if frameworks:
         story.append(Spacer(1, 8))
         story.append(Paragraph("Framework Scores", styles["h2"]))
 
         fw_data = [["Framework", "Score", "Max", "Weight", "Status"]]
+        statuses = []
         for fw in frameworks:
-            status = fw.get("status", "")
-            sc = RISK_STRONG if status == "pass" else RISK_WARNING if status == "warning" else RISK_CRITICAL
+            name = fw.get("name", "")
+            missing = name in incomplete or None in incomplete
+            status = "untested" if missing else check_status(fw)
+            statuses.append(status)
+            show_score = status in {"pass", "warning", "fail"} and valid_score(fw.get("score"))
+            weight = fw.get("weight")
             fw_data.append([
-                fw.get("name", ""),
-                str(fw.get("score", "")),
-                str(fw.get("maxScore", "")),
-                f'{fw.get("weight", "")}%',
+                name,
+                str(fw["score"]) if show_score else "—",
+                str(fw.get("maxScore", "")) if show_score else "—",
+                f"{weight}%" if valid_score(weight) else "—",
                 status.title(),
             ])
         avail = PAGE_W - 2 * MARGIN
         fw_table = styled_table(fw_data, col_widths=[avail * 0.35, avail * 0.12,
                                                       avail * 0.12, avail * 0.12, avail * 0.15])
         # Colour status cells
-        for i, fw in enumerate(frameworks, start=1):
-            status = fw.get("status", "")
-            sc = RISK_STRONG if status == "pass" else RISK_WARNING if status == "warning" else RISK_CRITICAL
+        for i, status in enumerate(statuses, start=1):
+            sc = status_colour({"status": status})
             fw_table.setStyle(TableStyle([
                 ("TEXTCOLOR", (4, i), (4, i), sc),
                 ("FONTNAME", (4, i), (4, i), "Helvetica-Bold"),
@@ -390,7 +460,6 @@ def build_report(data, output_path):
         story.append(fw_table)
 
     # --- Check Items (compliance) ---
-    checks = data.get("checkItems", [])
     if checks:
         story.append(Spacer(1, 8))
         story.append(Paragraph("Compliance Check Items", styles["h2"]))
@@ -400,18 +469,16 @@ def build_report(data, output_path):
             check_data.append([
                 ci.get("framework", ""),
                 ci.get("ref", ""),
-                Paragraph(ci.get("check", ""), styles["body_muted"]),
-                ci.get("status", "").title(),
-                Paragraph(ci.get("notes", ""), styles["body_muted"]),
+                Paragraph(escape(ci.get("check", "") or ""), styles["body_muted"]),
+                check_status(ci).title(),
+                Paragraph(escape(ci.get("notes", "") or ""), styles["body_muted"]),
             ])
         avail = PAGE_W - 2 * MARGIN
         check_table = styled_table(check_data, col_widths=[avail * 0.15, avail * 0.08,
-                                                            avail * 0.30, avail * 0.10, avail * 0.37])
+                                                            avail * 0.30, avail * 0.14, avail * 0.33])
         # Colour status
         for i, ci in enumerate(checks, start=1):
-            status = ci.get("status", "")
-            sc = (RISK_STRONG if status == "pass" else RISK_WARNING if status == "warning"
-                  else RISK_CRITICAL if status == "fail" else TEXT_MUTED)
+            sc = status_colour(ci)
             check_table.setStyle(TableStyle([
                 ("TEXTCOLOR", (3, i), (3, i), sc),
                 ("FONTNAME", (3, i), (3, i), "Helvetica-Bold"),
@@ -428,9 +495,9 @@ def build_report(data, output_path):
         for item in era:
             era_data.append([
                 item.get("right", ""),
-                Paragraph(item.get("legislation", ""), styles["body_muted"]),
+                Paragraph(escape(item.get("legislation", "") or ""), styles["body_muted"]),
                 item.get("status", "").title(),
-                Paragraph(item.get("notes", ""), styles["body_muted"]),
+                Paragraph(escape(item.get("notes", "") or ""), styles["body_muted"]),
             ])
         avail = PAGE_W - 2 * MARGIN
         era_table = styled_table(era_data, col_widths=[avail * 0.22, avail * 0.22,
@@ -457,7 +524,7 @@ def build_report(data, output_path):
                 item.get("characteristic", ""),
                 item.get("status", "").title(),
                 item.get("riskLevel", ""),
-                Paragraph(item.get("notes", ""), styles["body_muted"]),
+                Paragraph(escape(item.get("notes", "") or ""), styles["body_muted"]),
             ])
         avail = PAGE_W - 2 * MARGIN
         eq_table = styled_table(eq_data, col_widths=[avail * 0.22, avail * 0.10,
@@ -470,34 +537,22 @@ def build_report(data, output_path):
         story.append(Spacer(1, 8))
         story.append(Paragraph("IR35 Factor Analysis", styles["h2"]))
 
-        f_data = [["Status", "Factor", "Score", "Evidence"]]
+        f_data = [["Indicator", "Factor", "Evidence"]]
         for f in factors:
-            status = f.get("status", "")
-            indicator = ("Inside" if status == "inside" else
-                         "Outside" if status == "outside" else "Neutral")
             f_data.append([
-                indicator,
-                f.get("name", ""),
-                str(f.get("score", "")),
-                Paragraph(f.get("evidence", ""), styles["body_muted"]),
+                Paragraph(escape(f.get("status") or "Unknown"), styles["body_muted"]),
+                Paragraph(escape(f.get("name") or ""), styles["body_muted"]),
+                Paragraph(escape(f.get("evidence") or ""), styles["body_muted"]),
             ])
         avail = PAGE_W - 2 * MARGIN
-        f_table = styled_table(f_data, col_widths=[avail * 0.10, avail * 0.18,
-                                                    avail * 0.08, avail * 0.64])
-        for i, f in enumerate(factors, start=1):
-            status = f.get("status", "")
-            sc = RISK_CRITICAL if status == "inside" else RISK_STRONG if status == "outside" else RISK_WARNING
-            f_table.setStyle(TableStyle([
-                ("TEXTCOLOR", (0, i), (0, i), sc),
-                ("FONTNAME", (0, i), (0, i), "Helvetica-Bold"),
-            ]))
+        f_table = styled_table(f_data, col_widths=[avail * 0.16, avail * 0.24, avail * 0.60])
         story.append(f_table)
 
     # --- Financial Exposure ---
     fe = data.get("financialExposure", {})
     if fe and fe.get("total"):
         story.append(Spacer(1, 8))
-        story.append(Paragraph(f'Financial Exposure: <b>{fe["total"]}</b>', styles["h2"]))
+        story.append(Paragraph(f'Financial Exposure: <b>{escape(str(fe["total"]))}</b>', styles["h2"]))
         breakdown = fe.get("breakdown", [])
         if breakdown:
             fe_data = [["Item", "Amount"]]
@@ -507,17 +562,8 @@ def build_report(data, output_path):
             fe_table = styled_table(fe_data, col_widths=[avail * 0.65, avail * 0.35])
             story.append(fe_table)
 
-    # --- Disclaimer ---
-    story.append(Spacer(1, 20))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=BORDER, spaceAfter=8))
-    story.append(Paragraph(
-        "This analysis was generated by UK Legal Skills and does not constitute legal advice. "
-        "It is intended for informational purposes only and should not be relied upon as a "
-        "substitute for professional legal counsel. Always consult a qualified solicitor for "
-        "advice specific to your circumstances. This analysis applies to the laws of England "
-        "&amp; Wales only.",
-        styles["disclaimer"]
-    ))
+    # --- Generation details ---
+
     story.append(Paragraph(
         f"Generated: {datetime.now().strftime('%d %B %Y at %H:%M')} &nbsp;&middot;&nbsp; "
         f"UK Legal Skills &nbsp;&middot;&nbsp; https://github.com/davendra/uk-legal-skills",

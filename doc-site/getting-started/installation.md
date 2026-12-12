@@ -53,14 +53,14 @@ The installer performs these steps:
 
 1. **Detects local vs remote** --- if run from a local clone it uses those files; otherwise it clones `davendra/uk-legal-skills` from GitHub into a temp directory
 2. **Creates directories** --- `~/.claude/skills/` and `~/.claude/agents/`
-3. **Copies the skill files** --- the main orchestrator (`legal/SKILL.md`) plus the 38 command skills (`skills/legal-*/SKILL.md`)
+3. **Copies the skill files** --- the main orchestrator (`legal/SKILL.md`) plus the 48 command skills (`skills/legal-*/SKILL.md`)
 4. **Copies 12 agent files** --- parallel analysis agents used by the review, employment, and corporate orchestrators
 5. **Copies scripts and templates** --- Python scripts for PDF generation and Markdown templates for document generation
 6. **Checks prerequisites** --- warns if the agent host, Python 3, or reportlab are missing (installation still succeeds)
 7. **Prints a summary** --- installed counts and a command reference table
 
 ::: tip Verify the installation
-After installing, open your agent host and type `/legal`. You should see the full command menu with all 38 skills listed.
+After installing, open your agent host and type `/legal`. You should see the full command menu with all 48 skills listed.
 :::
 
 ## MCP server setup

@@ -6,7 +6,7 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { XMLParser } from "fast-xml-parser";
+import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -15,12 +15,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import {
   parseAtomEntries,
   parseJudgment,
-  dedupeByUri,
+  sectionCandidates,
   uriToFilename,
   type CaselawSearchResult,
 } from "./caselaw-utils.js";
 
 const BASE_URL = "https://caselaw.nationalarchives.gov.uk";
+const attribution = `[Contains information licensed under the Open Justice - Licence v2.0.](${BASE_URL}/open-justice-licence)`;
 const SEARCH_TTL_MS = 60 * 60 * 1000; // 1 hour
 const LOOKUP_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const SUMMARY_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -103,6 +104,13 @@ async function fetchText(url: string, ttl: number): Promise<string> {
   if (res.status === 429) throw new Error(`Rate limited (429) — try again in 5 minutes`);
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
   const text = await res.text();
+  if (XMLValidator.validate(text) !== true) throw Error("Incomplete or invalid XML from source");
+  const root = url.startsWith(BASE_URL + "/atom.xml") ? "feed"
+    : url.startsWith(BASE_URL + "/") ? "akomaNtoso" : "Legislation";
+  const parsed = xmlParser.parse(text);
+  if (!Object.hasOwn(parsed, root) || (root === "akomaNtoso" && !parsed.akomaNtoso?.judgment)) {
+    throw Error("Unexpected XML response. Verify the source before relying on these results.");
+  }
   cacheSet(url, text, ttl);
   return text;
 }
@@ -160,16 +168,17 @@ const SUMMARY_PROMPTS: Record<string, string> = {
 };
 
 function formatResultsMarkdown(label: string, results: CaselawSearchResult[]): string {
-  if (results.length === 0) return `No results for ${label}.`;
+  if (results.length === 0) return `No matches returned for ${label}. Check other sources before drawing conclusions.`;
   const lines: string[] = [`# ${label}`, "", `Found ${results.length} judgment(s):`, ""];
   for (const r of results) {
     lines.push(`### ${r.name}`);
     if (r.neutralCitation) lines.push(`- **Citation:** ${r.neutralCitation}`);
     if (r.date) lines.push(`- **Updated:** ${r.date}`);
     lines.push(`- **URI:** ${r.uri}`);
+    if (r.uri) lines.push(`- [Official record](${BASE_URL}/${r.uri})`);
     lines.push("");
   }
-  return lines.join("\n");
+  return [...lines, attribution].join("\n");
 }
 
 // ---------------------------------------------------------------------------
@@ -257,7 +266,7 @@ server.tool(
 // Placeholder tools (filled in later tasks) — registered so the server starts with all 9 tools visible.
 server.tool(
   "lookup_judgment",
-  "Get full metadata and body text for a specific judgment by its URI (e.g. 'uksc/2024/42').",
+  "Get metadata and a body extract of up to 5,000 characters for a judgment by its URI (e.g. 'uksc/2024/42').",
   { uri: z.string().describe("Judgment URI, e.g. 'uksc/2024/42' or 'tna.t7sh6v3m'") },
   async ({ uri }) => {
     try {
@@ -275,6 +284,8 @@ server.tool(
         j.judges.length ? `- **Judges:** ${j.judges.join(", ")}` : "",
         j.parties.length ? `- **Parties:** ${j.parties.join(" v ")}` : "",
         `- **URI:** ${cleanUri}`,
+        `- [Official record](${BASE_URL}/${cleanUri})`,
+        attribution,
         "",
         "## Body",
         "",
@@ -289,7 +300,7 @@ server.tool(
 );
 server.tool(
   "get_judgments_for_section",
-  "Find judgments that cite a specific statute section. Uses multi-strategy search: full Act title + short name, deduplicated.",
+  "Find possible references to a statute section. Verify each passage. Uses multi-strategy search: full Act title + short name, deduplicated.",
   {
     legislation_id: z.string().describe("Legislation ID, e.g. 'ukpga/1996/18'"),
     section_number: z.string().describe("Section number, e.g. '94' or '10A'"),
@@ -305,21 +316,14 @@ server.tool(
         queries.push(`${legislation_id} section ${section_number}`);
       }
 
-      const all: CaselawSearchResult[] = [];
-      for (const q of queries) {
-        try {
-          const part = await searchAtom({ query: q, per_page: 20 });
-          all.push(...part);
-        } catch (err) {
-          log(`strategy failed for "${q}": ${err instanceof Error ? err.message : err}`);
-        }
-      }
-
-      const deduped = dedupeByUri(all).slice(0, 20);
-      const label = title
-        ? `Judgments citing ${title} section ${section_number}`
-        : `Judgments citing ${legislation_id} section ${section_number}`;
-      return { content: [{ type: "text" as const, text: formatResultsMarkdown(label, deduped) }] };
+      const {matches, failed} = await sectionCandidates(queries,
+        query => searchAtom({query, per_page:20}));
+      const label = `Possible references to ${title || legislation_id} section ${section_number}`;
+      const warnings = ["Verify the passage and how the court treated it before citing a result."];
+      if (failed) warnings.push("Incomplete search. Some queries failed.");
+      if (!title) warnings.push("Statute title unavailable. Only the identifier was searched.");
+      const text = [...warnings, formatResultsMarkdown(label, matches)].join("\n\n");
+      return { content: [{ type: "text" as const, text }] };
     } catch (err) {
       return { content: [{ type: "text" as const, text: `Error: ${err instanceof Error ? err.message : String(err)}` }], isError: true };
     }
@@ -502,13 +506,16 @@ server.tool(
 );
 server.tool(
   "summarise_judgment",
-  "Generate an AI summary of a judgment. Requires a user-supplied Anthropic API key. Styles: brief, detailed, plain-english.",
+  "Send complete short judgment text to Anthropic for a summary. Check rights for computational analysis and authority for external processing first. Styles: brief, detailed, plain-english.",
   {
     uri: z.string(),
     style: z.enum(["brief", "detailed", "plain-english"]).optional().default("brief"),
-    apiKey: z.string().describe("Anthropic API key"),
   },
-  async ({ uri, style, apiKey }) => {
+  async ({ uri, style }) => {
+    const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+    if (!apiKey) {
+      return { content: [{ type: "text" as const, text: "Server summarisation unavailable. Use lookup_judgment instead." }], isError: true };
+    }
     try {
       const cleanUri = uri.replace(/^\/+|\/+$/g, "");
       const keyHash = createHash("sha256").update(apiKey).digest("hex").slice(0, 16);
@@ -520,6 +527,9 @@ server.tool(
       const xml = await fetchText(`${BASE_URL}/${cleanUri}/data.xml`, LOOKUP_TTL_MS);
       const parsed = xmlParser.parse(xml);
       const j = parseJudgment(parsed);
+      if (j.truncated) {
+        return { content: [{type:"text" as const, text:"The extract is truncated. Review the complete official judgment before drawing conclusions. No summary was requested from the provider."}], isError:true };
+      }
       if (!j.body) {
         return {
           content: [{ type: "text" as const, text: `No XML text available for ${cleanUri}; cannot summarise without first extracting PDF text.` }],
@@ -547,11 +557,11 @@ server.tool(
         .join("\n")
         .trim();
 
-      const output = `# Summary: ${j.title}\n*Style: ${style}*\n\n${text}`;
+      const output = `# Summary: ${j.title}\n*Style: ${style}*\n\n${text}\n\n[Official record](${BASE_URL}/${cleanUri})\n\n${attribution}`;
       cacheSet(cacheKey, output, SUMMARY_TTL_MS);
       return { content: [{ type: "text" as const, text: output }] };
-    } catch (err) {
-      return { content: [{ type: "text" as const, text: `Error: ${err instanceof Error ? err.message : String(err)}` }], isError: true };
+    } catch {
+      return { content: [{ type: "text" as const, text: "Summary unavailable. Check provider configuration or use lookup_judgment." }], isError: true };
     }
   },
 );

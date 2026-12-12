@@ -3,7 +3,7 @@ layout: home
 hero:
   name: "UK Legal Skills"
   text: "The Counsel"
-  tagline: "A junior counsel in your pocket. Thirty-eight legal skills, twelve agents, and the entirety of England & Wales statute — assembled into a single quiet assistant for the work of reading, drafting and risking contracts."
+  tagline: "A junior counsel in your pocket. Forty-eight legal skills, twelve agents, and the entirety of England & Wales statute — assembled into a single quiet assistant for the work of reading, drafting and risking contracts."
   image:
     src: /the-counsel-logo.svg
     alt: The Counsel
@@ -81,7 +81,7 @@ Or install in one line straight from the repo:
 curl -fsSL https://raw.githubusercontent.com/davendra/uk-legal-skills/main/install.sh | bash
 ```
 
-`install.sh` copies the **38 skills**, **12 agents**, and the MCP legislation and caselaw servers into your agent host. See the [getting-started guide](/getting-started/) for the full walkthrough.
+`install.sh` copies the **48 skills**, **12 agents**, and the MCP legislation and caselaw servers into your agent host. See the [getting-started guide](/getting-started/) for the full walkthrough.
 
 ::: tip Prefer a hosted web app?
 **The Counsel** ([the-counsel.co.uk](https://the-counsel.co.uk)) is a hosted product built on these skills — sign in and start with no installation. This repository is the open-source skills, agents and MCP servers only.

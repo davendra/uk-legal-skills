@@ -20,7 +20,7 @@ The 2025 Acts in the tables below — the **Employment Rights Act 2025**, the **
 
 | Act | Key Provisions |
 |-----|----------------|
-| Employment Rights Act 2025 (ERA 2025) | Day-one unfair dismissal rights, flexible working from day one |
+| Employment Rights Act 2025 (ERA 2025) | ordinary unfair dismissal qualifying period, flexible working from day one |
 | Employment Rights Act 1996 (ERA 1996) | Core statutory employment rights, notice periods, redundancy |
 | Equality Act 2010 | 9 protected characteristics, discrimination, harassment, victimisation |
 | Working Time Regulations 1998 (WTR) | 48-hour week limit, rest breaks, holiday entitlement |

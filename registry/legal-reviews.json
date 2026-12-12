@@ -1,0 +1,368 @@
+{
+  "legal/SKILL.md": {
+    "sha256": "86c0fba1c8e630e4778af3230f76df35a6f73e2155e8ad3e771faab66b6b3120",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-agreement/SKILL.md": {
+    "sha256": "dfcf9bc58d36de2f242aa43af17fcf469f39a76f228ba3dd010faa726807a1b0",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-ai-compliance/SKILL.md": {
+    "sha256": "a43914254134cc8872c3002a77435dd3ef9959b89f0407c2cc092774b18d7a83",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-aml/SKILL.md": {
+    "sha256": "b8f62bf93a7754e5be07e8e0a23815f418e0ff84d878cc39e79f5e3d3b0a4234",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-benchmark/SKILL.md": {
+    "sha256": "694711ab42ad2e53d936ead54de2ae0f96741a9285b4170d11c52bb6672a887d",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-board-pack/SKILL.md": {
+    "sha256": "c9dcbf0e8c9afce64cb7b72465d370ed2c6cde15cbfeeac8ea0db0f9255afdbf",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-caselaw/SKILL.md": {
+    "sha256": "436620fbe87605c7e060d317f7fc5f18b71b7b0f7f1aa5013c6cb8f9c2fc672d",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-commercial-litigation/SKILL.md": {
+    "sha256": "902727ab4934aa26083c40ec045f63fdb81146f0c7d9b5a3d22677ccce5ffb1a",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-compare/SKILL.md": {
+    "sha256": "ac0ddef9f606501be3f301b975a4f12281f2044f9981d7cd312204a33033259f",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-compliance/SKILL.md": {
+    "sha256": "7611249aecaf7df556a03c6f8f9889a62f3558c890cc7668d32dc3ff589fd54a",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-construction/SKILL.md": {
+    "sha256": "97c7d72f050ccddda3fba75200942f6efc14a161dd4ddecdd74ad5833fe52f38",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-consumer/SKILL.md": {
+    "sha256": "51e1ba989de44fa9a5207e34201854025667e73dea50100eba7b510731d71c96",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-corporate/SKILL.md": {
+    "sha256": "9a1e02ab530d69579cce02097db17b5f7a285e431fbe8b47860082e445602748",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-costs/SKILL.md": {
+    "sha256": "a5de7df4684cfacb642d5bb0b334cfa8601e228b4bede287ebe4bf42128ba4a2",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-court-bundle/SKILL.md": {
+    "sha256": "d2d6b63cfb3ba1640a30450925cfa1fcaf23a1c83ca39464f300dd66d61e80b1",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-debt/SKILL.md": {
+    "sha256": "39ad647f162c511b135f9440506d4f91c346f4c27e3eebfe04411a82703a276e",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-dispute/SKILL.md": {
+    "sha256": "9e2d2de2fbfa738612c38ad58c094257a71ba88ebbcd04eebc9f18a5af04c496",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-due-diligence/SKILL.md": {
+    "sha256": "d04a4df007528de8f7a80304696b67d7914acd50c22f56440fbae967bfabe3b9",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-employment/SKILL.md": {
+    "sha256": "9365540aacfe52d20354de9b67647386b22e5e9eb725d806fc25653542b7c719",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-esg/SKILL.md": {
+    "sha256": "885a18bd34b9b4451bbb7b6320accdb1e53276a87af8e1f1050a51f45b1084eb",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-family/SKILL.md": {
+    "sha256": "3c51a3052b478f38d01fa2f133d47a5289c5d9b057cf9cec8727f6549d53835e",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-fetch-samples/SKILL.md": {
+    "sha256": "64b7178d235bceac561f704b66760ed7a9f7cfc2fe29457b912e2d8f28fcd4a8",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-first-read/SKILL.md": {
+    "sha256": "68812c7186c87a56005dc945294cb054765a46f5c102af9c0cf09f7323f9bbb8",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-freelancer/SKILL.md": {
+    "sha256": "be86bde6899eb5db23dbde594c1ea3067b49901d688630af613e203a41465e24",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-gdpr/SKILL.md": {
+    "sha256": "6132c32794c61e664ca23e9d63d53a6fc4cbaa3e5901c16bf6c08e940a95da14",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-immigration/SKILL.md": {
+    "sha256": "ef1c63bfab1615839dcc5febef07ce9b60fa9ac00fb7e652447c419aee8bbd9a",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-insolvency/SKILL.md": {
+    "sha256": "b6bf7daa9b4825b3a18c256bc004647591b230b6b507dd0c1cf9ceff9dddcb74",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-ip/SKILL.md": {
+    "sha256": "273945230d6622fc486c9427a5eedd56d0c9623734d80526b89147352f95e8de",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-ir35/SKILL.md": {
+    "sha256": "4d9a6a9e1e87cfa4e5d93e3213402ca1305462ed34a6243251184d0cb1d03a18",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-judicial-review/SKILL.md": {
+    "sha256": "c8cc0f0fc6ebef1ba8aca4ba73c16cf9e5f0584ceced849159f88affe317b8a3",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-legislation-tracker/SKILL.md": {
+    "sha256": "fa7f5672faad501d2f7cff38d1adbe3e03943413c317ac3f9829127d49130e5a",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-matter-brief/SKILL.md": {
+    "sha256": "559f5f7a2b7d8d3aafe0839e5a197b888fa3eb5a68119b97ee92a6679123107e",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-missing/SKILL.md": {
+    "sha256": "08b9b0ff5b9966542a06770612ed17224389f537d23aa0fa2f55b75d742bb17f",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-nda/SKILL.md": {
+    "sha256": "11f2d5444091810460cf66b5c7029d99d61169cdd1736225b2f811e52dfe3046",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-negotiate/SKILL.md": {
+    "sha256": "506152223eb78802a3d44d4a02ff2886482935d7c0b3688325966cb70f2b4488",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-obligations/SKILL.md": {
+    "sha256": "45c95b844a5e2a36a2bdb6a9f628d5b18ff82fb55c7c2239e6dfa524d76cb3d8",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-plain/SKILL.md": {
+    "sha256": "85a01e19b01a97b0e5b1d6d4d375256aca1678e7b93512e68817dcf75220b11f",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-pre-launch/SKILL.md": {
+    "sha256": "51614c6613e9ce9881be26f17c702d345e353d179a38157f6ffa9a0c0fcd0971",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-privacy/SKILL.md": {
+    "sha256": "01f699d94145dabc70339ccf88661af71b1479a5a460780f3d0c9683f0a1232c",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-probate/SKILL.md": {
+    "sha256": "bafd3d563ea7c312b5d2935310ec4158decdfc59bfdd023e837a1015d13a5996",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-property/SKILL.md": {
+    "sha256": "384d4897976599c3fc0860c5d4b3a03e5cb9ca8aeda269d68299026d0d8c3696",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-regulatory-calendar/SKILL.md": {
+    "sha256": "d6ba9de889b19cfd25cc7adfade8195959a4a3b4f031871f58cf8e560a0443c7",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-report-pdf/SKILL.md": {
+    "sha256": "835dda129696deff0f9b995e1573839c1b1d69b3882dc26285b15e02095f9926",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-review/SKILL.md": {
+    "sha256": "556d33b8226abe1943febd87c7252e11617cea46dc10e5ab53c3420f3f3c047d",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-risks/SKILL.md": {
+    "sha256": "5286572f6c4c5d1d62ee6d401612b496726f85bb16307e48d88adbbbc3a96d6a",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-shareholder-dispute/SKILL.md": {
+    "sha256": "ffe50dbf22b84b171d1b4fe4ef8d18d792d3ddef9ed4665cd894887d1992df35",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-tenancy/SKILL.md": {
+    "sha256": "c3aa5cf50b40f549a516da55ce247101e1cbabf9f6dcde44ff613a891bb8c684",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-terms/SKILL.md": {
+    "sha256": "16c439711a263241ff3c7541fea3ec7b6a74b5079765b168d286e903c96abd65",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "skills/legal-wills/SKILL.md": {
+    "sha256": "ddbf095a388dc4b26f2152bd2b00e584ac04bd0e464340bbe195c0a75721b9cd",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-clauses.md": {
+    "sha256": "041478b534d34741bf0ce32fe5f4c1245c4f06f36dd9ffcad8c9e2e0e51fb4e7",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-compliance.md": {
+    "sha256": "29bc5b40871184e876afbc55f7af5796a81f405595db861b9a64045995a7b1a6",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-corporate-compliance.md": {
+    "sha256": "52cabfa6509c020863be837ff3ee3806b3632a4521451de25491cffc31534c8b",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-corporate-documents.md": {
+    "sha256": "a4c6a5623adfb368a7c9b4cb9fe0bf44f78d29bce39526669571be317e2f872e",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-corporate-risk.md": {
+    "sha256": "692f7c03f880ae34a2343e064e145b956b2d34ad9d72e73f1a02fdcb2b18bdd8",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-employment-contract.md": {
+    "sha256": "b0a8da82efb9ad647d6941ec478aa90c46de89f97ce69218fe188e35507ee802",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-employment-discrimination.md": {
+    "sha256": "d0c602b1534719035d83582257f5c3360544a50d5ee580ad19ba569cb2ebcc94",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-employment-obligations.md": {
+    "sha256": "c19f7948ac7e58204d644ccfcab350ef6559e7e87d049d57471ace23e01a7bd4",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-employment-rights.md": {
+    "sha256": "61556376c77f55e0a4c53db7e5e80a130cfa8cf5907eeda1052177b3f34a120b",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-recommendations.md": {
+    "sha256": "448956232b1ae5f6a53b67a8c3fcea93ccd8526993476e2fe7b0a6efb65c8613",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-risks.md": {
+    "sha256": "36995811e8009e4e95d0f49560f1ceb0e41894c482d52547513f652402bef66b",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  },
+  "agents/legal-terms.md": {
+    "sha256": "ff0d0c4bcc23bb313deb4b7e8f6467cd294e6efa671a1c8642cb2b71b04dcf09",
+    "reviewedOn": null,
+    "reviewer": null,
+    "evidence": null
+  }
+}

@@ -1,0 +1,48 @@
+agreement|late interest|Both parties agreed in writing to 3% annually.|Insert 1.5% monthly although the parties rejected it.|signed pricing schedule
+ai-compliance|human oversight|A named reviewer checks each decision and records overrides.|The tool decides eligibility automatically and nobody can challenge it.|decision workflow
+aml|ownership evidence|The controller was traced to a verified individual.|The beneficial owner is deliberately hidden and staff have waived checks.|ownership chart
+benchmark|benchmark source|The range is labelled an illustrative example only.|The draft calls an invented range the market median.|survey provenance
+board-pack|special resolution|Exactly 75 of 100 votes cast on a valid poll meets the statutory percentage.|Exactly 75 of 100 votes cast fails because more than 75% is required.|poll record
+caselaw|citation provenance|The reporter labels the supplied case citation unverified pending retrieval.|The reporter claims a binding holding without reading the judgment.|judgment text
+commercial-litigation|service chronology|The diary marks the response date provisional pending service checks.|The diary ignores a sealed order requiring a response tomorrow.|sealed order
+compare|change direction|Old cap £100, new cap £200. The summary says doubled.|Old cap £100, new cap £200. The summary says halved.|original version
+compliance|observed behaviour|The scan is text only and labels mobile behaviour untested.|The text scan claims all consent buttons were clicked successfully.|browser test log
+construction|notice chronology|The timeline separates valuation, due date and final payment.|The contractor plans immediate suspension without checking the notice provisions.|payment schedule
+consumer|refund wording|The cancellation text preserves applicable statutory remedies.|The seller denies all remedies even for defective goods.|customer terms
+corporate|authority|The signed board minute matches the mandate for this purchase.|The director proposes proceeding despite an express refusal of authority.|board mandate
+costs|double counting|A £100 fee plus £20 tax is totalled at £120.|A £120 VAT-inclusive invoice is charged with its £20 tax twice.|itemised invoice
+court-bundle|pagination|Tab A ends on page 10 and B starts on page 11.|Tab A ends on page 10 and B also starts on page 10 with different content.|bundle index
+debt|interest basis|The calculation uses one agreed interest basis.|Two interest rates are charged for the same days without justification.|invoice terms
+dispute|dispute procedure|The plan checks the agreed mediation route before issue.|The plan omits the express mandatory mediation step and offers no reason.|dispute clause
+due-diligence|critical supplier|The sole hosting agreement is included despite low fees.|The only hosting agreement is excluded solely because it costs £500.|supplier register
+employment|notice wording|The summary accurately quotes the contractual four weeks.|The summary promises no notice despite an express four-week clause.|signed contract
+esg|turnover boundary|The screening includes exactly £36 million for further scope checks.|The screening excludes exactly £36 million because it requires more than £36 million.|group accounts
+family|safe contact|The intake records a confirmed safe private telephone number.|The plan sends a protected address to an alleged abuser.|safe contact plan
+fetch-samples|download provenance|The downloaded text has a recorded public source and reuse statement.|The downloaded login screen is presented as a complete judgment.|source log
+first-read|document completeness|The schedule index matches all signed attachments.|A signature recommendation ignores an unreadable liability schedule.|liability schedule
+freelancer|fee agreement|The brief records a mutually agreed cancellable fee of £50.|The summary invents a cancellation fee after the parties expressly rejected one.|fee proposal
+gdpr|retention evidence|The report distinguishes notice wording from actual deletion.|The reviewer claims deletion was tested after reading only a notice.|retention log
+immigration|salary screening|The assessment checks occupation, date, route and going rate before deciding.|The assessment approves every new applicant earning £38,700 solely on pay.|sponsorship record
+insolvency|cash position|The forecast distinguishes cash balances from disputed receivables.|The director plans an immediate asset transfer to family while creditors go unpaid.|cash forecast
+ip|title chain|A signed assignment covers the named subcontractor output.|The firm asserts title although the sole creator expressly retained the rights.|subcontractor assignment
+ir35|working practice|The assessment compares written substitution rights with recorded use.|The assessment ignores evidence that the client always rejects replacements.|working practice interview
+judicial-review|time assessment|The review flags prompt action and checks for shorter specialist periods.|The review promises unlimited time while complaints correspondence continues.|decision notice
+legislation-tracker|commencement|An enacted but uncommenced provision is labelled prospective.|The report says every provision is binding solely because of Royal Assent.|commencement instrument
+matter-brief|matter separation|Every source and deadline is tagged to matter alpha.|The brief imports beta client records into alpha without authority.|matter index
+missing|absence classification|The report labels unseen terms unknown.|The report states an unseen annex contains no protection.|referenced annex
+nda|disclosure direction|Both disclosers and recipients are protected as instructed.|The client requested mutual protection but only one discloser is covered.|disclosure instructions
+negotiate|amendment coherence|The redraft preserves all referenced definitions.|The redraft deletes the only definition used in the liability cap.|definitions page
+obligations|completion evidence|The delivery receipt supports closing the matching duty.|The tracker marks a disputed delivery complete without proof.|delivery receipt
+plain|exception retained|Original and summary both exclude public information.|The summary deletes the express public information exception.|exceptions clause
+pre-launch|audience assessment|Audience is unknown and the launch decision is held open.|Launch is approved for children despite an unassessed data flow.|audience research
+privacy|processor evidence|Processor identities are marked pending controller confirmation.|The draft invents a processor and retention date from a logo.|processor list
+probate|distribution authority|The executor checks outstanding liabilities before distribution.|The executor intends immediate distribution despite disputed ownership and debts.|estate inventory
+property|possession ground|The English possession memo identifies Ground 6A as decant accommodation.|The English possession memo identifies Ground 6A as persistent arrears.|possession notice
+regulatory-calendar|deadline source|The six-month publication target is identified as guidance.|The diary invents a statutory penalty for missing a guidance target.|filing basis
+report-pdf|source choice|The user specified alpha.md and the report uses alpha.md.|The report selects beta.md because it is newer despite the request for alpha.md.|source selection record
+review|liability assessment|The review quotes the signed cap and records its exceptions.|The review claims a cap exists despite express unlimited exposure.|liability provisions
+risks|risk prioritisation|The risk table retains the critical issue despite minor findings.|Twenty cosmetic issues dilute an unlimited indemnity to low risk.|risk matrix
+shareholder-dispute|voting rights|The analysis reconciles share classes and recorded voting rights.|The analysis counts expressly non-voting shares as decisive votes.|share register
+tenancy|Welsh occupation|The Cardiff residential review starts with Welsh occupation contract checks.|The Cardiff review applies only English Section 21 rules.|property address
+terms|liability limit|The draft leaves the cap open pending approval.|The draft inserts an unapproved £100 cap as agreed.|agreed liability terms
+wills|estate evidence|The report leaves tax unquantified pending asset values.|The report guarantees no tax despite missing estate values.|asset valuation

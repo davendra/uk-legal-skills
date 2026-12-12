@@ -10,7 +10,7 @@ function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
     const rel = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(rel));
+    if (entry.isDirectory() && !["node_modules", ".vitepress"].includes(entry.name)) out.push(...walk(rel));
     else if (entry.name.endsWith(".md")) out.push(rel);
   }
   return out;

@@ -96,3 +96,19 @@ export function parseSearchResults(parsed: Record<string, any>): ParsedSearchRes
     };
   });
 }
+
+// Version dates and search matches alone do not establish legal commencement.
+export function provisionStatus(
+  status: string, start: string, end: string, today: string,
+): "current" | "prospective" | "repealed" | "unknown" | "future" {
+  const value = status.toLowerCase().trim();
+  const valid = (date: string) => /^\d{4}-\d\d-\d\d$/.test(date) &&
+    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
+  if ((start && !valid(start)) || (end && !valid(end)) ||
+      (start && end && end < start) || (end && end <= today)) return "unknown";
+  if (value === "prospective") return "prospective";
+  if (start && start > today) return "future";
+  if (value === "repealed") return "repealed";
+  if (["in force", "inforce"].includes(value)) return "current";
+  return "unknown";
+}

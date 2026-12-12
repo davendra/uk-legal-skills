@@ -26,7 +26,7 @@ Multi-framework compliance gap analysis for websites.
 
 1. Scans the target website (homepage, privacy policy, terms, cookie policy, trust/security page, footer).
 2. Detects what the site does to determine applicable frameworks.
-3. Evaluates compliance against every applicable framework and produces a scored audit.
+3. Records the source, test method and limitations for each finding. Missing evidence leaves a check untested. The [scoring guide](/concepts/risk-scoring) explains when percentages must be withheld.
 
 ### Frameworks assessed
 
@@ -72,10 +72,10 @@ Accepts privacy policies, data processing agreements, DPIAs, records of processi
 |------|-----------------|
 | **Data (Use and Access) Act 2025** | New provisions including "recognised legitimate interest" basis |
 | **Lawful basis** | All six bases under Article 6, special category data under Article 9 |
-| **PECR 2003** | Updated penalties (up to GBP 17.5 million), cookie consent, direct marketing |
+| **PECR 2003** | Check storage and access exceptions, direct marketing conditions and the applicable enforcement regime at the relevant date. |
 | **International transfers** | Adequacy decisions, UK IDTA, Standard Contractual Clauses, Transfer Risk Assessments |
 | **DPIAs** | When required, methodology, ICO consultation triggers |
-| **Breach notification** | 72-hour reporting to ICO, communication to data subjects |
+| **Breach notification** | Distinguish processor escalation, risk-based ICO reporting by the controller and the separate high-risk threshold for communication to individuals. |
 | **Data subject rights** | Access, rectification, erasure, restriction, portability, objection |
 | **Records of processing** | Article 30 compliance |
 
@@ -347,7 +347,7 @@ Each finding is classified as **commenced**, **transitional**, or **prospective*
 | **Data (Use and Access) Act 2025** | Operative provisions on lawful basis, automated decision-making, and PECR cookie exemptions are subject to commencement orders -- verified with `check_in_force` before being stated as binding; the pre-DUA position applies until then |
 | **DMCCA 2024 subscription rules** | The new pre-contract information, reminder notices, and easy-exit duties (Part 4) commence in stages -- the operative date is verified before they are treated as in force |
 | **EU AI Act (Reg (EU) 2024/1689)** | Phased: Article 5 prohibitions (2 Feb 2025), GPAI obligations (2 Aug 2025), most Annex III high-risk obligations (2 Aug 2026) -- relevant to UK products only via extraterritoriality (EU users or EU output) |
-| **Modern Slavery Act 2015 s.54** | Applies above the £36m turnover threshold; the consultation on lowering it is treated as prospective, not current law |
+| **Modern Slavery Act 2015 s.54** | Check turnover of £36m or more and other scope conditions; the consultation on lowering it is treated as prospective, not current law |
 
 ### Frameworks assessed
 
@@ -357,14 +357,14 @@ The analysis covers ten UK frameworks in a fixed order, each with a verdict and 
 |-----------|---------------|----------------|
 | **Online Safety Act 2023** | User-generated content, messaging, search, livestream; UK users | Part 3 user-to-user / search service (s.3), illegal content duties (ss.9--11), children's safety duties (ss.11--12, s.36) |
 | **UK GDPR / DPA 2018** | Any processing of UK residents' personal data | Lawful basis (Art. 6), special category conditions (Art. 9 + DPA Sch 1), DPIA (Art. 35), transfers (Arts. 44--49) |
-| **PECR 2003** | Cookies, tracking, email or SMS marketing | Prior consent for non-essential cookies (reg. 6), soft opt-in (reg. 22(3)), sender identification (reg. 23) |
+| **PECR 2003** | Cookies, tracking, email or SMS marketing | Confirm purposes, exception conditions or consent, subscriber type, sender identification and opt-out checks. |
 | **ICO Children's Code** | Any UK user could be under 18 | 15 standards including high-privacy defaults, geolocation off, profiling off; statutory under DPA 2018 s.123 |
 | **EU AI Act** | AI involvement **and** EU users / establishment / output | Art. 5 prohibitions, Annex III high-risk classification, GPAI obligations, Art. 50 transparency |
 | **FCA Consumer Duty + financial promotions** | Regulated activity, financial promotions, consumer credit, payment services | PRIN 2A four outcomes, FSMA 2000 s.21 promotions gateway, vulnerable-customer guidance (FG21/1) |
 | **Consumer Rights Act 2015 + DMCCA 2024** | Any consumer-facing transaction, sale, subscription | CRA Part 1 (goods, digital content, services), unfair terms (Part 2), DMCCA subscriptions, fake reviews, drip pricing |
 | **Equality Act 2010** | Any public-facing service or algorithmic decision | Service-provider duty (s.29), reasonable adjustments (s.20), indirect discrimination (s.19), WCAG 2.2 AA benchmark |
 | **ASA / CAP Code** | Any marketing communication, including AI-generated copy | CAP Code sections 3, 5, 12, 14, 15; ASA AI guidance; influencer disclosure under CPRs 2008 |
-| **Modern Slavery Act 2015 s.54** | Group turnover above £36m doing UK business | Annual board-approved statement, signed by a director, linked from the homepage |
+| **Modern Slavery Act 2015 s.54** | Total turnover of £36m or more, qualifying activity in the UK | Annual board-approved statement, signed by a director, linked from the homepage |
 
 ### Output
 

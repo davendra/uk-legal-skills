@@ -23,7 +23,7 @@ flowchart TB
   subgraph A["I · Skills and agents, one canon"]
     direction LR
     CLI["Skills<br/>legal · skills · agents"]
-    REG["skill-registry.json<br/>38 skills · 12 agents"]
+    REG["skill-registry.json<br/>48 skills · 12 agents"]
     CLI --- REG
   end
   subgraph L["II · Live UK law"]
@@ -41,7 +41,7 @@ flowchart TB
 ```
 uk-legal-skills/
 ├── legal/SKILL.md              — Main orchestrator (routes /legal commands)
-├── skills/legal-*/SKILL.md     — 38 individual skill files
+├── skills/legal-*/SKILL.md     — 48 individual skill files
 ├── agents/legal-*.md           — 12 agent definitions (the panel)
 ├── mcp-servers/                — Two local MCP servers
 │   ├── uk-legislation/src/     — 6 legislation.gov.uk tools
@@ -49,7 +49,7 @@ uk-legal-skills/
 ├── doc-site/                   — VitePress public docs
 ├── scripts/
 │   ├── generate_legal_pdf.py   — Python PDF report generator (ReportLab)
-│   ├── audit_skills.mjs        — 38-skill ↔ 12-agent parity guardrail
+│   ├── audit_skills.mjs        — 48-skill ↔ 12-agent parity guardrail
 │   └── audit_docs.mjs          — Registry ↔ docs parity check
 ├── samples/                    — Sample legal documents for testing
 ├── templates/                  — Report templates
