@@ -1,6 +1,6 @@
 # UK Legal Skills website
 
-Run from this directory with Node 22.13 or later. The build reads the repository three directories up. It generates static HTML with local fonts and icons, a Three.js balance and an illustrated Westminster skyline. The original documentation remains separate.
+Run from this directory with Python 3.9+ and Node 22.13 or later. The build reads the repository three directories up. It generates static HTML with local fonts and icons, a Three.js balance and an illustrated Westminster skyline. The original documentation remains separate.
 
     npm ci
     npm run dev
@@ -18,3 +18,5 @@ Scroll Craft engine and style sheet from nateherkai/scroll-craft under the inclu
 The eight browsing groups in library.mjs are editorial. The category filter uses the original project registry. Each command must appear in exactly one group. The build compares the role files and weights against the three review skills. The routing examples in routes.mjs are fictional. Change them independently of the test corpus.
 
 Run node inspect.mjs against the preview for desktop and phone screenshots of the four illustrated sections. npm test exercises the tabs, skill groups, diagram nodes, downloads and internal links, including the reduced-motion view.
+
+The site build calls scripts/package_plugin.py to generate the three ZIPs and their SHA-256 checksums. Bump the package version before publishing a changed archive. Local plugin installations and uploaded copies need updating separately.

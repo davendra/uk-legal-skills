@@ -327,3 +327,10 @@ footer p{max-width:34ch;margin-top:15px}
 .card p{margin-bottom:22px;font-size:15px}
 @media(min-width:921px){.steps li+li:before,.steps li+li:after{right:calc(100% - 1px);width:calc(100% - 43px)}}
 @media(max-width:1030px) and (min-width:921px){header .git{font-size:0;gap:0}header .git svg:last-child{display:none}}
+.setup [data-panel]>p{margin:20px 0}
+.setup p a,#install p a{text-decoration:underline;text-underline-offset:4px}
+.setup .btn{font-size:15px}
+.setup code{overflow-wrap:anywhere}
+@media(max-width:1050px){.setup .tabs{gap:16px}.setup .tabs button{font-size:14px;gap:6px}}
+@media(max-width:425px){.setup .tabs{gap:12px;justify-content:space-between}.setup .tabs svg{width:17px}.setup .tabs button{font-size:13px}.setup .btn{font-size:14px}}
+@media(max-width:350px){.setup .tabs svg{display:none}}
