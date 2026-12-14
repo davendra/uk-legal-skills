@@ -1,16 +1,8 @@
 # CLI Commands
 
-These are the commands you can run inside Claude Code, Codex, or another compatible agent host to analyse legal documents. Think of each command as a specialist who knows one area of law inside out — you give them a document, they give you back a detailed analysis with risk scores, recommendations, and specific language you can use.
-
-UK Legal Skills provides **48 commands** that run inside any compatible agent host as skills. Every command is invoked with the `/legal` prefix.
-
-![The instrument — 48 skills across 11 categories](/images/skill-categories-2026.jpg)
-
-*Plate I — the instrument: forty-eight skills across eleven categories.*
+Browse [all 48 commands](/reference/all-commands) or choose a task below. The examples use classic `/legal` commands. For plugin syntax in Claude Code, ChatGPT and Codex, see [Getting started](/getting-started/).
 
 ## Which Command Do I Need?
-
-Not sure where to start? Find your situation below:
 
 | I need to... | Command |
 |--------------|---------|
@@ -33,10 +25,6 @@ Not sure where to start? Find your situation below:
 | Draft board minutes and resolutions | `/legal board-pack` |
 | Check ESG / modern slavery compliance | `/legal esg` |
 | Review an IP licence or assignment | `/legal ip` |
-
-![CLI workflow — install, invoke, ingest, analyse, deliver](/images/cli-workflow-2026.jpg)
-
-*Plate II — install, invoke, ingest, analyse, deliver.*
 
 ## How it works
 

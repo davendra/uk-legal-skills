@@ -4,8 +4,6 @@ Employment law in the UK changed dramatically in 2025. These commands help you c
 
 Three commands for employment contracts, IR35 assessments, and freelancer contract reviews.
 
-![Four parallel agents review employment contracts simultaneously](/images/employment-agents.jpg)
-
 ## /legal employment
 
 **Why use this?** You are hiring someone, or you have been offered a job, and you want to make sure the contract is legally compliant and fair. This is especially important given the Employment Rights Act 2025, which introduces ordinary unfair dismissal qualifying period and other major reforms as its provisions are commenced — the skill checks what is actually in force before relying on any reform.

@@ -1,20 +1,14 @@
 # How UK Legal Skills Works
 
-When you ask UK Legal Skills to review a contract, something clever happens behind the scenes. Instead of one AI reading the whole thing, the system splits the work across multiple specialist AI agents -- each one focused on a different aspect of the law. This is like sending your contract to five different solicitors simultaneously, then getting a combined report.
+A skill gives your AI a set of checks to run and a format for reporting the results. For example, `/legal review` divides a contract review into five parts.
 
-## The 60-Second Version
+## How a contract review works
 
-1. You upload a contract
-2. AI reads it and figures out what type of document it is
-3. Multiple AI agents analyse it simultaneously -- one checks for risks, another checks compliance, another looks for missing protections
-4. The results are combined into a single scored report
-5. You get a Contract Safety Score (0-100) with specific recommendations
-
-![How the review process works — from upload to scored report](/images/review-process.jpg)
-
-## The Technical Detail
-
-UK Legal Skills analyses legal documents using a large language model supplied by your agent host. Rather than traditional code, the system is built from **markdown prompt files** that direct the model in how to reason about English law.
+1. Supply a contract as a file, pasted text or URL supported by your host.
+2. The skill identifies the document type and flags missing information.
+3. Five specialist roles examine clauses, risks, compliance, terms and recommendations.
+4. The skill combines the findings into a report with a weighted Contract Safety Score.
+5. Check the findings against the original wording and take unresolved issues to a solicitor.
 
 ## Skills Are Markdown Prompts
 
@@ -38,13 +32,11 @@ When you run `/legal review`, the main orchestrator at `legal/SKILL.md` reads yo
 ...
 ```
 
-![Five parallel agents analyse your contract simultaneously](/images/parallel-agents.jpg)
-
 ## Single-Agent vs Multi-Agent Skills
 
-Most skills run the full analysis in **one pass** -- Claude reads the document and produces a scored report directly.
+Most skills run the analysis in one pass using your host’s model.
 
-Three flagship skills launch **parallel AI agents** for deeper, multi-perspective analysis:
+Three skills use specialist roles that can run in parallel when the host supports subagents.
 
 ### `/legal review` -- 5 Parallel Agents
 

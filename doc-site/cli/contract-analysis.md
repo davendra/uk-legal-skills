@@ -4,8 +4,6 @@ Contract analysis is the heart of UK Legal Skills. These seven commands help you
 
 Seven commands for reviewing, comparing, and benchmarking contracts under the laws of England and Wales.
 
-![The contract review process — upload, analyse, score, report](/images/review-process.jpg)
-
 ## /legal first-read
 
 Use first-read to prioritise contract issues. Missing critical evidence takes priority over any verdict. Escalate serious risks to [/legal review](/cli/contract-analysis#legal-review).

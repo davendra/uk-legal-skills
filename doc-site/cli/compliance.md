@@ -4,8 +4,6 @@ Data protection fines can reach 17.5 million pounds. Consumer law penalties are 
 
 Seven commands covering regulatory compliance, data protection, consumer law, ESG, AI governance, legislation tracking, and regulatory calendars.
 
-![Multi-framework compliance radar — see your coverage at a glance](/images/compliance-radar.jpg)
-
 ## /legal compliance
 
 Multi-framework compliance gap analysis for websites.
