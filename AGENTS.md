@@ -6,7 +6,7 @@ Guidance for Codex and other agent hosts working in this repository. This mirror
 
 Source-available **agent skills** for **England & Wales** legal work: 48 `/legal …` commands, 12 subagents, and two MCP servers for live UK legislation and case law. Each skill is a self-contained Markdown prompt — no runtime, no SDK, no API key. The skills are **platform-neutral**: they must run cleanly in Claude Code, OpenAI, Codex, and other hosts. When a skill references a capability (file reading, URL fetching, subagents, MCP, PDF generation, saved output), use the equivalent provided by the current host; if the host lacks it, state the limitation and continue with the best available evidence.
 
-A separate hosted web product, **The Counsel** (https://the-counsel.co.uk), is built on these same skills but lives in its own private repository and is **not** part of this repo.
+The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
 
 ## Common commands
 

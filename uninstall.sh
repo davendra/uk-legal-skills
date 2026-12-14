@@ -14,7 +14,7 @@ SKILLS_DIR="$HOME/.claude/skills"
 AGENTS_DIR="$HOME/.claude/agents"
 
 echo ""
-echo -e "${BLUE}Uninstalling AI Legal UK...${NC}"
+echo -e "${BLUE}Uninstalling UK Legal Skills...${NC}"
 echo ""
 
 # Remove orchestrator

@@ -2,13 +2,7 @@
 
 Agents are specialised analysis sub-tasks that run in parallel for deeper, multi-perspective document analysis. They are used by three orchestrator skills to divide complex legal analysis across focused domains.
 
-![Parallel agent orchestration (broadsheet rebrand) — 5, 4 and 3 agent patterns](/images/parallel-agents-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Parallel agent orchestration — 5, 4, and 3 agent patterns](/images/parallel-agents.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## `/legal review` — the orchestration in detail
 

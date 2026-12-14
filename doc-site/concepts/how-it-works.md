@@ -10,13 +10,7 @@ When you ask UK Legal Skills to review a contract, something clever happens behi
 4. The results are combined into a single scored report
 5. You get a Contract Safety Score (0-100) with specific recommendations
 
-![Contract review process (broadsheet rebrand) — the panel convenes](/images/review-process-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![How the review process works — from upload to scored report](/images/review-process.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## The Technical Detail
 
@@ -44,13 +38,7 @@ When you run `/legal review`, the main orchestrator at `legal/SKILL.md` reads yo
 ...
 ```
 
-![Parallel agent orchestration (broadsheet rebrand) — 5, 4 and 3 agent patterns](/images/parallel-agents-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Five parallel agents analyse your contract simultaneously](/images/parallel-agents.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## Single-Agent vs Multi-Agent Skills
 
@@ -105,4 +93,4 @@ Parallel agents are significantly faster than running analyses sequentially. A 5
 
 ## Beyond the Command Line
 
-A hosted web app, [The Counsel](https://the-counsel.co.uk), is built on the same skills but lives in a separate repository.
+The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.

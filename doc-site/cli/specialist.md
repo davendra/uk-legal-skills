@@ -96,13 +96,7 @@ Extract each operative duty and condition with clause and version. Resolve prece
 
 **Output**  Register with ID, owner, counterparty, trigger, calculation, due date, status, evidence and next action. List added, changed and retired duties separately.
 
-![Specialist hub (broadsheet rebrand) — five fields, one panel](/images/specialist-hub-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Five specialist legal analysis areas](/images/specialist-hub.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## /legal dispute
 

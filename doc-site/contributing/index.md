@@ -2,13 +2,7 @@
 
 UK Legal Skills is a source-available project licensed under the Functional Source License (FSL-1.1-Apache-2.0). We welcome contributions across every part of the system -- from new legal skills to agent improvements, MCP server tooling, sample documents, and documentation improvements.
 
-![Contributors route (broadsheet rebrand) — fork, branch, test, open PR](/images/contributing-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![How to contribute — fork, add skills, submit PR](/images/contributing.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## Fork / Branch / PR Workflow
 

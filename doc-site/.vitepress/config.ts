@@ -1,8 +1,11 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 
 const base = process.env.VITEPRESS_BASE || '/'
-const siteUrl = 'https://ailegal.the-counsel.co.uk'
-const socialImageUrl = `${siteUrl}/opengraph-image`
+const siteUrl = process.env.VITEPRESS_SITE_URL
+const summary = '48 legal skills and 12 specialist roles for England and Wales. Available for Claude Code, ChatGPT and Codex.'
+const socialImageUrl = siteUrl
+  ? new URL(`${base}images/uk-legal-skills.jpg`, siteUrl).href
+  : 'https://raw.githubusercontent.com/davendra/uk-legal-skills/main/doc-site/public/images/uk-legal-skills.jpg'
 
 function canonicalPath(relativePath: string): string {
   if (relativePath === 'index.md') return base.replace(/\/$/, '')
@@ -24,28 +27,30 @@ export default defineConfig({
   cleanUrls: true,
   base,
   title: 'UK Legal Skills',
-  description: 'Source-available legal skills for Claude Code, scoped to England & Wales. 48 skills, 12 agents, MCP servers over the entirety of E&W statute and caselaw.',
+  description: summary,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}the-counsel-logo.svg` }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}mark.svg` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['meta', { name: 'theme-color', content: '#8b1f1f' }],
+    ['meta', { name: 'theme-color', content: '#091e3b' }],
   ],
   transformHead({ pageData }) {
-    const canonical = new URL(canonicalPath(pageData.relativePath), siteUrl).href
+    const canonical = siteUrl && new URL(canonicalPath(pageData.relativePath), siteUrl).href
     const title = pageData.title
       ? `${pageData.title} · UK Legal Skills`
       : 'UK Legal Skills'
-    const description = pageData.description || 'Source-available legal skills for Claude Code, scoped to England & Wales. 48 skills, 12 agents, MCP servers over the entirety of E&W statute and caselaw.'
+    const description = pageData.description || summary
 
     return [
-      ['link', { rel: 'canonical', href: canonical }],
+      ...(canonical ? [
+        ['link', { rel: 'canonical', href: canonical }] as HeadConfig,
+        ['meta', { property: 'og:url', content: canonical }] as HeadConfig,
+      ] : []),
       ['meta', { name: 'robots', content: 'index, follow' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: 'UK Legal Skills' }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
-      ['meta', { property: 'og:url', content: canonical }],
       ['meta', { property: 'og:image', content: socialImageUrl }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
       ['meta', { name: 'twitter:title', content: title }],
@@ -63,7 +68,7 @@ export default defineConfig({
     /localhost/,
   ],
   themeConfig: {
-    logo: '/the-counsel-logo.svg',
+    logo: '/mark.svg',
     siteTitle: 'UK Legal Skills',
 
     search: {
@@ -74,6 +79,7 @@ export default defineConfig({
     },
 
     nav: [
+      { text: 'Get the plugin', link: 'https://uklegalskills.dev/#install' },
       { text: 'Guide', link: '/getting-started/' },
       { text: 'CLI Commands', link: '/cli/' },
       {
@@ -187,7 +193,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'UK Legal Skills — Established MMXXVI · Built for England & Wales · Not legal advice.',
+      message: 'UK Legal Skills · England & Wales · Not legal advice.',
       copyright: 'Source-available under the Functional Source License (FSL-1.1-Apache-2.0)',
     },
 

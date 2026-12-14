@@ -1,6 +1,12 @@
 # Installation
 
-There are three ways to install the `/legal` skills. Choose whichever suits your workflow.
+## Plugins for Claude Code, ChatGPT and Codex
+
+Follow the [plugin setup and verification guide](https://uklegalskills.dev/docs/). Upload the intact ChatGPT ZIP in ChatGPT. For Claude Code or Codex, extract the marketplace ZIP and keep its folder in place.
+
+## Classic Claude Code installation
+
+The following methods install the unprefixed `/legal` commands into your Claude configuration. Choose one if you prefer this layout to the plugin.
 
 ## Method 1: One-line install (recommended)
 

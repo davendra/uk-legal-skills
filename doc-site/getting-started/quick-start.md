@@ -1,6 +1,6 @@
 # Quick Start
 
-Get your first contract review in 60 seconds. No legal expertise required — point a `/legal` command at a document and let the analysis do the work.
+This walkthrough uses the classic Claude Code installer. For the plugin in Claude Code, ChatGPT or Codex, follow the [plugin walkthrough](./).
 
 ---
 

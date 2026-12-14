@@ -1,10 +1,10 @@
 {
   "name": "uk-legal-skills",
   "version": "1.0.0",
-  "description": "Source-available Claude Code skills for England & Wales legal work — 48 /legal commands, 12 agents, and UK legislation + case law MCP servers.",
+  "description": "48 legal skills and 12 specialist roles for England and Wales, with plugins for Claude Code, ChatGPT and Codex.",
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Davendra Patel",
-  "homepage": "https://github.com/davendra/uk-legal-skills#readme",
+  "homepage": "https://uklegalskills.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/davendra/uk-legal-skills.git"
@@ -14,6 +14,8 @@
   },
   "keywords": [
     "claude-code",
+    "chatgpt",
+    "codex",
     "legal",
     "uk-law",
     "england-wales",
