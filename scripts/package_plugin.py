@@ -8,7 +8,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "uk-legal"
 MARKET = "uk-legal-skills"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 AUTHOR = {"name": "Davendra Patel", "url": "https://github.com/davendra"}
 DESCRIPTION = ("48 skills for England and Wales plus a menu. Review agreements, draft documents "
                "and organise evidence for solicitor review. Not legal advice.")
@@ -18,6 +18,7 @@ META = dict(name=NAME, version=VERSION, description=DESCRIPTION, author=AUTHOR,
 UI = dict(displayName="UK Legal Skills", shortDescription="Legal workflows for England and Wales",
           longDescription=DESCRIPTION, developerName=AUTHOR["name"], category="Productivity",
           websiteURL=META["homepage"], brandColor="#091E3B", composerIcon="./assets/icon.svg",
+          logo="./assets/logo.png",
           defaultPrompt=["Show me the legal skills menu.", "Compare the two attached contracts."])
 PORTABLE = {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             **META, "extensions": {"com.openai": {"interface": UI}}}
@@ -39,6 +40,7 @@ def plugin():
         ".codex-plugin/plugin.json": encode({**META, "skills": "./skills/", "interface": UI}),
         "plugin.json": encode(PORTABLE),
         "LICENSE.md": (ROOT / "LICENSE.md").read_bytes(),
+        "assets/logo.png": (ROOT / "scrollcraft/builds/uk-legal/art/logo.png").read_bytes(),
         "assets/icon.svg": (ROOT / "scrollcraft/builds/uk-legal/art/mark.svg").read_bytes(),
         "skills/legal/registry/skill-registry.json": (ROOT / "registry/skill-registry.json").read_bytes(),
     }

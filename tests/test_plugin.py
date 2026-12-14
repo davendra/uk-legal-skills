@@ -34,6 +34,12 @@ class ReleaseTest(unittest.TestCase):
                         self.assertEqual(json.loads(z.read('.claude-plugin/marketplace.json'))['plugins'][0]['source'], './plugins/uk-legal')
                     manifest = '.claude-plugin/plugin.json' if host == 'claude' else 'plugin.json'
                     meta = json.loads(z.read(prefix+manifest))
+                    if host != 'claude':
+                        ui = meta['extensions']['com.openai']['interface']
+                        logo = z.read(prefix+ui['logo'].removeprefix('./'))
+                        self.assertTrue(logo.startswith(b'\x89PNG\r\n\x1a\n'))
+                        self.assertEqual(logo, (ROOT/'scrollcraft/builds/uk-legal/art/logo.png').read_bytes())
+                        self.assertIn(prefix+ui['composerIcon'].removeprefix('./'), z.namelist())
                     self.assertEqual((meta['name'],meta['version']), ('uk-legal', VERSION))
                     self.assertEqual({Path(f).parent.name for f in z.namelist() if f.endswith('/SKILL.md')}, names)
                     for name in names:
