@@ -32,6 +32,30 @@
 
 ---
 
+## UK Legal Skills plugin
+
+[Download for Claude, ChatGPT or Codex](https://uklegalskills.dev/#install) · [Installation and verification](https://uklegalskills.dev/docs/)
+
+The plugin packages the same 48 legal skills, one menu and 12 specialist role instructions. In Claude Code use `/uk-legal:legal`, in Codex use `$legal`, and in ChatGPT select the imported plugin and ask for its menu. ChatGPT upload availability varies by workspace. No hooks or automatic research server connections are included.
+
+### Build from this checkout
+
+Run `python3 scripts/package_plugin.py`. Check the ZIP files in `output/plugins` against SHA256SUMS.txt. Extract the marketplace archive once into a permanent folder. From that folder run the commands for your host.
+
+```sh
+# Claude Code
+claude plugin marketplace add "$PWD"
+claude plugin install uk-legal@uk-legal-skills
+claude plugin details uk-legal@uk-legal-skills
+
+# Codex
+codex plugin marketplace add "$PWD"
+codex plugin add uk-legal@uk-legal-skills
+codex plugin list --marketplace uk-legal-skills --json
+```
+
+For ChatGPT import the ChatGPT ZIP as downloaded. The three orchestrator skills carry role instructions for hosts without separate agents. Verify any file output before relying on it.
+
 ## Local use and verification
 
 For Codex or another host that discovers SKILL.md folders, run `python3 scripts/prepare_skills.py .agents/skills` from a project checkout. This stages the router, commands and supporting files without replacing existing skill folders. Use `$legal` or a named skill such as `$legal-obligations` on hosts that use dollar invocation. The existing Claude installer remains available.

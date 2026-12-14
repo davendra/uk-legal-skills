@@ -62,3 +62,7 @@ Subagents live in `agents/legal-*.md`. When a subagent's output contract changes
 ## Portable tools
 
 Use scripts/prepare_skills.py to stage the router and 48 commands in a fresh host skill directory. Use scripts/legal_files.py for explicit-source exports, text redlines and local snapshots. The summary server reads ANTHROPIC_API_KEY from its environment only. See evaluation/README.md for synthetic cases and independent review requirements.
+
+## Plugin builds
+
+Run `python3 scripts/package_plugin.py` to build Claude, ChatGPT and local marketplace ZIPs under output/plugins. Edit the original router, skills and agents only. The website build regenerates downloads from these files. Bump VERSION in the packager before publishing changed packages. Test with `python3 -m unittest discover -s tests -p test_plugin.py`.
