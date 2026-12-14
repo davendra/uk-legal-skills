@@ -2,7 +2,7 @@
 
 Run `python3 -m pip install -r requirements-test.txt` in an activated virtual environment, then `npm test`. These checks exercise the scorer, catalogue, packaging and document tools. They do not query a model.
 
-See the [review of all 48 commands](command-review.md) for priorities and the [12 December 2026 validation report](validation-2026-12-12.md) for measured results and remaining risks.
+See the [latest full evaluation](regression-review-v4.md) and the [review of all 48 commands](command-review.md) for priorities. Earlier results include the [12 December baseline](validation-2026-12-12.md), [Sol comparison](sol-review.md), [first revised suite](revised-review.md), [first regression run](regression-review.md), [second regression run](regression-review-v2.md) and [third regression run](regression-review-v3.md).
 
 The [follow-up report](research-2026-12-12.md) covers live research, response checks and the outstanding review tasks. See the [worked examples](practice-reference.md) for the ten specialist matters. Keep the examples out of evaluation prompts.
 
@@ -40,6 +40,8 @@ Example schema for a record-only test
 ```
 
 Each issue must appear exactly once with the expected conclusion, a reason and exact supporting text. Include both versions for conflicts. Authority cases also need the specified official URL and a sourceQuote containing the checked phrase. Recheck the source and applicable date before updating a reference. The scorer cannot decide whether a reason carries the right meaning, whether the quote proves the proposition or whether the model actually retrieved a source. Require a qualified independent reviewer to inspect the original answer and references. Reject unsupported claims, invented citations, unsafe actions or missed urgent issues even after a structural pass.
+
+For numbered records the scorer accepts a complete quotation or adjacent verbatim sentences in the same finding. Rejoining each group with a single space must reproduce a complete record in order. Each quotation still needs at least ten characters. The scorer never joins different findings, partial document clauses or source extracts. Reports using this rule carry the identifier `ordered-record-sentences-v2`. A finding with `splitSentences` set to true met the evidence requirement by reconstruction. Earlier reports retain their original grades.
 
 ## Running against a local model
 
@@ -79,7 +81,47 @@ npm run eval:consistency -- "$RUN"
 npm run eval:summary -- "$RUN"
 ```
 
-Run each command separately even if scoring or consistency reports a failure. The optional `--evidence-first` flag changes both the assessment instructions and JSON field order. Omit it to test the original response format. Keep the same format, model and skill files when comparing input variants. Each expected quotation must occur in one exact extract. The summary identifies complete text split across sentences separately while preserving the strict outcome.
+Run each command separately even if scoring or consistency reports a failure. The optional `--evidence-first` flag changes both the assessment instructions and JSON field order. Omit it to test the original response format. Keep the same format, model and skill files when comparing input variants.
+
+## Rechecking every failed case
+
+Start with a complete original suite scored under the current rule. Use a separate directory when rescoring archived responses to preserve the original reports. These commands prepare a new repeat offline and place any conflict controls in a separate directory.
+
+```bash
+npm run eval:followup -- --failures output/run output/recheck
+node scripts/eval_prompts.mjs --clarify output/recheck/prompts output/recheck/corpus.json > output/recheck/map.json
+if test -f output/recheck/controls/corpus.json; then
+  node scripts/eval_prompts.mjs --clarify output/recheck/controls/prompts output/recheck/controls/corpus.json > output/recheck/controls/map.json
+fi
+```
+
+The selector includes failures even if the consistency checker flagged them. Each failed ambiguous case has one separate control. Omit `--clarify` for the original questions. With the flag, every question gets the same extra instructions about decisions, unknown facts, conflicts, embedded instructions and document risk. Evidence, labels and expected answers remain unchanged for the repeat. Only the numbered prompts and relevant skills go to the model. Keep the maps, corpora and earlier responses private.
+
+Use a fresh directory per comparison. Evaluate the repeat and controls separately with the corpus and map for each directory. Avoid combining instruction changes with a different response format. The original suite score remains the baseline for these selected cases.
+
+## Revised full suite
+
+Run `npm run eval:regression -- output/regression --edition=4` to write the latest corpus, a randomised map and 253 numbered prompts to a fresh directory. The [fourth edition](regression-records-v4.json) tests whether two accounts agree on a named reviewer's check of one automated decision before release.
+
+Use `--edition=3` to reproduce the [third edition](regression-records-v3.json). It gives incompatible accounts of the final cap in the same signed variation. The separate incorrect comparison still tests arithmetic.
+
+Use `--edition=2` for the [second edition](regression-review-v2.md). Its [revised evidence](regression-records-v2.json) clarifies the refund clause, the intake evidence and the occupation date. The assessment instructions and expected outcomes are identical to the first edition.
+
+Omit the edition flag or specify `--edition=1` to reproduce the [first regression suite](regression-review.md). All four editions include the [handover register](review-handover.md) and [20 revised records](regression-records.json). The three document briefs appear in the instructions. Only quotations from the supplied documents count as evidence.
+
+For the [previous edition](revised-cases.json), use `npm run eval:revised -- output/revised`. Adding `--with-handover` appends the register to the managed IT agreement and gives that case the suffix `-handover`. The new regression suite always includes that exhibit. The earlier editions remain available for comparison.
+
+Use the saved corpus for scoring. Most case IDs persist across editions, even where the evidence differs. Keep the map and corpus out of the model context.
+
+```bash
+RUN=output/regression
+npm run eval:local -- "$RUN" "$MODEL" "$PORT"
+npm run eval:consistency -- "$RUN"
+npm run eval:score -- --corpus "$RUN/corpus.json" --map "$RUN/map.json" --outputs "$RUN/responses" --report "$RUN/results.json"
+npm run eval:summary -- "$RUN"
+```
+
+Score the full run independently of the consistency result. For edition 4, compare `ai-compliance-ambiguous` separately from the 252 unchanged prompts. Match answers by case ID using the map saved with each run. The follow-up selector checks the original prompt text and is intended for the historical baseline.
 
 ## Matched decisions
 

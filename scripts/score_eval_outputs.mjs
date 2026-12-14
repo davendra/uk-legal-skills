@@ -1,4 +1,5 @@
 import {loadCases} from "./eval_cases.mjs";
+import {numberedRecords, reconstructedRecords} from "./eval_evidence.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -55,6 +56,7 @@ function normalise(value) {
 
 function scoreCase(item, output) {
   const source = item.input ?? fs.readFileSync(resolveFromRoot(item.sample), "utf8");
+  const records = numberedRecords(source);
   const responses = Array.isArray(output?.findings) ? output.findings : [];
   const findingsMatched = [], findingsMissing = [], checks = [];
   for (const expected of item.expectedFindings) {
@@ -66,12 +68,12 @@ function scoreCase(item, output) {
     const reason = unique && typeof row.reason === "string" && row.reason.trim().length >= 10;
     const exact = unique && Array.isArray(quotes) && quotes.length > 0 &&
       quotes.every(q => typeof q === "string" && q.trim().length >= 10 && source.includes(q));
-    const evidence = exact &&
-      (expected.quotes ?? []).every(q => quotes.some(actual => actual.includes(q)));
-    // Record a formatting discrepancy without changing the historical pass rule.
-    const splitSentences = exact && !evidence && expected.quotes?.length === 1 &&
-      quotes.length > 1 && quotes.every(q => /[.!?]$/.test(q)) &&
-      quotes.join(" ") === expected.quotes[0];
+    const required = expected.quotes ?? [];
+    const direct = exact && required.every(q => quotes.some(actual => actual.includes(q)));
+    const splitSentences = exact && !direct && quotes.length > required.length &&
+      required.every(q => records.includes(q)) &&
+      reconstructedRecords(required, quotes).length === required.length;
+    const evidence = direct || splitSentences;
     checks.push({label:expected.label, unique, expected:expected.conclusion,
       observed:unique && typeof row.conclusion === "string" ? row.conclusion : null,
       conclusion, reason, exact, evidence, splitSentences});
@@ -110,6 +112,7 @@ const completedResultsPass = presentResults.every((result) => result.passed);
 const allResultsPass = results.every((result) => result.passed);
 
 const report = {
+  evidenceRule: "ordered-record-sentences-v2",
   scope: "Structured checks only. Legal reasoning requires independent review.",
   generatedAt: new Date().toISOString(),
   corpus: corpusPath,

@@ -36,6 +36,8 @@
     "test": "npm run test:skills && npm run test:docs && npm run test:evaluations && node --test tests/evaluations.test.mjs tests/followup.test.mjs && python3 scripts/legal_inventory.py --check && python3 -m unittest discover -s tests",
     "eval:decisions": "node scripts/eval_prompts.mjs --decisions",
     "eval:controlled": "node scripts/eval_prompts.mjs --controlled",
+    "eval:revised": "node scripts/eval_prompts.mjs --revised",
+    "eval:regression": "node scripts/eval_prompts.mjs --regression",
     "eval:followup": "node scripts/eval_followup.mjs",
     "eval:prompts": "node scripts/eval_prompts.mjs",
     "audit:legal": "python3 scripts/legal_inventory.py",
