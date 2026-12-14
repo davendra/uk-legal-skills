@@ -103,13 +103,13 @@ IP ownership (cl. 6) correctly vests bespoke Deliverables in the Client on payme
 2. [ ] Request the referenced Data Processing Agreement and confirm UK GDPR Article 28 coverage.
 3. [ ] Re-negotiate the liability cap (cl. 9.2) to a single fixed figure.
 4. [ ] Run `/legal ir35` on this contract for a provisional off-payroll assessment.
-5. [ ] Run `/legal report-pdf` to produce a client-ready PDF of this analysis.
+5. [ ] Run `/legal report-pdf` to export this analysis for review.
 6. [ ] Consult a qualified solicitor before signing.
 
 ---
 
 ::: tip Want the same report as a PDF?
-After any review, run `/legal report-pdf` to turn the most recent analysis into a branded, A4 PDF for client delivery. See [/legal report-pdf](/cli/utilities#legal-report-pdf).
+Run `/legal report-pdf CONTRACT-REVIEW-infosec-consultancy-2026-06-08.md` and check the PDF against the original. See [/legal report-pdf](/cli/utilities#legal-report-pdf).
 :::
 
 The report above saves to your working directory as `CONTRACT-REVIEW-[name]-[date].md` — for this example, `CONTRACT-REVIEW-infosec-consultancy-2026-06-08.md`.
@@ -117,6 +117,6 @@ The report above saves to your working directory as `CONTRACT-REVIEW-[name]-[dat
 ## Related commands
 
 - [/legal review](/cli/contract-analysis) — the flagship command that produces this report.
-- [/legal report-pdf](/cli/utilities#legal-report-pdf) — turn the report into a branded PDF.
+- [/legal report-pdf](/cli/utilities#legal-report-pdf) — export the selected report.
 - [/legal ir35](/cli/employment) — provisional off-payroll assessment for the kind of risk flagged above.
 - [/legal negotiate](/cli/contract-analysis) — generate counter-proposal language for the risky clauses.

@@ -20,12 +20,21 @@ function fail(message) {
   failures.push(message);
 }
 
-const docs = ["README.md", ...walk("doc-site")];
+const docs = ["README.md", "samples/README.md", ...walk("doc-site")];
+const sampleCount = ["good", "mixed", "bad"].reduce((total, tier) =>
+  total + fs.readdirSync(path.join(root, "samples/generated", tier))
+    .filter(name => /\.(md|docx)$/.test(name)).length, 0);
 const imageDir = "doc-site/public/images";
 const usedImages = new Set();
 
 for (const file of docs) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
+  for (const [sample] of text.matchAll(/samples\/generated\/[\w-]+\/[\w-]+\.(?:md|docx)\b/g)) {
+    if (!fs.existsSync(path.join(root, sample))) fail(`${file} references missing sample ${sample}.`);
+  }
+  for (const [, count] of text.matchAll(/\b(\d+) fictional (?:documents|examples)\b/g)) {
+    if (Number(count) !== sampleCount) fail(`${file} lists ${count} samples, expected ${sampleCount}.`);
+  }
   for (const [, name] of text.matchAll(/(?:\(|src:\s*["']?)(?:doc-site\/public)?\/images\/([\w.-]+)/g)) {
     usedImages.add(name);
     if (!fs.existsSync(path.join(root, imageDir, name))) {

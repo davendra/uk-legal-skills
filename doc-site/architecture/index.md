@@ -33,10 +33,10 @@ uk-legal-skills/
 ├── agents/legal-*.md           — 12 agent definitions (the panel)
 ├── mcp-servers/                — Two local MCP servers
 │   ├── uk-legislation/src/     — 6 legislation.gov.uk tools
-│   └── caselaw/src/            — 10 National Archives judgment tools
+│   └── caselaw/src/            — 9 National Archives judgment tools
 ├── doc-site/                   — VitePress public docs
 ├── scripts/
-│   ├── generate_legal_pdf.py   — Python PDF report generator (ReportLab)
+│   ├── legal_files.py          — PDF and Word exports, redlines and snapshots
 │   ├── audit_skills.mjs        — 48-skill ↔ 12-agent parity guardrail
 │   └── audit_docs.mjs          — Registry ↔ docs parity check
 ├── samples/                    — Sample legal documents for testing
@@ -70,7 +70,7 @@ Two TypeScript MCP servers ship with the repo, plus one remote HTTP server. All 
 
 ### Scripts (`scripts/`)
 
-Supporting utilities, primarily `generate_legal_pdf.py` which generates professional A4 PDF reports using Python's `reportlab` library. Called by the `legal-report-pdf` skill.
+The `/legal report-pdf` skill uses `scripts/legal_files.py` to export a selected analysis as PDF or Word. See the [export instructions](/cli/utilities#legal-report-pdf).
 
 ### Samples & Templates (`samples/`, `templates/`)
 

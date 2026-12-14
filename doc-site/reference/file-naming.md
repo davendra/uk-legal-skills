@@ -91,20 +91,16 @@ The date reflects **when the analysis was generated**, not the date of the docum
 
 ## PDF Reports
 
-The `/legal report-pdf` command generates a professional PDF file (not Markdown):
+Use `/legal report-pdf` with a specific Markdown analysis. Check the parties, version, redactions and disclaimer. If several reports could match, choose the correct one explicitly. File modification time cannot identify the matter.
 
-| Aspect | Details |
-|--------|---------|
-| Format | A4 PDF |
-| Filename | `LEGAL-REPORT-[name]-[date].pdf` |
-| Location | Current working directory |
-| Contents | Score gauges, risk charts, colour-coded tables, prioritised action checklist |
-| Requirements | Python 3.8+ and `reportlab` (`pip3 install reportlab`) |
-| Script | `scripts/generate_legal_pdf.py` |
+Install the [export dependencies](/getting-started/requirements) and choose a fresh name for the output.
 
-::: tip
-Run `/legal report-pdf` after any analysis command to convert the most recent review into a professional client-ready PDF document.
-:::
+```bash
+python3 scripts/legal_files.py export review.md review.pdf
+python3 scripts/legal_files.py export review.md review.docx
+```
+
+Check the exported file against its source, including the first and last sections, tables and special characters.
 
 ---
 
@@ -174,7 +170,7 @@ Not all skills produce a named output file. Many skills display their results di
 | Fetch Samples | `/legal fetch-samples` | Downloads sample files |
 
 ::: info
-Skills that produce inline output can be followed by `/legal report-pdf` to generate a professional PDF version of the most recent analysis.
+For an inline result, save the approved text as Markdown and supply that file to `/legal report-pdf`.
 :::
 
 ---
@@ -187,7 +183,7 @@ Skills that produce inline output can be followed by `/legal report-pdf` to gene
 # Output: CONTRACT-REVIEW-CloudTech-Ltd-2025-03-15.md
 
 # 2. Generate a PDF report of the same review
-/legal report-pdf
+/legal report-pdf CONTRACT-REVIEW-CloudTech-Ltd-2025-03-15.md
 # Output: LEGAL-REPORT-CloudTech-Ltd-2025-03-15.pdf
 
 # 3. Compare two contract versions (saves Markdown file)

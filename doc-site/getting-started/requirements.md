@@ -28,16 +28,15 @@ node --version   # must be 18.0.0 or higher
 
 The `/legal` commands work without Node.js; you only need it for live legislation and caselaw lookups via the MCP servers and for the audit tooling.
 
-### Python 3 with reportlab
+### Optional PDF and Word exports
 
-Only needed for the `/legal report-pdf` command, which generates professional PDF reports.
+Run this command from the repository root in a virtual environment.
 
 ```bash
-python3 --version          # Python 3
-pip3 install reportlab     # PDF generation library
+python3 -m pip install -r requirements-reports.txt
 ```
 
-If Python or reportlab is missing, all other skills work normally --- only PDF export is unavailable.
+The export tools use ReportLab for PDF and python-docx for Word. You can keep the analysis in Markdown without these packages.
 
 ## Supported platforms
 
