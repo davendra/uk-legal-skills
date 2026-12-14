@@ -17,7 +17,7 @@ The renderer handles headings, simple pipe tables and plain text. Inspect layout
 
 ## /legal fetch-samples
 
-Downloads 30 sample legal documents across 3 quality tiers for testing UK Legal Skills commands.
+Searches public sources for documents by category. Results vary. The repository also includes 38 fictional examples that you can use offline.
 
 ### Syntax
 
@@ -38,20 +38,6 @@ Downloads 30 sample legal documents across 3 quality tiers for testing UK Legal 
 | `case-law` | Court judgments, case summaries, tribunal decisions |
 | `all` | All of the above categories |
 
-### Quality Tiers
-
-Documents span three quality tiers for comprehensive testing:
-
-| Tier | Count | Purpose | Characteristics |
-|------|-------|---------|-----------------|
-| **Good** | ~10 | Well-drafted documents | Strong protections, full compliance, market-standard clauses, proper execution |
-| **Mixed** | ~10 | Average quality documents | Some gaps, partial compliance, common weaknesses, typical real-world drafting |
-| **Bad** | ~10 | Deliberately flawed documents | Missing clauses, compliance failures, unfair terms, expired provisions, non-compliant execution |
-
-::: tip Why Three Tiers?
-The tier spread ensures you can test the full range of analysis output. Good-tier documents should score 80+, mixed-tier documents should score 50--79, and bad-tier documents should score below 50. This validates that the analysis correctly identifies strengths and weaknesses.
-:::
-
 ### Sources
 
 Documents are sourced from publicly available UK legal resources:
@@ -64,31 +50,14 @@ Documents are sourced from publicly available UK legal resources:
 | **Law Society** | Practice notes, model clauses, standard form documents |
 | **Companies House** | Filed articles of association, confirmation statements, annual accounts |
 
-### Directory Structure
+### Where documents go
 
-Documents are saved to a `samples/` directory in the current working directory, organised by category:
-
-```
-samples/
-  contracts/
-    good/
-    mixed/
-    bad/
-  employment/
-    good/
-    mixed/
-    bad/
-  property/
-    good/
-    mixed/
-    bad/
-  ...
-```
+The skill saves downloads under `samples/fetched/<type>/` and records the sources in `samples/fetched/catalogue.json`. Both are excluded from Git in this repository.
 
 ### Examples
 
 ```bash
-# Download all 30 sample documents
+# Search every category
 /legal fetch-samples all
 
 # Download only employment templates
@@ -104,17 +73,12 @@ This command downloads documents from public sources and requires an active inte
 
 ### Using Samples for Testing
 
-After downloading, you can test any UK Legal Skills command against the samples:
+From the repository root, try these commands on the included fictional files.
 
-```bash
-# Test contract review against a good document
-/legal review ./samples/contracts/good/service-agreement.md
-
-# Test employment review against a bad document
-/legal employment ./samples/employment/bad/zero-hours-contract.md
-
-# Generate a PDF from the analysis
-/legal report-pdf
+```text
+/legal review samples/generated/good/nda-mutual.md
+/legal employment samples/generated/mixed/employment-zero-hours.md
+/legal compare samples/generated/mixed/contract-v1.md samples/generated/mixed/contract-v2.md
 ```
 
 ---

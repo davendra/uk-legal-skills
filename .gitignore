@@ -12,6 +12,7 @@ __pycache__/
 
 # Generated artefacts
 output/
+/samples/fetched/
 samples/generated-pdf/
 samples/generated-pdf-results/
 samples/document-extraction-benchmarks/

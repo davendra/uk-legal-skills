@@ -1,37 +1,23 @@
-# Sample Legal Documents
+# Sample legal documents
 
-Test documents for UK Legal Skills across 3 quality tiers.
+The repository includes 38 fictional documents for practising reviews without using client files. The folders describe the intended drafting quality. They do not guarantee a score.
 
-## Generated Documents (30)
+| Folder | Files | What to test |
+| --- | ---: | --- |
+| [Good](generated/good/) | 10 | Whether the review avoids inventing problems |
+| [Mixed](generated/mixed/) | 18 | Whether it spots specific gaps and changes |
+| [Bad](generated/bad/) | 10 | Whether it highlights serious issues first |
 
-### Good Tier (`generated/good/`) — Score 70-90
-10 well-drafted documents with minor issues only. Tests baseline accuracy.
+## Try a comparison
 
-### Mixed Tier (`generated/mixed/`) — Score 40-69
-10 documents with 2-3 deliberate issues. Tests detection of common problems.
+Run this from the repository root in a host that supports classic commands.
 
-### Bad Tier (`generated/bad/`) — Score 10-39
-10 heavily problematic documents with 4-6 serious issues. Tests critical risk flagging.
+```text
+/legal compare samples/generated/mixed/contract-v1.md samples/generated/mixed/contract-v2.md
+```
 
-## Fetched Documents (`fetched/`)
+Alternatively, attach [version one](generated/mixed/contract-v1.md) and [version two](generated/mixed/contract-v2.md) to your assistant and ask UK Legal Skills to quote each change and explain its effect.
 
-Real public legal documents downloaded from UK government and legal sources.
-Run `/legal fetch-samples <type>` to populate.
+## Additional public documents
 
-See `fetched/catalogue.json` for metadata index.
-
-## Document Types Covered
-
-| Category | Good | Mixed | Bad |
-|----------|------|-------|-----|
-| Contract/SaaS | 1 | 2 | 2 |
-| Employment | 1 | 1 | 1 |
-| Property | 1 | 1 | 1 |
-| Corporate | 1 | 2 | 1 |
-| Compliance/Privacy | 1 | 2 | 1 |
-| NDA | 1 | 0 | 1 |
-| AML | 1 | 0 | 1 |
-| ESG | 1 | 0 | 0 |
-| IR35/Freelancer | 0 | 2 | 1 |
-| Settlement/Dispute | 1 | 0 | 1 |
-| Board Pack | 1 | 0 | 0 |
+Use `/legal fetch-samples employment` to search for public employment examples. Results depend on source availability and your host’s network access. Downloads and their catalogue stay local under `samples/fetched/`, which this repository ignores.
