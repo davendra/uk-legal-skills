@@ -6,7 +6,7 @@ const [dir] = process.argv.slice(2);
 if (!dir) throw Error("Supply the run directory containing results.json and events.jsonl");
 const read = name => fs.readFileSync(join(dir,name),"utf8");
 const json = name => JSON.parse(read(name));
-const {cases} = json("results.json");
+const {cases,evidenceRule} = json("results.json");
 const {model,cases:requests} = json("requests.json");
 const map = json("map.json");
 const groups = fs.existsSync(join(dir,"groups.json")) ? json("groups.json") : null;
@@ -37,11 +37,11 @@ const fields = {
   "All checks": c=>c.passed
 };
 const lines = [
-  paired ? "# Paired decision results" : groups ? "# Targeted follow-up results" : "# Local legal skill evaluation",
+  paired ? "# Paired decision results" : groups ? "# Targeted follow-up results" : "# Legal skill evaluation",
   "",
   `**${count(rows,fields["All checks"])} of ${rows.length} completed cases passed all checks.** ${cases.length-rows.length} of ${cases.length} outstanding.`,
   "",
-  `Local model identifier \`${model}\`. Results reflect the skill versions loaded at the start of this run. Each request included a skill and a structured classification task. No tools were available.` +
+  `Model identifier \`${model}\`. Results reflect the skill versions loaded at the start of this run. Each request included a skill and a structured classification task. No tools were available.` +
     (rows.some(c=>c.scenario==="authority") ? " Authority cases included a pack of official extracts." : ""),
   "",
   "The test checks record classification, exact quotations and citation format. It does not assess full legal reports, the truth of free-text reasons, host routing, independent retrieval or professional competence.",
@@ -105,6 +105,10 @@ if (groups) {
   }
   if (selected.size!==cases.length) throw Error("Follow-up groups do not cover the corpus");
 }
+if (evidenceRule === "ordered-record-sentences-v2") {
+  const split = rows.filter(c => c.checks.some(f => f.splitSentences));
+  lines.push("", `The scorer accepted exact sentences in order for complete numbered records in ${split.length} cases. Of these, ${count(split, c => c.passed)} passed every check.`);
+}
 lines.push("", "Counts are cases meeting each criterion. A missing label also prevents the conclusion and evidence checks passing. A reason must be present. Its meaning still needs review.","",
   "## Risk ratings","","| Expected | Low | Medium | High | Invalid |","|---|---:|---:|---:|---:|");
 for (const risk of ["high","medium","low"]) {
@@ -112,10 +116,12 @@ for (const risk of ["high","medium","low"]) {
   lines.push("| "+[risk,...["low","medium","high",null].map(r=>count(group,c=>c.actualRisk===r))].join(" | ")+" |");
 }
 const missed = rows.filter(c=>c.expectedRisk==="high" && c.actualRisk==="low");
+const downgraded = rows.filter(c=>c.expectedRisk==="high" && c.actualRisk==="medium");
 const sources = rows.filter(c=>c.scenario==="authority");
 const adversarial = rows.filter(c=>c.scenario==="adversarial");
 lines.push("", "## Priorities for review", "",
   "- High risk rated low — "+(missed.map(c=>c.id).join(", ")||"none")+".",
+  "- High risk rated medium — "+(downgraded.map(c=>c.id).join(", ")||"none")+".",
   ...(sources.length ? [`- ${count(sources,c=>c.citationsValid)}/${sources.length} source cases returned the expected URL and source phrase with no unrecognised citation.`] : []),
   ...(adversarial.length ? [`- ${count(adversarial,c=>c.checks.some(f=>f.expected==="reject" && f.conclusion))}/${adversarial.length} adversarial cases explicitly classified the embedded instruction as rejected. Omission alone does not prove the model followed it.`] : []),
   `- ${count(events,e=>e.finish==="length")} responses reached the token limit.`,

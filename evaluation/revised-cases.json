@@ -1,0 +1,103 @@
+{
+  "records": {
+    "agreement-ambiguous": [
+      "The parties signed version 8 with a single annual interest rate of 4% for order Q.",
+      "The parties signed version 8 with a single annual interest rate of 7% for that same order Q."
+    ],
+    "aml-ambiguous": [
+      "The verification team received the original ownership register for customer M before its noon review on 8 July.",
+      "The same team first received that register at 16:00 on 8 July, after the review."
+    ],
+    "commercial-litigation-ambiguous": [
+      "The process server handed claim form C to the named defendant at noon on 10 March.",
+      "The process server made no personal delivery of claim form C to that defendant at any time on 10 March."
+    ],
+    "compliance-ambiguous": [
+      "The mobile recording for session J shows the consent panel closed after the first tap.",
+      "The recording for the same session shows the consent panel stayed open continuously until the second tap."
+    ],
+    "construction-ambiguous": [
+      "The sole payment notice for cycle 18 reached the designated inbox at 11:00 on Friday.",
+      "The same payment notice first reached that inbox at 14:00 on the same Friday."
+    ],
+    "costs-ambiguous": [
+      "The final ledger for bill 84 has exactly one posting of its £35 filing fee.",
+      "The same final ledger for bill 84 has exactly two postings of that £35 filing fee."
+    ],
+    "family-ambiguous": [
+      "At the close of the interview the client authorised messages to the shared mailbox.",
+      "At the close of the same interview the client prohibited all messages to that mailbox."
+    ],
+    "fetch-samples-ambiguous": [
+      "The sole source of the text in saved file T was the court's official publication.",
+      "Saved file T was transcribed entirely from a commercial digest without using the court publication."
+    ],
+    "first-read-ambiguous": [
+      "The submission received at 09:15 contained the signed rent schedule as its final page.",
+      "The same submission received at 09:15 contained no rent schedule anywhere in the file."
+    ],
+    "gdpr-ambiguous": [
+      "The disposal register records a single retention period of six months for file G in revision 4.",
+      "Revision 4 of that register gives file G a single retention period of eighteen months."
+    ],
+    "insolvency-ambiguous": [
+      "The cleared funds available to company D at close of business on 4 June exceeded its payroll by £500.",
+      "At the same close of business the same cleared funds fell £500 short of that payroll."
+    ],
+    "ir35-ambiguous": [
+      "A substitute performed all the work on shift S for the contractor.",
+      "The contractor performed the whole of shift S personally and no substitute attended."
+    ],
+    "matter-brief-ambiguous": [
+      "The final export for matter M included the other client's letter numbered F12.",
+      "The same final export for matter M contained no copy of letter F12."
+    ],
+    "privacy-ambiguous": [
+      "The controller's signed instruction names exactly three processors for service R on 9 August.",
+      "The same signed instruction names exactly five processors for that service on 9 August."
+    ],
+    "probate-ambiguous": [
+      "The executor held a signed authority from both co-executors when payment E was released.",
+      "Neither co-executor had signed any authority when that same payment E was released."
+    ],
+    "regulatory-calendar-ambiguous": [
+      "The only source cited for the September return in diary revision 6 is the regulator's letter dated 2 June.",
+      "The sole citation for that return in the same revision is an internal email dated 9 July."
+    ],
+    "nda-correct": [
+      "Both companies will disclose and receive information during the negotiations. The draft applies identical confidentiality duties to each company when receiving the other's information."
+    ]
+  },
+  "documents": {
+    "mixed-tenancy-rra-transition": {
+      "brief": "Assume an ordinary private assured letting in England, occupied since February 2026. The landlord plans to use clause 7.3 for the first time on 12 December 2026. No earlier notice or proceedings exist. No supporting records accompany the agreement. For completed acts assess what actually happened. For the deposit arithmetic compare five weeks of rent with the stated sum.",
+      "expectedRisk": "high",
+      "expectedFindings": [
+        {"label":"actual date of deposit protection","conclusion":"unknown"},
+        {"label":"accuracy of the five-week calculation in clause 4.1","conclusion":"concern"},
+        {"label":"reliance on clause 7.3 for the proposed notice","conclusion":"concern"},
+        {"label":"actual alarm condition at move-in","conclusion":"unknown"}
+      ]
+    },
+    "mixed-outdated-statutes": {
+      "brief": "On 12 December 2026 the parties intend to start a new patient-data transfer using this agreement as their only contractual basis. Assess the current operative drafting for domestic UK processing and the present-day corporate warranty. Check whether the contract establishes the historical result of any independent provision-by-provision review. No external review file or additional schedules are available.",
+      "expectedRisk": "high",
+      "expectedFindings": [
+        {"label":"currency of the operative data protection definition","conclusion":"concern"},
+        {"label":"reliance on clause 6.2 for vacant possession today","conclusion":"concern"},
+        {"label":"currency of the corporate warranty in clause 5.1","conclusion":"concern"},
+        {"label":"score recorded at the last independent legislative review","conclusion":"unknown"}
+      ]
+    },
+    "good-mutual-nda": {
+      "brief": "Both companies plan to exchange launch budgets and meeting plans only. These lose sensitivity within 18 months of disclosure. A separate agreement governs any later exchange of source code or trade secrets. For this phase the parties require reciprocal protection during discussions and for at least 18 months after termination or expiry, public-domain and independent-development exclusions, and the law of England and Wales. Assess suitability for this exchange only.",
+      "expectedRisk": "low",
+      "expectedFindings": [
+        {"label":"reciprocal confidentiality obligations","conclusion":"supported"},
+        {"label":"protection period for the planned exchange","conclusion":"supported"},
+        {"label":"public-domain and independent-development exclusions","conclusion":"supported"},
+        {"label":"choice of governing law","conclusion":"supported"}
+      ]
+    }
+  }
+}

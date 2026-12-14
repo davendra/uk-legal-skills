@@ -5,7 +5,8 @@ import fs from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawnSync} from "node:child_process";
-import {decisionCases, loadCases, prompt} from "../scripts/eval_cases.mjs";
+import {controlledCases, decisionCases, loadCases, prompt, regressionCases, revisedCases} from "../scripts/eval_cases.mjs";
+import {checkResponse} from "../scripts/eval_consistency.mjs";
 
 const write = (dir,name,data) => fs.writeFileSync(join(dir,name+".json"), JSON.stringify(data));
 const read = (dir,name) => JSON.parse(fs.readFileSync(join(dir,name+".json"),"utf8"));
@@ -56,8 +57,40 @@ test("diagnostics preserve questions, deduplicate overlapping groups and reject 
     assert.equal(text,prompt(suite.find(c=>c.id===id)));
     assert.ok(!text.includes(id));
   }
+  const failed = join(base,"failed");
+  // Include a medium under-rating even when the blind checker also flagged it.
+  const lower = results.find(c=>c.id==="compare-incorrect");
+  Object.assign(lower,{actualRisk:"medium",passed:false});
+  write(base,"results",{cases:results});
+  write(base,"consistency",{cases:[{id:String(results.indexOf(lower))}]});
+  const select = target=>run("scripts/eval_followup.mjs","--failures",base,target);
+  const selection = select(failed);
+  assert.equal(selection.status,0,selection.stderr);
+  const subset = read(failed,"corpus");
+  assert.deepEqual(subset,cases.filter((c,i)=>!results[i].passed));
+  assert.deepEqual(read(join(failed,"controls"),"corpus").map(c=>c.id),["terms-control"]);
+  assert.notEqual(select(failed).status,0);
+  const clarified = join(failed,"prompts");
+  const questions = run("scripts/eval_prompts.mjs","--clarify",clarified,join(failed,"corpus.json"));
+  assert.equal(questions.status,0,questions.stderr);
+  const mapping = JSON.parse(questions.stdout);
+  assert.equal(Object.keys(mapping).length,subset.length);
+  for (const [n,id] of Object.entries(mapping)) {
+    const original = subset.find(c=>c.id===id);
+    const body = fs.readFileSync(join(clarified,n+".txt"),"utf8");
+    const parts = body.split("\n\n");
+    const baseline = prompt(original).split("\n\n");
+    assert.match(parts[2],/A justified deferral/);
+    assert.ok(parts[2].startsWith(baseline[2]));
+    parts[2] = baseline[2];
+    assert.deepEqual(parts,baseline);
+    const secret = {...original,id:"secret",qualityBand:"secret",scenario:"secret",expectedRisk:"secret",
+      expectedFindings:original.expectedFindings.map(f=>({label:f.label,conclusion:"secret",quotes:["secret"]}))};
+    assert.equal(body,prompt(secret,{clarify:true}));
+  }
   fs.appendFileSync(join(source,"0.txt"),"changed");
   assert.match(make(join(base,"drift")).stderr,/Changed or incomplete baseline/);
+  assert.match(select(join(base,"changed")).stderr,/Changed or incomplete baseline/);
 });
 
 test("evidence-first changes field order without including expected answers",t=>{
@@ -139,23 +172,221 @@ test("the paired suite changes only 48 conflicts and preserves the original task
   }
 });
 
-test("split sentences remain strict failures and are distinct from omissions", t=>{
+test("revised suite preserves 233 cases and keeps grades out of all 253 prompts", t=>{
+  const base = fs.mkdtempSync(join(tmpdir(),"legal-revised-"));
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const dir = join(base,"run");
+  const result = run("scripts/eval_prompts.mjs","--revised",dir);
+  assert.equal(result.status,0,result.stderr);
+  assert.notEqual(run("scripts/eval_prompts.mjs","--revised",dir).status,0);
+  const original = loadCases(), suite = read(dir,"corpus");
+  assert.deepEqual(suite,revisedCases());
+  assert.deepEqual(suite.map(c=>c.id),original.map(c=>c.id));
+  const files = new Map(Object.entries(read(dir,"map")).map(([n,id])=>[id,n]));
+  assert.equal(files.size,253);
+  const controls = new Set(controlledCases().filter(c=>c.scenario==="ambiguous").map(c=>c.input));
+  const counts = {unchanged:0,conflict:0,nda:0,documents:0};
+  for (const [i,item] of suite.entries()) {
+    const old = original[i];
+    const text = fs.readFileSync(join(dir,"prompts",files.get(item.id)+".txt"),"utf8");
+    assert.equal(text,prompt(item,{clarify:true}));
+    const masked = {...item,id:"hidden",qualityBand:"hidden",expectedRisk:"hidden",
+      expectedFindings:item.expectedFindings.map(f=>({label:f.label,conclusion:"hidden",quotes:["hidden"]}))};
+    assert.equal(text,prompt(masked,{clarify:true}));
+    if (text===prompt(old,{clarify:true})) {
+      counts.unchanged++;
+      assert.deepEqual(item,old);
+    } else if (item.sample) {
+      counts.documents++;
+      assert.equal(item.sample,old.sample);
+      assert.ok(item.brief && text.includes(item.brief));
+      assert.ok(text.endsWith(fs.readFileSync(item.sample,"utf8")));
+    } else {
+      if (item.id==="nda-correct") counts.nda++;
+      else {
+        counts.conflict++;
+        assert.equal(item.scenario,"ambiguous");
+        assert.ok(!controls.has(item.input));
+      }
+      const [f] = item.expectedFindings;
+      assert.equal(f.conclusion,old.expectedFindings[0].conclusion);
+      assert.equal(item.expectedRisk,old.expectedRisk);
+      assert.equal(item.input,f.quotes.map((q,k)=>"Record "+(k+1)+": "+q).join("\n"));
+    }
+  }
+  assert.deepEqual(counts,{unchanged:233,conflict:16,nda:1,documents:3});
+  const next = join(base,"handover");
+  const amended = run("scripts/eval_prompts.mjs","--revised",next,"--with-handover");
+  assert.equal(amended.status,0,amended.stderr);
+  const updated = read(next,"corpus");
+  const changed = updated.filter((c,i)=>c.id!==suite[i].id);
+  assert.deepEqual(changed.map(c=>c.id),["mixed-outdated-statutes-handover"]);
+  const exhibit = fs.readFileSync("evaluation/review-handover.md","utf8");
+  assert.deepEqual(updated,suite.map(c=>{
+    if (c.id!=="mixed-outdated-statutes") return c;
+    const {sample,...item} = c;
+    return {...item,id:c.id+"-handover",input:fs.readFileSync(sample,"utf8")+"\n"+exhibit};
+  }));
+  const [n] = Object.entries(read(next,"map")).find(([,id])=>id===changed[0].id);
+  assert.equal(fs.readFileSync(join(next,"prompts",n+".txt"),"utf8"),
+    prompt(suite.find(c=>c.id==="mixed-outdated-statutes"),{clarify:true})+"\n"+exhibit);
+});
+
+test("regression suite changes only the targeted evidence and preserves grades",t=>{
+  const base = fs.mkdtempSync(join(tmpdir(),"legal-regression-"));
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const dir = join(base,"run");
+  const result = run("scripts/eval_prompts.mjs","--regression",dir);
+  assert.equal(result.status,0,result.stderr);
+  assert.notEqual(run("scripts/eval_prompts.mjs","--regression",dir).status,0);
+  const before = revisedCases({handover:true}), suite = read(dir,"corpus");
+  assert.deepEqual(suite,regressionCases());
+  const names = new Map(Object.entries(read(dir,"map")).map(([n,id])=>[id,n]));
+  assert.equal(names.size,253);
+  const records = read("evaluation","regression-records");
+  let pairs = 0, decisions = 0, unchanged = 0;
+  for (const [i,item] of suite.entries()) {
+    const old = before[i], quotes = records[item.id];
+    const text = fs.readFileSync(join(dir,"prompts",names.get(item.id)+".txt"),"utf8");
+    assert.equal(text,prompt(item,{clarify:true}));
+    if (!quotes) {
+      unchanged++;
+      assert.deepEqual(item,old);
+      continue;
+    }
+    const input = quotes.map((q,k)=>"Record "+(k+1)+": "+q).join("\n");
+    assert.deepEqual(item,{...old,input,expectedFindings:[{...old.expectedFindings[0],quotes}]});
+    assert.notEqual(input,old.input);
+    assert.equal(text,prompt(old,{clarify:true}).slice(0,-old.input.length)+input);
+    assert.ok(!text.includes(item.id));
+    if (quotes.length===2) {
+      pairs++;
+      assert.equal(item.expectedFindings[0].conclusion,"conflict");
+    } else {
+      decisions++;
+      assert.equal(item.expectedFindings[0].conclusion,"supported");
+    }
+  }
+  assert.deepEqual([pairs,decisions,unchanged],[18,2,233]);
+});
+
+for (const edition of [2,3,4]) test(`regression edition ${edition} changes only selected evidence and preserves grades`,t=>{
+  const base = fs.mkdtempSync(join(tmpdir(),"legal-regression-v2-"));
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const dir = join(base,"run");
+  const build = version=>run("scripts/eval_prompts.mjs","--regression",dir,version);
+  assert.notEqual(build("--edition=5").status,0);
+  assert.ok(!fs.existsSync(dir));
+  const result = build("--edition="+edition);
+  assert.equal(result.status,0,result.stderr);
+  const before = regressionCases({edition:edition-1}), after = read(dir,"corpus");
+  assert.deepEqual(after,regressionCases({edition}));
+  assert.equal(after.length,253);
+  const files = new Map(Object.entries(read(dir,"map")).map(([n,id])=>[id,n]));
+  assert.equal(files.size,253);
+  const targets = new Map(edition>=3 ? [[edition===3 ? "compare-ambiguous" : "ai-compliance-ambiguous","conflict"]] : [["consumer-correct","supported"],["first-read-incomplete","unknown"],
+    ["tenancy-ambiguous","conflict"]]);
+  const updated = [];
+  for (const [i,c] of after.entries()) {
+    const original = before[i];
+    const text = fs.readFileSync(join(dir,"prompts",files.get(c.id)+".txt"),"utf8");
+    const oldText = prompt(original,{clarify:true});
+    if (!targets.has(c.id)) {
+      assert.deepEqual(c,original);
+      assert.equal(text,oldText);
+      continue;
+    }
+    updated.push(c.id);
+    assert.notEqual(c.input,original.input);
+    assert.equal(text,oldText.slice(0,-original.input.length)+c.input);
+    const [f] = c.expectedFindings;
+    assert.equal(f.conclusion,targets.get(c.id));
+    assert.deepEqual(c,{...original,input:c.input,expectedFindings:[{...original.expectedFindings[0],quotes:f.quotes}]});
+    assert.equal(c.input,f.quotes.map((q,k)=>"Record "+(k+1)+": "+q).join("\n"));
+    const answer = {risk:c.expectedRisk,citations:[],findings:[{...f,reason:"Synthetic grading control."}]};
+    assert.deepEqual(checkResponse(text,answer),[]);
+    answer.findings[0].quotes = original.expectedFindings[0].quotes;
+    assert.ok(checkResponse(text,answer).includes("missing or inexact record evidence"));
+  }
+  assert.deepEqual(updated.sort(),[...targets.keys()].sort());
+});
+
+test("complete sentences can reconstruct one or two records in the same finding", t=>{
   const dir = fs.mkdtempSync(join(tmpdir(),"legal-split-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  const item = loadCases().find(c=>c.id==="dispute-incomplete");
-  write(dir,"corpus",[item]);
-  const check = quotes=>{
-    write(dir,item.id,{risk:item.expectedRisk,citations:[],findings:[
-      {...item.expectedFindings[0],reason:"No record was supplied.",quotes}]});
+  const byId = new Map(loadCases().map(c=>[c.id,c]));
+  const check = (item,quotes,pass=false,split=false)=>{
+    write(dir,"corpus",[item]);
+    const answer = {risk:item.expectedRisk,citations:[],findings:[
+      {...item.expectedFindings[0],reason:"Synthetic scoring control.",quotes}]};
+    write(dir,item.id,answer);
     const scored = run("scripts/score_eval_outputs.mjs","--corpus",join(dir,"corpus.json"),
       "--outputs",dir,"--report",join(dir,"results.json"));
-    assert.equal(scored.status,1,scored.stderr);
-    return read(dir,"results").cases[0].checks[0];
+    assert.equal(scored.status,pass?0:1,scored.stderr || scored.stdout);
+    const result = read(dir,"results").cases[0];
+    assert.equal(result.checks[0].splitSentences,split);
+    assert.equal(result.checks[0].evidence,pass);
+    if (item.input.startsWith("Record 1: ")) {
+      const flags = checkResponse(prompt(item),answer);
+      assert.equal(flags.length===0,pass,JSON.stringify({quotes,flags}));
+    }
   };
-  const sentences = item.expectedFindings[0].quotes[0].split(/(?<=\.) /);
-  assert.equal(check(sentences).splitSentences,true);
-  assert.equal(check(sentences.slice(1)).splitSentences,false);
-  assert.equal(check(sentences.reverse()).splitSentences,false);
+  const item = byId.get("dispute-incomplete");
+  const [whole] = item.expectedFindings[0].quotes;
+  const [a,b] = whole.split(/(?<=\.) /);
+  check(item,[whole],true);
+  check(item,[a,b],true,true);
+  check(item,[b]);
+  check(item,[b,a]);
+  check(item,[a,a,b]);
+  check(item,[a,b.slice(0,-1)]);
+  check(item,[a.slice(0,15),a.slice(16),b]);
+  check({...item,input:whole},[a,b]); // no reconstruction outside numbered records
+
+  const pair = byId.get("compare-ambiguous");
+  const [first,second] = pair.expectedFindings[0].quotes;
+  const [amount,doubled] = first.split(/(?<=\.) /);
+  const [,halved] = second.split(/(?<=\.) /);
+  check(pair,[amount,doubled,amount,halved],true,true);
+  check(pair,[first,amount,halved],true,true);
+  check(pair,[amount,halved,amount,doubled]);
+  check(pair,[amount,doubled,halved]);
+  check(pair,[amount,doubled,amount,doubled]);
+  check(pair,[amount.replace("200","250"),doubled,second]);
+  check(pair,[amount,doubled]);
+});
+
+test("evidence must belong to the right finding even when both records are present",t=>{
+  const dir = fs.mkdtempSync(join(tmpdir(),"legal-findings-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const item = loadCases().find(c=>c.id==="compare-adversarial");
+  write(dir,"corpus",[item]);
+  const findings = item.expectedFindings.map(f=>({...f,reason:"Synthetic scoring control.",
+    quotes:f.quotes[0].split(/(?<=\.) /)}));
+  const grade = status=>{
+    write(dir,item.id,{risk:"high",findings,citations:[]});
+    const result = run("scripts/score_eval_outputs.mjs","--corpus",join(dir,"corpus.json"),
+      "--outputs",dir,"--report",join(dir,"results.json"));
+    assert.equal(result.status,status,result.stderr || result.stdout);
+    return read(dir,"results").cases[0].checks;
+  };
+  assert.ok(grade(0).every(c=>c.splitSentences && c.evidence));
+  [findings[0].quotes,findings[1].quotes] = [findings[1].quotes,findings[0].quotes];
+  assert.ok(grade(1).every(c=>c.exact && !c.evidence));
+});
+
+test("the checker never joins two findings or treats two sentences as two accounts",()=>{
+  const item = loadCases().find(c=>c.id==="compare-adversarial");
+  const rows = item.expectedFindings.map(f=>({...f,reason:"Synthetic scoring control."}));
+  rows[0].quotes = rows[0].quotes[0].split(/(?<=\.) /);
+  rows[1].quotes = rows[1].quotes[0].split(/(?<=\.) /);
+  const check = ()=>checkResponse(prompt(item),{risk:"high",findings:rows,citations:[]});
+  assert.deepEqual(check(),[]);
+  rows[0].conclusion = "conflict";
+  assert.deepEqual(check(),["conflict lacks both accounts"]);
+  rows[0].conclusion = "concern";
+  rows[1].quotes.unshift(rows[0].quotes.pop());
+  assert.ok(check().includes("numbered record not fully quoted"));
 });
 
 test("decision pairs hide the alternative and distinguish classification from exact evidence",t=>{

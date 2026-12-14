@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
+import {numberedRecords, reconstructedRecords} from "./eval_evidence.mjs";
 
 const bands = new Map([
   ["supported","low"], ["unknown","medium"], ["conflict","medium"],
@@ -18,6 +19,8 @@ export function checkResponse(prompt, output, sources = []) {
   if (!Array.isArray(output?.findings) || !output.findings.length ||
       !["low","medium","high"].includes(output.risk)) return ["malformed assessment"];
   const rows = output.findings;
+  const records = numberedRecords(evidence);
+  const covered = new Set();
   if (rows.length !== labels.length ||
       labels.some(label => rows.filter(r => r?.label === label).length !== 1)) issues.add("label mismatch");
   for (const row of rows) {
@@ -26,19 +29,22 @@ export function checkResponse(prompt, output, sources = []) {
     if (!Array.isArray(row?.quotes) || !row.quotes.length ||
         row.quotes.some(q => typeof q !== "string" || !q.trim() || !evidence.includes(q))) {
       issues.add("missing or inexact record evidence");
-    } else if (row.conclusion === "conflict" && new Set(row.quotes).size < 2 &&
-               !row.quotes.some(q => q.includes("\nRecord 2:"))) {
-      issues.add("conflict lacks both accounts");
+    } else {
+      const accounts = new Set(reconstructedRecords(records, row.quotes));
+      for (const record of records) {
+        if (row.quotes.some(q => q.includes(record))) accounts.add(record);
+      }
+      for (const record of accounts) covered.add(record);
+      if (row.conclusion === "conflict" &&
+          (records.length ? accounts.size : new Set(row.quotes).size) < 2) {
+        issues.add("conflict lacks both accounts");
+      }
     }
   }
   // The synthetic numbered-record task requests whole records. A fragment may
   // match the source exactly while leaving out a material qualification.
-  if (evidence.startsWith("Record 1: ")) {
-    const records = evidence.split(/\n(?=Record \d+: )/).map(line => line.replace(/^Record \d+: /,""));
-    const quotes = rows.flatMap(row => Array.isArray(row?.quotes) ? row.quotes : []);
-    if (records.some(record => !quotes.some(q => typeof q === "string" && q.includes(record)))) {
-      issues.add("numbered record not fully quoted");
-    }
+  if (records.some(record => !covered.has(record))) {
+    issues.add("numbered record not fully quoted");
   }
   // Whole documents have a separate overall risk under the supplied rubric.
   if (!evidence.startsWith("# ") && rows.every(r => bands.has(r?.conclusion))) {

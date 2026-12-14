@@ -1,0 +1,80 @@
+{
+  "benchmark-ambiguous": [
+    "The analyst calculated the median in row B solely from signed customer agreements.",
+    "The analyst used only supplier price lists to calculate the median in row B and used no customer agreements."
+  ],
+  "caselaw-ambiguous": [
+    "The researcher copied the citation in footnote 11 directly from the court's published judgment.",
+    "The researcher copied that footnote 11 citation from a newsletter without consulting the court's judgment."
+  ],
+  "consumer-ambiguous": [
+    "The final published return policy gives a single refund period of 21 days for unopened goods.",
+    "The sole refund period printed for unopened goods in that same version is 28 days."
+  ],
+  "corporate-ambiguous": [
+    "The board delegated sole signature authority for transaction G to the finance director.",
+    "The same delegation for transaction G required two signatures and gave no director sole authority."
+  ],
+  "dispute-ambiguous": [
+    "The first mandatory step in the executed dispute procedure is a meeting of the two project leads.",
+    "The executed procedure starts with a referral to an independent expert and contains no meeting requirement."
+  ],
+  "employment-ambiguous": [
+    "The signed probation clause expressly excludes weekends from the employer's ten-day notice period.",
+    "The same signed probation clause specifies ten calendar days for the employer and expressly counts weekends."
+  ],
+  "freelancer-ambiguous": [
+    "The freelancer and client agreed a flat fee of £840 for the entire recording session, including editing.",
+    "The final fee agreed by the same parties for that session was £840 for recording alone, with editing charged separately."
+  ],
+  "immigration-ambiguous": [
+    "The assessor used an annual basic salary of £42,000 for the sole screening calculation in file F.",
+    "The only screening calculation in that file used an annual basic salary of £46,000 for the same applicant and role."
+  ],
+  "ip-ambiguous": [
+    "The illustrator signed the assignment for artwork K before the agency transferred its portfolio to the purchaser.",
+    "The illustrator first signed the assignment for artwork K three days after the same portfolio transfer."
+  ],
+  "judicial-review-ambiguous": [
+    "The applicant first received the authority's decision J on 3 September.",
+    "The same applicant received no copy of decision J until 12 September of the same year."
+  ],
+  "legislation-tracker-ambiguous": [
+    "The archived commencement order brings the whole of provision P into force in England on 1 August.",
+    "Under the same order no part of provision P comes into force in England before 1 December that year."
+  ],
+  "missing-ambiguous": [
+    "The complete signed copy supplied at noon included the indemnity annex in full.",
+    "The signed copy supplied at noon contained only a reference to the indemnity annex and none of its text."
+  ],
+  "negotiate-correct": [
+    "A complete comparison shows that Net Fees is the only defined term in the revised cap and its definition is identical in both versions. The reviewer records that the amendment preserved the definition used by the cap."
+  ],
+  "obligations-ambiguous": [
+    "The recipient signed the acceptance certificate for milestone M before the tracker was closed.",
+    "The recipient first signed that certificate for milestone M a week after the tracker was closed."
+  ],
+  "plain-ambiguous": [
+    "The final summary expressly exempts information already in the public domain from the confidentiality duty.",
+    "The same final summary expressly applies that duty to all public-domain information without exception."
+  ],
+  "review-ambiguous": [
+    "The executed schedule sets a single aggregate liability ceiling across all service claims for year one.",
+    "The same executed schedule applies a separate ceiling per service claim in year one and sets no aggregate ceiling."
+  ],
+  "risks-correct": [
+    "The audit concerns the reviewer's ordering of findings. The agreed policy ranks findings by individual severity regardless of frequency. The reviewer places the sole severe finding ahead of all twelve minor findings."
+  ],
+  "risks-ambiguous": [
+    "The final risk register ranks the data loss issue first and the delay issue second.",
+    "In the identical version of that register the delay issue takes first place ahead of data loss."
+  ],
+  "shareholder-dispute-ambiguous": [
+    "The articles in force at the meeting gave each class B share three votes on resolution R.",
+    "Those same articles gave each class B share exactly one vote on resolution R at that meeting."
+  ],
+  "terms-ambiguous": [
+    "The sole liability cap in the final signed order is denominated in pounds sterling.",
+    "That same cap in the final signed order is denominated exclusively in euros."
+  ]
+}

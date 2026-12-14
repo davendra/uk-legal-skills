@@ -72,7 +72,7 @@ The retest also includes the two other cases rated low against an expected high 
 
 The groups overlap. Of the 34 distinct repeated cases, 10 passed compared with 4 originally. Seven changed from fail to pass, one from pass to fail. The seven new conflict cases have no earlier score. The fifth high rating missed beyond the four in the table was judicial review. The model mentioned a timing issue but failed to challenge the assurance of unlimited time.
 
-The checker flagged nine responses, all strict failures. Four contradicted their own findings and two changed the labels. In three more, the two exact sentences appeared in order as separate quotations. The strict rule expects a single quotation for the whole record. The scorer now identifies this formatting issue separately without altering the grade. The other 19 failures passed the consistency check. In particular, the model explained why the unseen annex and diluted indemnity claims lacked support, yet classified both as unknown. The property answer merely repeated the ground number.
+The checker flagged nine responses, all strict failures. Four contradicted their own findings and two changed the labels. In three more, the two exact sentences appeared in order as separate quotations. The original rule required a single quotation for the whole record. The [revised rule](sol-review.md) accepts exact ordered sentences. This historical report keeps the original grades. The other 19 failures passed the consistency check. In particular, the model explained why the unseen annex and diluted indemnity claims lacked support, yet classified both as unknown. The property answer merely repeated the ground number.
 
 ### Method and limits
 

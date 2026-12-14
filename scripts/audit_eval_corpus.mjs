@@ -1,4 +1,4 @@
-import {controlledCases, decisionCases, loadCases} from "./eval_cases.mjs";
+import {controlledCases, decisionCases, loadCases, regressionCases, revisedCases} from "./eval_cases.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -70,6 +70,12 @@ for (const item of corpus) {
 const controls = controlledCases(corpus).filter(c=>c.scenario==="ambiguous");
 if (controls.length !== registryIds.size || new Set(controls.map(c=>c.input)).size !== controls.length)
   fail("Expected one distinct conflict control per command");
+for (const suite of [revisedCases(),regressionCases(),regressionCases({edition:2}),regressionCases({edition:3}),regressionCases({edition:4})]) {
+  if (suite.length !== 253 || new Set(suite.map(c=>c.id)).size !== suite.length ||
+      new Set(suite.map(c=>c.input ?? c.sample)).size !== suite.length ||
+      suite.some(c=>controls.some(control=>control.input===c.input)))
+    fail("Expected 253 distinct revised cases independent of the conflict controls");
+}
 const decisions = decisionCases();
 if (decisions.length !== 22 || new Set(decisions.map(c=>c.skillId)).size !== 10 ||
     new Set(decisions.map(c=>c.input)).size !== decisions.length ||
