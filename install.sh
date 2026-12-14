@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================================================
-# AI Legal UK · The Counsel — Claude Code Skills Installer
-# A junior counsel in your pocket. 48 Skills · 12 Agents · PDF Reports · Caselaw
+# UK Legal Skills — Claude Code Skills Installer
+# Legal workflows for Claude Code. 48 Skills · 12 Agents · PDF Reports · Caselaw
 # ============================================================================
 set -e
 
@@ -16,8 +16,8 @@ NC='\033[0m'
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║                                                              ║${NC}"
-echo -e "${BLUE}║${NC}   ${CYAN}AI Legal UK · The Counsel${NC}                                 ${BLUE}║${NC}"
-echo -e "${BLUE}║${NC}   ${YELLOW}A junior counsel in your pocket.${NC}                          ${BLUE}║${NC}"
+echo -e "${BLUE}║${NC}   ${CYAN}UK Legal Skills          ${NC}                                 ${BLUE}║${NC}"
+echo -e "${BLUE}║${NC}   ${YELLOW}Legal workflows for Claude Code.${NC}                          ${BLUE}║${NC}"
 echo -e "${BLUE}║${NC}   ${GREEN}48 Skills · 12 Agents · 11 Categories · England & Wales${NC}   ${BLUE}║${NC}"
 echo -e "${BLUE}║                                                              ║${NC}"
 echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}"

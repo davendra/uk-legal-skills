@@ -4,7 +4,7 @@
 
 ### Compatible agent host
 
-The `/legal` skills are platform-neutral Markdown prompts. Use Claude Code or another compatible agent host that can load `SKILL.md` files from `~/.claude/skills/`.
+Use Claude Code, ChatGPT with plugin uploads, Codex or another host that reads `SKILL.md` files. The classic installer targets `~/.claude/skills/`.
 
 No API key is required for the `/legal` commands themselves — they run on the model access provided by your agent host.
 

@@ -1,6 +1,6 @@
 # Sample Legal Documents
 
-Test documents for AI Legal UK across 3 quality tiers.
+Test documents for UK Legal Skills across 3 quality tiers.
 
 ## Generated Documents (30)
 

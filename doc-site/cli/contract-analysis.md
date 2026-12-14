@@ -4,13 +4,7 @@ Contract analysis is the heart of UK Legal Skills. These seven commands help you
 
 Seven commands for reviewing, comparing, and benchmarking contracts under the laws of England and Wales.
 
-![Contract review process (broadsheet rebrand) — the panel convenes](/images/review-process-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![The contract review process — upload, analyse, score, report](/images/review-process.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## /legal first-read
 

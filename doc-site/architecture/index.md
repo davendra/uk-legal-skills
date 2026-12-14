@@ -2,21 +2,9 @@
 
 This repository is composed of three main components: the agent-host skill system (skills + agents), the MCP servers (legislation + caselaw), and supporting scripts/templates.
 
-A hosted web app, The Counsel (https://the-counsel.co.uk), is built on these same skills but lives in a separate repository.
+The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
 
-![System architecture — one canon, live UK law](/images/architecture-2026.jpg)
-
-*Figure 1 — the 2026 system map.*
-
-![System architecture (broadsheet rebrand) — chambers laid out in pillared cells](/images/architecture-classic-2026.jpg)
-
-*Figure 1.a — the broadsheet rebrand of the older framing.*
-
-![System architecture — skills, agents, and MCP servers](/images/architecture.jpg)
-
-*Figure 1.b — the original architecture plate, kept for reference.*
-
-::: details Mermaid source — the diagram above is generated from this
+::: details System architecture (Mermaid source)
 
 ```mermaid
 flowchart TB

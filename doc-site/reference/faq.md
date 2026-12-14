@@ -68,8 +68,9 @@ Commands that generate documents (`nda`, `terms`, `privacy`, `agreement`, `board
 
 Any agent host that can read a Markdown skill and use its own tools to run it. The skills are deliberately **platform-neutral** — they do not assume a single vendor's tools, and tell the host to use whatever equivalent it has for reading files, fetching URLs, launching subagents, saving files, and calling MCP.
 
-- **[Claude Code](https://claude.com/claude-code)** — the primary host. `install.sh` copies the router, all 48 skills, 12 agents, ingestion/PDF scripts, and the contract template into `~/.claude/`. This is the path the [Getting Started](/getting-started/) guide walks through.
-- **OpenAI Codex CLI** — the skills are designed to run unchanged; the host reads each `SKILL.md` and executes it with its own capabilities.
+- **Claude Code** — use the marketplace plugin or the classic `install.sh` installer.
+- **ChatGPT** — upload the ChatGPT ZIP and connect the plugin if your account supports uploads.
+- **Codex** — install the marketplace plugin or stage the skills in a project with `scripts/prepare_skills.py`.
 - **Other compatible agent hosts** — anything that can read the skill prompt and provide file-read, web-fetch, subagent, and MCP equivalents.
 
 Where a host lacks a capability (no subagents, no MCP), the skill is written to state the limitation and continue with the best available evidence rather than failing.
@@ -103,7 +104,7 @@ When a commencement-aware skill runs, it queries `check_in_force` / `check_amend
 - **[CLI command reference](/cli/)** — every `/legal` command, what it analyses, and the report it produces.
 - **[All Commands](/reference/all-commands)** — the complete generated catalogue of all 48 commands.
 - **[UK Legislation reference](/reference/legislation)** — the statutes the skills work against.
-- **[The Counsel](https://the-counsel.co.uk)** — prefer a polished web app to the terminal? The hosted version is built on these same skills, with document upload, live streaming analysis, audio briefings, tracked-changes export, and matter management in the browser. It is a separately deployed product; the open-source repo here is the underlying skills engine.
+- [Plugin setup](https://uklegalskills.dev/docs/) — downloads, installation and verification for each platform.
 
 ---
 

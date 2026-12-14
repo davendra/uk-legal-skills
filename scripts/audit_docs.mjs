@@ -27,6 +27,9 @@ for (const file of docs) {
   if (/\b34 skills\b|\b34 Skills\b|\bAll 34 Commands\b|\b34 skill files\b|\b33 wired skills\b|\b33 skills wired\b/.test(text)) {
     fail(`${file} contains stale 34/33-skill wording.`);
   }
+  if (/ailegal\.the-counsel\.co\.uk|the-counsel-logo\.svg|hero-broadsheet\.jpg/.test(text)) {
+    fail(`${file} references the retired site or branding.`);
+  }
   if (/received Royal Assent on 21 May 2025/.test(text)) {
     fail(`${file} contains incorrect Renters' Rights Act 2025 Royal Assent date.`);
   }
@@ -38,6 +41,12 @@ for (const file of docs) {
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 if (!readme.includes(`${skillCount}`)) {
   fail(`README.md does not mention canonical skill count ${skillCount}.`);
+}
+
+for (const target of readme.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
+  if (!/^https?:/.test(target[1]) && !fs.existsSync(path.join(root, target[1]))) {
+    fail(`README.md links to missing file ${target[1]}.`);
+  }
 }
 
 if (failures.length > 0) {

@@ -6,13 +6,7 @@ Think of MCP like giving the AI a library card. Without it, the AI can only tell
 
 This matters because laws change constantly — and reforms are usually passed long before they take effect. The Renters' Rights Act 2025 *will* abolish Section 21 evictions, phased in from 2026; the Data (Use and Access) Act 2025 amends UK data-protection law as its provisions commence. Whether a change is actually *in force yet* is exactly what these servers check — so the analysis reflects the law in force today, not a reform that has not yet commenced.
 
-![MCP concept (broadsheet rebrand) — three live sources of UK law](/images/mcp-concept-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![MCP connects AI to live legislation databases](/images/mcp-concept.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## What Is MCP?
 

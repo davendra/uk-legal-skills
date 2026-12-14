@@ -15,7 +15,7 @@ labels: bug
 <!-- e.g. legal-review, the caselaw MCP server, the doc-site. -->
 
 **Host**
-<!-- Claude Code / Codex / other; OS; Node version if relevant. -->
+<!-- Claude Code / ChatGPT / Codex / other; OS; Node version if relevant. -->
 
 > Note: legal *accuracy* concerns are not bugs in the software sense — this tool
 > is AI-generated analysis, not legal advice (see the README disclaimer). If a

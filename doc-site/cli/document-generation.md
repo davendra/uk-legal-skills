@@ -4,13 +4,7 @@ Sometimes you do not need to review a document -- you need to create one from sc
 
 Five commands for generating legal documents from scratch -- NDAs, terms of service, privacy policies, business agreements, and board packs.
 
-![Document generation (broadsheet rebrand) — five instruments drafted from facts](/images/doc-generation-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Five document types you can generate from scratch](/images/doc-generation.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## /legal nda
 

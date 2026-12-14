@@ -4,13 +4,7 @@ Property transactions involve some of the most complex legal documents you will 
 
 Two commands for property document analysis and tenancy agreement review under England and Wales law.
 
-![Property compliance checklist (broadsheet rebrand) — five statutory checks](/images/property-checklist-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Property and tenancy compliance checklist](/images/property-checklist.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## /legal property
 

@@ -34,6 +34,6 @@ npm run build
 npm test
 ```
 
-## A note on The Counsel
+## Website and plugins
 
-A separate hosted web product, [The Counsel](https://the-counsel.co.uk), is built on these skills but lives in its own private repository. Changes here do not automatically propagate there. Keep this repo focused on the platform-neutral skills, agents, and MCP servers.
+The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.

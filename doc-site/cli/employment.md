@@ -4,13 +4,7 @@ Employment law in the UK changed dramatically in 2025. These commands help you c
 
 Three commands for employment contracts, IR35 assessments, and freelancer contract reviews.
 
-![Employment review (broadsheet rebrand) — four agents in parallel](/images/employment-agents-2026.jpg)
-
-*Plate I — the broadsheet rebrand.*
-
 ![Four parallel agents review employment contracts simultaneously](/images/employment-agents.jpg)
-
-*Plate I.a — the original, kept for reference.*
 
 ## /legal employment
 
