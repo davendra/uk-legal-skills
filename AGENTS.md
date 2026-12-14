@@ -6,7 +6,7 @@ Guidance for Codex and other agent hosts working in this repository. This mirror
 
 Source-available **agent skills** for **England & Wales** legal work: 48 `/legal …` commands, 12 subagents, and two MCP servers for live UK legislation and case law. Each skill is a self-contained Markdown prompt — no runtime, no SDK, no API key. The skills are **platform-neutral**: they must run cleanly in Claude Code, OpenAI, Codex, and other hosts. When a skill references a capability (file reading, URL fetching, subagents, MCP, PDF generation, saved output), use the equivalent provided by the current host; if the host lacks it, state the limitation and continue with the best available evidence.
 
-The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
+The [UK Legal Skills website](https://uklegalskills.dev/) is maintained separately from this public repository. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
 
 ## Common commands
 
@@ -65,4 +65,4 @@ Use scripts/prepare_skills.py to stage the router and 48 commands in a fresh hos
 
 ## Plugin builds
 
-Run `python3 scripts/package_plugin.py` to build Claude, ChatGPT and local marketplace ZIPs under output/plugins. Edit the original router, skills and agents only. The website build regenerates downloads from these files. Bump VERSION in the packager before publishing changed packages. Test with `python3 -m unittest discover -s tests -p test_plugin.py`.
+Run `python3 scripts/package_plugin.py` to build Claude, ChatGPT and local marketplace ZIPs under output/plugins. Edit the original router, skills and agents only. Plugin icons live in `assets/plugin/`. Keep website source and deployment files out of this repository. Bump VERSION in the packager before publishing changed packages. Test with `python3 -m unittest discover -s tests -p test_plugin.py`.

@@ -110,7 +110,7 @@ python3 -m pip install -r requirements-test.txt
 npm test
 ```
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Skill registry](registry/skill-registry.json) · [Website source](scrollcraft/builds/uk-legal/) · [Documentation source](doc-site/)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Skill registry](registry/skill-registry.json) · [Documentation source](doc-site/)
 
 ## Data sources and licences
 

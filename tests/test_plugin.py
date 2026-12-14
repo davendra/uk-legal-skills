@@ -38,8 +38,9 @@ class ReleaseTest(unittest.TestCase):
                         ui = meta['extensions']['com.openai']['interface']
                         logo = z.read(prefix+ui['logo'].removeprefix('./'))
                         self.assertTrue(logo.startswith(b'\x89PNG\r\n\x1a\n'))
-                        self.assertEqual(logo, (ROOT/'scrollcraft/builds/uk-legal/art/logo.png').read_bytes())
-                        self.assertIn(prefix+ui['composerIcon'].removeprefix('./'), z.namelist())
+                        self.assertEqual(logo, (ROOT/'assets/plugin/logo.png').read_bytes())
+                        icon = z.read(prefix+ui['composerIcon'].removeprefix('./'))
+                        self.assertEqual(icon, (ROOT/'assets/plugin/mark.svg').read_bytes())
                     self.assertEqual((meta['name'],meta['version']), ('uk-legal', VERSION))
                     self.assertEqual({Path(f).parent.name for f in z.namelist() if f.endswith('/SKILL.md')}, names)
                     for name in names:

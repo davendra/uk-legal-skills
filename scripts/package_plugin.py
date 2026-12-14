@@ -40,8 +40,8 @@ def plugin():
         ".codex-plugin/plugin.json": encode({**META, "skills": "./skills/", "interface": UI}),
         "plugin.json": encode(PORTABLE),
         "LICENSE.md": (ROOT / "LICENSE.md").read_bytes(),
-        "assets/logo.png": (ROOT / "scrollcraft/builds/uk-legal/art/logo.png").read_bytes(),
-        "assets/icon.svg": (ROOT / "scrollcraft/builds/uk-legal/art/mark.svg").read_bytes(),
+        "assets/logo.png": (ROOT / "assets/plugin/logo.png").read_bytes(),
+        "assets/icon.svg": (ROOT / "assets/plugin/mark.svg").read_bytes(),
         "skills/legal/registry/skill-registry.json": (ROOT / "registry/skill-registry.json").read_bytes(),
     }
     for name in ["legal", *names]:

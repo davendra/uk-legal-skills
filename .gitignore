@@ -37,3 +37,10 @@ doc-site/.vitepress/dist/
 
 # Private local matter snapshots
 .legal-matters/
+
+# Local website source and deployment settings
+/scrollcraft/
+/doc-site/vercel.json
+.env
+.env.*
+!.env.example

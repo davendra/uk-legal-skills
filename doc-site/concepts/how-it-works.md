@@ -93,4 +93,4 @@ Parallel agents are significantly faster than running analyses sequentially. A 5
 
 ## Beyond the Command Line
 
-The [UK Legal Skills website](https://uklegalskills.dev/) is built from `scrollcraft/builds/uk-legal/`. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
+The [UK Legal Skills website](https://uklegalskills.dev/) is maintained separately from this public repository. The plugin archives are built by `scripts/package_plugin.py`. The VitePress reference lives in `doc-site/`.
