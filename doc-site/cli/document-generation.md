@@ -4,8 +4,6 @@ Sometimes you do not need to review a document -- you need to create one from sc
 
 Five commands for generating legal documents from scratch -- NDAs, terms of service, privacy policies, business agreements, and board packs.
 
-![Five document types you can generate from scratch](/images/doc-generation.jpg)
-
 ## /legal nda
 
 Generates a complete, customised Non-Disclosure Agreement with plain English annotations.

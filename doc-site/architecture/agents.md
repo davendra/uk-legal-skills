@@ -1,16 +1,18 @@
 # Agent Orchestration
 
-Agents are specialised analysis sub-tasks that run in parallel for deeper, multi-perspective document analysis. They are used by three orchestrator skills to divide complex legal analysis across focused domains.
+Three commands divide the work between 12 specialist roles. Hosts with subagents can run the roles in parallel. Other hosts follow the same instructions in one conversation.
 
-![Parallel agent orchestration — 5, 4, and 3 agent patterns](/images/parallel-agents.jpg)
+| Command | Roles | Review areas |
+| --- | ---: | --- |
+| `/legal review` | 5 | Clauses, risks, compliance, terms and recommendations |
+| `/legal employment` | 4 | Contract, rights, discrimination and obligations |
+| `/legal corporate` | 3 | Compliance, documents and risk |
 
 ## `/legal review` — the orchestration in detail
 
-The flagship orchestrator runs as three phases: ingest, fan-out, aggregate.
+The skill identifies the document type, assigns five reviews and combines the weighted findings into a Contract Safety Score.
 
-![/legal review — Phase I ingest, Phase II five parallel agents, Phase III weighted aggregation](/images/orchestrator-2026.jpg)
-
-::: details Mermaid source — the diagram above is generated from this
+::: details View the workflow diagram (Mermaid source)
 
 ```mermaid
 flowchart LR

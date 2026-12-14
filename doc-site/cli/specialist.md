@@ -96,8 +96,6 @@ Extract each operative duty and condition with clause and version. Resolve prece
 
 **Output**  Register with ID, owner, counterparty, trigger, calculation, due date, status, evidence and next action. List added, changed and retired duties separately.
 
-![Five specialist legal analysis areas](/images/specialist-hub.jpg)
-
 ## /legal dispute
 
 **Why use this?** You are in a disagreement that might end up in court, or you want to check whether a contract has proper dispute resolution provisions. This command assesses your position, checks limitation periods (miss the deadline and your claim is gone), and recommends the best route -- mediation, arbitration, or litigation.

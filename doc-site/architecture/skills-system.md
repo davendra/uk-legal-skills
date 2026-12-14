@@ -6,9 +6,7 @@ Skills are the fundamental building block of UK Legal Skills. Each skill is a se
 
 Every skill lives in its own directory under `skills/`. The full register is **48 skills** — the canonical source is `registry/skill-registry.json`, enforced by `scripts/audit_skills.mjs`.
 
-![Single source of truth — registry, four consumers, one audit](/images/skills-register-2026.jpg)
-
-::: details Mermaid source — the diagram above is generated from this
+::: details View the workflow diagram (Mermaid source)
 
 ```mermaid
 flowchart TB

@@ -1,22 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import { h, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import mediumZoom, { type Zoom } from 'medium-zoom'
 import './custom.css'
-
-let zoom: Zoom | undefined
-
-// Click any content image to open it full-size in a lightbox overlay.
-function setupImageZoom() {
-  void nextTick(() => {
-    if (!zoom) {
-      zoom = mediumZoom({ background: 'var(--vp-c-bg)', margin: 24 })
-    }
-    // Re-target the current page's images (skip linked images and the masthead).
-    zoom.detach()
-    zoom.attach('.vp-doc img:not(a img):not(.no-zoom)')
-  })
-}
 
 function normalizeDocsLinks() {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="/docs-site"]').forEach((anchor) => {
@@ -63,7 +48,6 @@ const Layout = {
         () => route.path,
         () => {
           applyDocsUiEnhancements()
-          setupImageZoom()
         },
         { immediate: true, flush: 'post' },
       )
@@ -72,7 +56,6 @@ const Layout = {
         observer = new MutationObserver(applyDocsUiEnhancements)
         observer.observe(document.documentElement, { childList: true, subtree: true })
         applyDocsUiEnhancements()
-        setupImageZoom()
       })
 
       onUnmounted(() => {

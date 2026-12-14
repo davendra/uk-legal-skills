@@ -6,8 +6,6 @@ Think of MCP like giving the AI a library card. Without it, the AI can only tell
 
 This matters because laws change constantly — and reforms are usually passed long before they take effect. The Renters' Rights Act 2025 *will* abolish Section 21 evictions, phased in from 2026; the Data (Use and Access) Act 2025 amends UK data-protection law as its provisions commence. Whether a change is actually *in force yet* is exactly what these servers check — so the analysis reflects the law in force today, not a reform that has not yet commenced.
 
-![MCP connects AI to live legislation databases](/images/mcp-concept.jpg)
-
 ## What Is MCP?
 
 **Model Context Protocol (MCP)** is an open protocol that lets AI models connect to external data sources and tools in real time. Instead of relying solely on training data (which may be months or years out of date), MCP gives the AI live access to external systems during a conversation.

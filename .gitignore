@@ -16,10 +16,8 @@ samples/generated-pdf/
 samples/generated-pdf-results/
 samples/document-extraction-benchmarks/
 evaluation/outputs/
-evaluation/reports/*.json
-!evaluation/reports/latest.json
+evaluation/reports/
 doc-site/.vitepress/cache/
-doc-site/.vitepress/dist/
 
 # Agent/tooling local state
 .claude/

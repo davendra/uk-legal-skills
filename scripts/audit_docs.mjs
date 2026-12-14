@@ -21,9 +21,17 @@ function fail(message) {
 }
 
 const docs = ["README.md", ...walk("doc-site")];
+const imageDir = "doc-site/public/images";
+const usedImages = new Set();
 
 for (const file of docs) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
+  for (const [, name] of text.matchAll(/(?:\(|src:\s*["']?)(?:doc-site\/public)?\/images\/([\w.-]+)/g)) {
+    usedImages.add(name);
+    if (!fs.existsSync(path.join(root, imageDir, name))) {
+      fail(`${file} references missing image ${name}.`);
+    }
+  }
   if (/\b34 skills\b|\b34 Skills\b|\bAll 34 Commands\b|\b34 skill files\b|\b33 wired skills\b|\b33 skills wired\b/.test(text)) {
     fail(`${file} contains stale 34/33-skill wording.`);
   }
@@ -35,6 +43,12 @@ for (const file of docs) {
   }
   if (/Real Claude analysis|Claude API integration|Claude Code CLI skills|Claude Code CLI only|uses Claude to perform|instructs Claude|only Claude Code|All 33 individual skill files|User's Anthropic API key|your Anthropic API key to run real Claude-powered/.test(text)) {
     fail(`${file} contains Claude-first or stale provider wording.`);
+  }
+}
+
+for (const name of fs.readdirSync(path.join(root, imageDir))) {
+  if (/\.(?:jpe?g|png|svg|webp|gif|avif)$/i.test(name) && !usedImages.has(name)) {
+    fail(`${imageDir}/${name} is unused by the README and guides.`);
   }
 }
 
