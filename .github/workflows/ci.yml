@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,10 +14,10 @@ jobs:
     name: Skill, docs & eval parity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       # The audit scripts use only Node built-ins — no install needed.
       - name: Skill ↔ agent ↔ router ↔ registry parity
         run: node scripts/audit_skills.mjs
@@ -29,7 +30,7 @@ jobs:
 
       - name: Reject malformed evaluation results
         run: node --test tests/evaluations.test.mjs tests/followup.test.mjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-test.txt
@@ -44,10 +45,10 @@ jobs:
       matrix:
         server: [uk-legislation, caselaw]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: mcp-servers/${{ matrix.server }}/package-lock.json
       - name: Install
@@ -61,10 +62,10 @@ jobs:
     name: Docs build (dead-link check)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: doc-site/package-lock.json
       - name: Install
@@ -73,3 +74,24 @@ jobs:
       - name: VitePress build (fails on dead links)
         working-directory: doc-site
         run: npm run build
+
+  release:
+    name: Publish plugins
+    needs: [parity, mcp-servers, docs-build]
+    if: github.repository == 'davendra/uk-legal-skills' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: uk-legal-plugin-release
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify downloads and publish changed packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 .github/release.py

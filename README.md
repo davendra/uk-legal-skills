@@ -42,6 +42,12 @@ codex plugin add uk-legal@uk-legal-skills
 codex plugin list --marketplace uk-legal-skills --json
 ```
 
+### Releases and updates
+
+[Latest release](https://github.com/davendra/uk-legal-skills/releases/latest) · [Claude Code and Codex marketplace](https://github.com/davendra/uk-legal-skills/releases/latest/download/uk-legal-marketplace.zip) · [ChatGPT](https://github.com/davendra/uk-legal-skills/releases/latest/download/uk-legal-chatgpt.zip) · [Standalone Claude](https://github.com/davendra/uk-legal-skills/releases/latest/download/uk-legal-claude.zip)
+
+Download the ZIP and `SHA256SUMS.txt` from the same release. On macOS, run `shasum -a 256 uk-legal-chatgpt.zip` with your chosen filename and compare the result with its entry. Use your host’s plugin manager to update existing installations. In ChatGPT, upload the new ZIP when an update is available.
+
 ## Try a comparison
 
 > Use UK Legal Skills to compare these clauses from the customer's perspective. Quote the change and flag anything I should check before signing.

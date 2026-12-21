@@ -65,4 +65,4 @@ Use scripts/prepare_skills.py to stage the router and 48 commands in a fresh hos
 
 ## Plugin builds
 
-Run `python3 scripts/package_plugin.py` to build Claude, ChatGPT and local marketplace ZIPs under output/plugins. Edit the original router, skills and agents only. Plugin icons live in `assets/plugin/`. Keep website source and deployment files out of this repository. Bump VERSION in the packager before publishing changed packages. Test with `python3 -m unittest discover -s tests -p test_plugin.py`.
+Run `python3 scripts/package_plugin.py` to build Claude, ChatGPT and local marketplace ZIPs under output/plugins. Edit the original router, skills and agents only. Plugin icons live in `assets/plugin/`. Keep website source and deployment files out of this repository. After CI passes on main, .github/release.py compares the three packages with the latest GitHub release and bumps VERSION before publishing changed packages. Set a higher VERSION explicitly for a minor or major release. Test with `python3 -m unittest discover -s tests -p test_plugin.py`.
